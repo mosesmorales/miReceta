@@ -18,11 +18,17 @@ import { PasswordField } from './password-field';
       heading="Crear cuenta"
       text="Un lugar bonito para guardar todas tus recetas."
     >
-      <form novalidate class="grid gap-5" (submit)="submit($event)">
+      <form novalidate class="grid gap-4" (submit)="submit($event)">
         <app-field label="Nombre" [error]="form.error('name')">
+          <svg fieldIcon viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.500 20.500a7.500 7.500 0 0 1 15 0" />
+          </svg>
           <input appControl type="text" autocomplete="name" [formField]="form.fields.name" />
         </app-field>
         <app-field label="Correo" [error]="form.error('email')">
+          <svg fieldIcon viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18v12H3zM3 7l9 7 9-7" />
+          </svg>
           <input
             appControl
             type="email"
@@ -40,7 +46,7 @@ import { PasswordField } from './password-field';
         @if (form.message(); as message) {
           <app-notice kind="error">{{ message }}</app-notice>
         }
-        <button appButton type="submit" [loading]="form.submitting()">
+        <button appButton type="submit" class="mt-2" [loading]="form.submitting()">
           {{ form.submitting() ? 'Creando tu cuenta…' : 'Crear cuenta' }}
         </button>
       </form>

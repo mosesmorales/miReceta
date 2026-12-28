@@ -20,7 +20,7 @@
   --shadow: rgb(0 0 0 / 0.4);
 
   --wall:
-    linear-gradient(rgb(31 23 56 / 0.72) 0 0), url('./patterns/stars.svg') 0 0 / 7rem 5.75rem,
+    linear-gradient(rgb(31 23 56 / 0.86) 0 0), url('./patterns/stars.svg') 0 0 / 7rem 5.75rem,
     var(--bg);
   --glow: rgb(155 123 234 / 0.28);
   --field: #251b45;

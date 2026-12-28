@@ -213,7 +213,9 @@
   border-radius: var(--label-radius);
   outline: var(--label-line);
   outline-offset: var(--label-inset);
-  background: var(--label);
+  background:
+    linear-gradient(90deg, rgb(60 45 20 / 0.08), transparent 18% 80%, rgb(60 45 20 / 0.1)),
+    var(--label);
   box-shadow: var(--elevation-1);
   font-size: var(--label-size);
   font-weight: 600;

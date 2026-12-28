@@ -4,15 +4,15 @@
 ></span>
 <svg
   viewBox="0 0 24 24"
-  class="size-6 shrink-0 fill-none stroke-(length:--icon-stroke)"
-  [class]="kind() === 'error' ? 'stroke-danger' : 'stroke-text'"
+  class="mark size-10 shrink-0 rounded-full fill-none stroke-(length:--icon-stroke) p-2"
+  [class]="kind() === 'error' ? 'bg-danger stroke-on-danger' : 'bg-primary stroke-on-primary'"
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
 >
   @switch (kind()) {
     @case ('success') {
-      <path d="m4 13 5 5L20 6" />
+      <path pathLength="1" d="m4 13 5 5L20 6" />
     }
     @case ('error') {
       <path d="M12 4v10m0 6v.1" />
@@ -22,7 +22,7 @@
     }
   }
 </svg>
-<div class="min-w-0 flex-1"><ng-content /></div>
+<div class="min-w-0 flex-1 self-center"><ng-content /></div>
 @if (dismissible()) {
   <button
     type="button"

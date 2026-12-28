@@ -21,7 +21,7 @@
   --shadow: rgb(43 45 38 / 0.14);
 
   /* Handmade tiles in the morning light. */
-  --wall: url('./patterns/tiles.svg') 0 0 / 24rem 16rem, var(--bg);
+  --wall: url('./patterns/tiles.svg') 0 0 / 21rem 14rem, var(--bg);
   --glow: rgb(255 226 168 / 0.6);
   --field: #fdfdfb;
 
@@ -52,7 +52,7 @@
   --ribbon: transparent;
 
   /* Jar label. */
-  --label: linear-gradient(100deg, #f3efe2, #fffdf7 35%, #f6f2e6);
+  --label: #fdfaf1;
   --label-line: 1px solid #cfcdbf;
   --label-radius: 0.1875rem;
   --label-size: 1.0625rem;

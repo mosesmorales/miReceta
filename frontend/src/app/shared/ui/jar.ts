@@ -11,7 +11,6 @@ import { Sticker } from './sticker';
   styleUrl: './jar.css',
   host: {
     '[attr.role]': 'shelf ? "listitem" : null',
-    '[attr.data-theme]': 'theme()',
     '[class.on-shelf]': 'shelf',
   },
 })

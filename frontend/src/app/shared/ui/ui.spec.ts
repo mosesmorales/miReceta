@@ -20,7 +20,7 @@ import { Shelf } from './shelf';
     </app-field>
     <app-shelf>
       <app-jar name="Flan" link="/r/1" [favorite]="true" (favoriteToggle)="toggles = toggles + 1" />
-      <app-jar name="Atole" />
+      <app-jar name="Atole" theme="matcha" />
     </app-shelf>
     <app-notice kind="error">Falló</app-notice>
     <app-sheet heading="Compartir" [(open)]="open">Contenido</app-sheet>
@@ -100,6 +100,12 @@ describe('shared/ui', () => {
     const jar = find('app-jar:last-child');
     expect(jar.textContent).toContain('Atole');
     expect(jar.querySelector('a, button')).toBeNull();
+  });
+
+  it('keeps the theme of a jar away from the shelf', () => {
+    const jar = find('app-jar:last-child');
+    expect(jar.hasAttribute('data-theme')).toBe(false);
+    expect(jar.querySelector('[data-theme=matcha]')!.textContent).toContain('Atole');
   });
 
   it('announces an error notice right away', () => {

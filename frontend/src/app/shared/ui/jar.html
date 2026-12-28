@@ -1,4 +1,5 @@
-<div class="jar">
+<!-- The theme goes here and not on the host, which paints the shelf that all jars share. -->
+<div class="jar" [attr.data-theme]="theme()">
   <div class="glass">
     @if (photo(); as src) {
       <img [src]="src" alt="" loading="lazy" decoding="async" class="size-full object-cover" />

@@ -21,9 +21,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
 const SPINNER =
   'before:size-5 before:animate-spin before:rounded-full before:border-3 before:border-current before:border-t-transparent';
 
-/** Look and loading state for a native button or link: `<button appButton variant="secondary">`. */
+/** Look and loading state for a native button: `<button appButton variant="secondary">`. */
 @Directive({
-  selector: 'button[appButton], a[appButton]',
+  selector: 'button[appButton]',
   host: {
     '[class]': 'classes()',
     '[attr.disabled]': 'disabled() || loading() ? "" : null',
@@ -38,4 +38,15 @@ export class Button {
   protected readonly classes = computed(
     () => `${BASE} ${VARIANTS[this.variant()]} ${this.loading() ? SPINNER : 'disabled:opacity-60'}`,
   );
+}
+
+/** The same look for a link. A link has no loading or disabled state: leave it out instead. */
+@Directive({
+  selector: 'a[appButton]',
+  host: { '[class]': 'classes()' },
+})
+export class ButtonLink {
+  readonly variant = input<ButtonVariant>('primary');
+
+  protected readonly classes = computed(() => `${BASE} ${VARIANTS[this.variant()]}`);
 }

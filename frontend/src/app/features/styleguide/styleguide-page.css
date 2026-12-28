@@ -1,0 +1,7 @@
+.styleguide-cloth {
+  background: var(--cloth);
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 1rem) no-repeat,
+    radial-gradient(circle at 50% 0, #000 0.9rem, transparent 0.95rem) 50% 100% / 1.9rem 1.05rem
+      round no-repeat;
+}

@@ -300,7 +300,7 @@ Todo bajo `/api`. Errores con el formato JSON estándar de Laravel.
 | `GET /me`, `PATCH /me` | Cuenta, tema y letra |
 | `GET /recipes?search=&category=&tag=&favorite=&cursor=` | Alacena, paginada |
 | `POST /recipes` | Crea un borrador |
-| `GET`, `PUT`, `DELETE /recipes/{id}` | Lee, guarda completa o manda a la papelera |
+| `GET`, `PUT`, `DELETE /recipes/{id}` | Lee, guarda completa o manda a la papelera. Al borrarla, sus fotos se eliminan |
 | `POST /recipes/{id}/duplicate` | Duplica |
 | `PUT /recipes/{id}/favorite` | Marca o desmarca |
 | `POST`, `DELETE /recipes/{id}/share` | Enciende o apaga el enlace |

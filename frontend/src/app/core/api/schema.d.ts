@@ -4,6 +4,270 @@
  */
 
 export interface paths {
+    "/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Crea la cuenta e inicia sesión */
+        post: operations["auth.register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Inicia sesión
+         * @description Si el correo o la contraseña no coinciden, responde 422 con el error en `email`.
+         */
+        post: operations["auth.login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cierra la sesión */
+        post: operations["auth.logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** La cuenta con sesión abierta */
+        get: operations["me.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Cambia el nombre, el tema o la letra de la cuenta
+         * @description Solo cambia los campos que llegan.
+         */
+        patch: operations["me.update"];
+        trace?: never;
+    };
+    "/recipes/{recipe}/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sube una foto a la receta
+         * @description Queda al final de la galería. No cambia `version`. Responde 422 si la receta ya tiene 8 fotos.
+         */
+        post: operations["recipes.images.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/images/{image}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Borra una foto
+         * @description Si era la portada o la foto de un paso, ese lugar queda vacío. No cambia `version`.
+         */
+        delete: operations["images.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * La alacena: las recetas de la cuenta
+         * @description Los filtros se pueden combinar. Trae 24 por página.
+         */
+        get: operations["recipes.index"];
+        put?: never;
+        /**
+         * Crea un borrador vacío
+         * @description Responde 422 si la cuenta ya tiene 300 recetas.
+         */
+        post: operations["recipes.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/recipes/{recipe}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lee una receta completa */
+        get: operations["recipes.show"];
+        /**
+         * Guarda la receta completa
+         * @description Los ingredientes, pasos y etiquetas que no llegan se borran. Si `version` ya no es la
+         *     actual, responde 409 y no guarda nada.
+         */
+        put: operations["recipes.update"];
+        post?: never;
+        /** Manda la receta a la papelera */
+        delete: operations["recipes.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/recipes/{recipe}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Duplica la receta, con sus fotos
+         * @description La copia empieza sin enlace público y sin marcar como favorita. Responde 422 si la cuenta
+         *     ya tiene 300 recetas.
+         */
+        post: operations["recipes.duplicate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/recipes/{recipe}/favorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Marca o desmarca la receta como favorita
+         * @description No cambia `version`.
+         */
+        put: operations["recipes.favorite"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Las etiquetas de la cuenta, en orden alfabético */
+        get: operations["tags.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/shared/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lee una receta compartida, sin sesión
+         * @description Responde 404 si el enlace no existe o está apagado.
+         */
+        get: operations["shared.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/recipes/{recipe}/share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Enciende el enlace público
+         * @description Si ya estaba encendido, devuelve el mismo. No cambia `version`.
+         */
+        post: operations["recipes.share"];
+        /**
+         * Apaga el enlace público
+         * @description El enlace anterior deja de abrir para siempre. No cambia `version`.
+         */
+        delete: operations["recipes.unshare"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/sanctum/csrf-cookie": {
         parameters: {
             query?: never;
@@ -41,8 +305,317 @@ export interface paths {
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: never;
-    responses: never;
+    schemas: {
+        /**
+         * Category
+         * @enum {string}
+         */
+        Category: "desayuno" | "comida" | "cena" | "postre" | "pan" | "bebida" | "salsa" | "botana";
+        /**
+         * Difficulty
+         * @enum {string}
+         */
+        Difficulty: "facil" | "media" | "dificil";
+        /** FavoriteRecipeRequest */
+        FavoriteRecipeRequest: {
+            is_favorite: boolean;
+        };
+        /**
+         * FontId
+         * @enum {string}
+         */
+        FontId: "redondita" | "cuaderno" | "caricatura" | "pasteleria" | "maquina" | "clarita";
+        /** ImageResource */
+        ImageResource: {
+            /** @example 01kdjq5v0000000000000000m1 */
+            id: string;
+            /**
+             * Format: uri
+             * @description WebP de hasta 1600 px por lado.
+             */
+            url_large: string;
+            /**
+             * Format: uri
+             * @description WebP de hasta 480 px por lado, para la alacena.
+             */
+            url_small: string;
+            /** @example 1600 */
+            width: number;
+            /** @example 1200 */
+            height: number;
+            position: number;
+        };
+        /** IngredientResource */
+        IngredientResource: {
+            /** @example Para la masa */
+            group_name: string | null;
+            /** @example Harina de trigo */
+            name: string;
+            /** @example 500 */
+            quantity: number | null;
+            unit: components["schemas"]["Unit"] | null;
+            /** @example Cernida */
+            note: string | null;
+        };
+        /** LoginRequest */
+        LoginRequest: {
+            /** Format: email */
+            email: string;
+            password: string;
+        };
+        /** RecipeResource */
+        RecipeResource: {
+            /** @example 01kdjq5v0000000000000000r1 */
+            id: string;
+            /**
+             * @description Vacío mientras el borrador no tenga título.
+             * @example Conchas de vainilla
+             */
+            title: string;
+            /** @example Pan dulce suave con costra crujiente. */
+            description: string;
+            category: components["schemas"]["Category"] | null;
+            /** @example 12 */
+            servings: number;
+            /** @example 40 */
+            prep_minutes: number | null;
+            /** @example 20 */
+            cook_minutes: number | null;
+            difficulty: components["schemas"]["Difficulty"] | null;
+            theme_id: components["schemas"]["ThemeId"] | null;
+            font_id: components["schemas"]["FontId"] | null;
+            /** @description Una de las fotos de `images`. */
+            cover_image_id: string | null;
+            is_favorite: boolean;
+            /** @description null si el enlace está apagado. La página pública es `/r/{share_token}`. */
+            share_token: string | null;
+            /**
+             * @description Se manda de regreso al guardar.
+             * @example 3
+             */
+            version: number;
+            ingredients: components["schemas"]["IngredientResource"][];
+            steps: components["schemas"]["StepResource"][];
+            images: components["schemas"]["ImageResource"][];
+            tags: components["schemas"]["TagResource"][];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /** RecipeSummaryResource */
+        RecipeSummaryResource: {
+            /** @example 01kdjq5v0000000000000000r1 */
+            id: string;
+            /**
+             * @description Vacío mientras el borrador no tenga título.
+             * @example Conchas de vainilla
+             */
+            title: string;
+            category: components["schemas"]["Category"] | null;
+            /** @example 12 */
+            servings: number;
+            /** @example 40 */
+            prep_minutes: number | null;
+            /** @example 20 */
+            cook_minutes: number | null;
+            difficulty: components["schemas"]["Difficulty"] | null;
+            theme_id: components["schemas"]["ThemeId"] | null;
+            font_id: components["schemas"]["FontId"] | null;
+            cover_image: components["schemas"]["ImageResource"] | null;
+            is_favorite: boolean;
+            tags: components["schemas"]["TagResource"][];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /** RegisterRequest */
+        RegisterRequest: {
+            name: string;
+            /** Format: email */
+            email: string;
+            /** @description Entre 8 y 72 caracteres. */
+            password: string;
+        };
+        /** SaveRecipeRequest */
+        SaveRecipeRequest: {
+            /** @description La versión que se leyó. Si ya no es la actual, responde 409 y no guarda nada. */
+            version: number;
+            title: string | null;
+            description: string | null;
+            category: components["schemas"]["Category"] | null;
+            servings: number;
+            prep_minutes: number | null;
+            cook_minutes: number | null;
+            difficulty: components["schemas"]["Difficulty"] | null;
+            theme_id: components["schemas"]["ThemeId"] | null;
+            font_id: components["schemas"]["FontId"] | null;
+            /** @description Una foto de esta misma receta. */
+            cover_image_id: string | null;
+            /** @description En el orden en que se muestran. */
+            ingredients: {
+                group_name: string | null;
+                name: string;
+                /** @description Se redondea a 3 decimales. */
+                quantity: number | null;
+                unit: components["schemas"]["Unit"] | null;
+                note: string | null;
+            }[];
+            /** @description En el orden en que se siguen. */
+            steps: {
+                text: string;
+                timer_seconds: number | null;
+                /** @description Una foto de esta misma receta. */
+                image_id: string | null;
+            }[];
+            /** @description Nombres de etiqueta. Las que no existen se crean. */
+            tags: string[];
+        };
+        /** ShareLinkResource */
+        ShareLinkResource: {
+            /**
+             * @description La página pública es `/r/{share_token}`.
+             * @example ejemplo-conchas-de-vainilla
+             */
+            share_token: string;
+        };
+        /** SharedImageResource */
+        SharedImageResource: {
+            /** Format: uri */
+            url_large: string;
+            /** Format: uri */
+            url_small: string;
+            /** @example 1600 */
+            width: number;
+            /** @example 1200 */
+            height: number;
+        };
+        /** SharedRecipeResource */
+        SharedRecipeResource: {
+            /** @example Conchas de vainilla */
+            title: string;
+            /** @example Pan dulce suave con costra crujiente. */
+            description: string;
+            category: components["schemas"]["Category"] | null;
+            /** @example 12 */
+            servings: number;
+            /** @example 40 */
+            prep_minutes: number | null;
+            /** @example 20 */
+            cook_minutes: number | null;
+            difficulty: components["schemas"]["Difficulty"] | null;
+            /** @description El de la receta o, si no tiene, el de la cuenta. */
+            theme_id: components["schemas"]["ThemeId"];
+            /** @description La de la receta o, si no tiene, la de la cuenta. */
+            font_id: components["schemas"]["FontId"];
+            cover_image: components["schemas"]["SharedImageResource"] | null;
+            ingredients: components["schemas"]["IngredientResource"][];
+            steps: {
+                text: string;
+                timer_seconds: number | null;
+                image: components["schemas"]["SharedImageResource"] | null;
+            }[];
+            images: components["schemas"]["SharedImageResource"][];
+        };
+        /** StepResource */
+        StepResource: {
+            /** @example Amasa hasta que la masa quede lisa. */
+            text: string;
+            /** @example 600 */
+            timer_seconds: number | null;
+            /** @description Una de las fotos de `images`. */
+            image_id: string | null;
+        };
+        /** TagResource */
+        TagResource: {
+            /** @example Pan dulce */
+            name: string;
+            /**
+             * @description El valor para filtrar la alacena con `tag`.
+             * @example pan-dulce
+             */
+            slug: string;
+        };
+        /**
+         * ThemeId
+         * @enum {string}
+         */
+        ThemeId: "fresita" | "conchita" | "matcha" | "moras";
+        /**
+         * Unit
+         * @enum {string}
+         */
+        Unit: "g" | "kg" | "ml" | "l" | "taza" | "cucharada" | "cucharadita" | "pieza" | "pizca" | "al gusto";
+        /** UpdateMeRequest */
+        UpdateMeRequest: {
+            name?: string;
+            theme_id?: components["schemas"]["ThemeId"];
+            font_id?: components["schemas"]["FontId"];
+        };
+        /** UploadImageRequest */
+        UploadImageRequest: {
+            /**
+             * Format: binary
+             * @description JPEG, PNG o WebP de hasta 4 MB.
+             */
+            image: string;
+        };
+        /** UserResource */
+        UserResource: {
+            /** @example 01kdjq5v0000000000000000a1 */
+            id: string;
+            /** @example Lupita */
+            name: string;
+            /**
+             * Format: email
+             * @example lupita@example.com
+             */
+            email: string;
+            theme_id: components["schemas"]["ThemeId"];
+            font_id: components["schemas"]["FontId"];
+        };
+    };
+    responses: {
+        /** @description Validation error */
+        ValidationException: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    /** @description Errors overview. */
+                    message: string;
+                    /** @description A detailed description of each field that failed validation. */
+                    errors: {
+                        [key: string]: string[];
+                    };
+                };
+            };
+        };
+        /** @description Not found */
+        ModelNotFoundException: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    /** @description Error overview. */
+                    message: string;
+                };
+            };
+        };
+        /** @description Unauthenticated */
+        AuthenticationException: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    /** @description Error overview. */
+                    message: string;
+                };
+            };
+        };
+    };
     parameters: never;
     requestBodies: never;
     headers: never;
@@ -50,6 +623,527 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    "auth.register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterRequest"];
+            };
+        };
+        responses: {
+            /** @description `UserResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserResource"];
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+            /** @description Demasiados intentos */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "auth.login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            /** @description `UserResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserResource"];
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+            /** @description Demasiados intentos */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "auth.logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "me.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `UserResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "me.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateMeRequest"];
+            };
+        };
+        responses: {
+            /** @description `UserResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "recipes.images.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipe: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["UploadImageRequest"];
+            };
+        };
+        responses: {
+            /** @description `ImageResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ImageResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "images.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                image: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "recipes.index": {
+        parameters: {
+            query?: {
+                /** @description Busca en el título. */
+                search?: string | null;
+                category?: components["schemas"]["Category"] | null;
+                /** @description El slug de la etiqueta. */
+                tag?: string | null;
+                /** @description Con true, solo las favoritas. */
+                favorite?: boolean | null;
+                /** @description El next_cursor de la página anterior. */
+                cursor?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `RecipeSummaryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecipeSummaryResource"][];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description The "cursor" that points to the next set of items. */
+                            next_cursor: string | null;
+                            /** @description The "cursor" that points to the previous set of items. */
+                            prev_cursor: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "recipes.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `RecipeResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecipeResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "recipes.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipe: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `RecipeResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecipeResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "recipes.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipe: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveRecipeRequest"];
+            };
+        };
+        responses: {
+            /** @description `RecipeResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecipeResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            /** @description An error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Error overview.
+                         * @example La receta cambió en otro lugar.
+                         */
+                        message: string;
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "recipes.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipe: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "recipes.duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipe: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `RecipeResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecipeResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "recipes.favorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipe: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FavoriteRecipeRequest"];
+            };
+        };
+        responses: {
+            /** @description `RecipeSummaryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RecipeSummaryResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "tags.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `TagResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TagResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "shared.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `SharedRecipeResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SharedRecipeResource"];
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "recipes.share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipe: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ShareLinkResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShareLinkResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "recipes.unshare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipe: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
     "sanctum.csrf-cookie": {
         parameters: {
             query?: never;

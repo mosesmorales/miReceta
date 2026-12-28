@@ -1,0 +1,167 @@
+{
+    "openapi": "3.1.2",
+    "info": {
+        "title": "miReceta",
+        "version": "0.0.1"
+    },
+    "servers": [
+        {
+            "url": "/api"
+        }
+    ],
+    "paths": {
+        "/sanctum/csrf-cookie": {
+            "get": {
+                "operationId": "sanctum.csrf-cookie",
+                "summary": "Return an empty response simply to trigger the storage of the CSRF cookie in the browser",
+                "tags": [
+                    "CsrfCookie"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content\n\nNo content",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "operationId": "health",
+                "summary": "Revisa la app, la base de datos y el almac\u00e9n de fotos",
+                "tags": [
+                    "Health"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "ok",
+                                                "error"
+                                            ]
+                                        },
+                                        "checks": {
+                                            "type": "object",
+                                            "properties": {
+                                                "database": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "ok",
+                                                        "error"
+                                                    ]
+                                                },
+                                                "storage": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "ok",
+                                                        "error"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "database",
+                                                "storage"
+                                            ]
+                                        },
+                                        "database_version": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "database_time": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "checks",
+                                        "database_version",
+                                        "database_time"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "ok",
+                                                "error"
+                                            ]
+                                        },
+                                        "checks": {
+                                            "type": "object",
+                                            "properties": {
+                                                "database": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "ok",
+                                                        "error"
+                                                    ]
+                                                },
+                                                "storage": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "ok",
+                                                        "error"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "database",
+                                                "storage"
+                                            ]
+                                        },
+                                        "database_version": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "database_time": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "checks",
+                                        "database_version",
+                                        "database_time"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

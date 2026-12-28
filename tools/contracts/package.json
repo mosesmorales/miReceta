@@ -1,0 +1,12 @@
+{
+  "name": "contracts",
+  "private": true,
+  "engines": { "node": ">=24.15.0 <25" },
+  "scripts": {
+    "generate": "openapi-typescript ../../contracts/openapi.json -o ../../frontend/src/app/core/api/schema.d.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "^5.9.0"
+  }
+}

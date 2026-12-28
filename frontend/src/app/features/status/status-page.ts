@@ -1,13 +1,9 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed } from '@angular/core';
+import type { paths } from '../../core/api/schema';
 import { APP_NAME } from '../../core/app-name';
 
-interface Health {
-  status: 'ok' | 'error';
-  checks: { database: 'ok' | 'error'; storage: 'ok' | 'error' };
-  database_version: string | null;
-  database_time: string | null;
-}
+type Health = paths['/health']['get']['responses']['200']['content']['application/json'];
 
 /** Temporary home page: proves that Angular, Laravel, Neon and the bucket talk to each other. */
 @Component({

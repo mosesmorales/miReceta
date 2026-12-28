@@ -13,6 +13,10 @@ class HealthController
     {
         $report = $health->check();
 
-        return response()->json($report, $report['status'] === 'ok' ? 200 : 503);
+        if ($report['status'] === 'error') {
+            return response()->json($report, 503);
+        }
+
+        return response()->json($report);
     }
 }

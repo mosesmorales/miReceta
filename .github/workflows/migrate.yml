@@ -1,0 +1,51 @@
+name: Migraciones
+
+# Every migration only adds, because it can finish before or after the deployment.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    # Forks cannot read the secrets.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    name: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: migrate-${{ github.event_name == 'push' && 'production' || 'preview' }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      APP_ENV: production
+      DB_CONNECTION: pgsql
+      CACHE_STORE: array
+      LOG_CHANNEL: stderr
+      DB_URL: ${{ github.event_name == 'push' && secrets.PRODUCTION_DB_DIRECT_URL || secrets.PREVIEW_DB_DIRECT_URL }}
+    steps:
+      - name: Revisa el secreto
+        working-directory: .
+        run: |
+          if [[ -z "$DB_URL" ]]; then
+            echo "::error::Falta el secreto PRODUCTION_DB_DIRECT_URL o PREVIEW_DB_DIRECT_URL."
+            exit 1
+          fi
+          if [[ "$DB_URL" == *-pooler* ]]; then
+            echo "::error::El secreto debe llevar la dirección directa de Neon, sin -pooler."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_pgsql, intl, zip, gd, exif
+          coverage: none
+      - run: composer install --no-dev --no-interaction --no-progress --prefer-dist
+      - run: php artisan migrate --force

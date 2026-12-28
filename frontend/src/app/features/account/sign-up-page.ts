@@ -15,7 +15,7 @@ import { PasswordField } from './password-field';
   imports: [AccountFrame, Button, Control, Field, FormField, Notice, PasswordField, RouterLink],
   template: `
     <app-account-frame
-      heading="Crea tu cuenta"
+      heading="Crear cuenta"
       text="Un lugar bonito para guardar todas tus recetas."
     >
       <form novalidate class="grid gap-5" (submit)="submit($event)">

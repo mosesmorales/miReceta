@@ -14,7 +14,7 @@ import { PasswordField } from './password-field';
   selector: 'app-sign-in-page',
   imports: [AccountFrame, Button, Control, Field, FormField, Notice, PasswordField, RouterLink],
   template: `
-    <app-account-frame heading="Entra a tu alacena" text="Tus recetas te están esperando.">
+    <app-account-frame heading="Entrar" text="Tus recetas te están esperando.">
       <form novalidate class="grid gap-5" (submit)="submit($event)">
         <app-field label="Correo" [error]="form.error('email')">
           <input

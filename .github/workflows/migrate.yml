@@ -28,6 +28,8 @@ jobs:
       DB_CONNECTION: pgsql
       CACHE_STORE: array
       LOG_CHANNEL: stderr
+      # The Neon compute each environment must use. Swapped secrets would migrate the wrong branch.
+      EXPECTED_ENDPOINT: ${{ github.event_name == 'push' && 'ep-fragrant-lab-bl5mm4y9' || 'ep-dry-silence-blnal1hh' }}
       DB_URL: ${{ github.event_name == 'push' && secrets.PRODUCTION_DB_DIRECT_URL || secrets.PREVIEW_DB_DIRECT_URL }}
     steps:
       - name: Revisa el secreto
@@ -39,6 +41,10 @@ jobs:
           fi
           if [[ "$DB_URL" == *-pooler* ]]; then
             echo "::error::El secreto debe llevar la dirección directa de Neon, sin -pooler."
+            exit 1
+          fi
+          if [[ "$DB_URL" != *"@$EXPECTED_ENDPOINT."* ]]; then
+            echo "::error::El secreto apunta a otra rama de Neon. Debe usar $EXPECTED_ENDPOINT."
             exit 1
           fi
       - uses: actions/checkout@v7

@@ -287,11 +287,11 @@
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
                     },
-                    "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
-                    },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
                     }
                 }
             }
@@ -330,7 +330,7 @@
         "/recipes": {
             "get": {
                 "operationId": "recipes.index",
-                "description": "Los filtros se pueden combinar. Trae 24 por p\u00e1gina.",
+                "description": "Los filtros se pueden combinar. Trae 24 por p\u00e1gina, primero las m\u00e1s nuevas.",
                 "summary": "La alacena: las recetas de la cuenta",
                 "tags": [
                     "Recipes"
@@ -548,6 +548,7 @@
                         "name": "recipe",
                         "in": "path",
                         "required": true,
+                        "description": "The recipe ID",
                         "schema": {
                             "type": "string"
                         }
@@ -592,6 +593,7 @@
                         "name": "recipe",
                         "in": "path",
                         "required": true,
+                        "description": "The recipe ID",
                         "schema": {
                             "type": "string"
                         }
@@ -626,19 +628,24 @@
                             }
                         }
                     },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
                     "409": {
-                        "description": "An error",
+                        "description": "La receta cambi\u00f3 en otro lugar",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
                                         "message": {
-                                            "type": "string",
-                                            "description": "Error overview.",
-                                            "examples": [
-                                                "La receta cambi\u00f3 en otro lugar."
-                                            ]
+                                            "type": "string"
                                         }
                                     },
                                     "required": [
@@ -647,15 +654,6 @@
                                 }
                             }
                         }
-                    },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    },
-                    "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
                     }
                 }
             },
@@ -670,6 +668,7 @@
                         "name": "recipe",
                         "in": "path",
                         "required": true,
+                        "description": "The recipe ID",
                         "schema": {
                             "type": "string"
                         }
@@ -701,6 +700,7 @@
                         "name": "recipe",
                         "in": "path",
                         "required": true,
+                        "description": "The recipe ID",
                         "schema": {
                             "type": "string"
                         }
@@ -725,11 +725,11 @@
                             }
                         }
                     },
-                    "404": {
-                        "$ref": "#/components/responses/ModelNotFoundException"
-                    },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -750,6 +750,7 @@
                         "name": "recipe",
                         "in": "path",
                         "required": true,
+                        "description": "The recipe ID",
                         "schema": {
                             "type": "string"
                         }
@@ -887,6 +888,7 @@
                         "name": "recipe",
                         "in": "path",
                         "required": true,
+                        "description": "The recipe ID",
                         "schema": {
                             "type": "string"
                         }
@@ -931,6 +933,7 @@
                         "name": "recipe",
                         "in": "path",
                         "required": true,
+                        "description": "The recipe ID",
                         "schema": {
                             "type": "string"
                         }

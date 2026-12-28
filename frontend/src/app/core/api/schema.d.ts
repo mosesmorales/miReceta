@@ -128,7 +128,7 @@ export interface paths {
         };
         /**
          * La alacena: las recetas de la cuenta
-         * @description Los filtros se pueden combinar. Trae 24 por página.
+         * @description Los filtros se pueden combinar. Trae 24 por página, primero las más nuevas.
          */
         get: operations["recipes.index"];
         put?: never;
@@ -901,6 +901,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The recipe ID */
                 recipe: string;
             };
             cookie?: never;
@@ -927,6 +928,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The recipe ID */
                 recipe: string;
             };
             cookie?: never;
@@ -950,17 +952,13 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             404: components["responses"]["ModelNotFoundException"];
-            /** @description An error */
+            /** @description La receta cambió en otro lugar */
             409: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": {
-                        /**
-                         * @description Error overview.
-                         * @example La receta cambió en otro lugar.
-                         */
                         message: string;
                     };
                 };
@@ -973,6 +971,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The recipe ID */
                 recipe: string;
             };
             cookie?: never;
@@ -995,6 +994,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The recipe ID */
                 recipe: string;
             };
             cookie?: never;
@@ -1022,6 +1022,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The recipe ID */
                 recipe: string;
             };
             cookie?: never;
@@ -1101,6 +1102,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The recipe ID */
                 recipe: string;
             };
             cookie?: never;
@@ -1127,6 +1129,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The recipe ID */
                 recipe: string;
             };
             cookie?: never;

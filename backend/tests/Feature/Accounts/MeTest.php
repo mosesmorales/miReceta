@@ -1,0 +1,51 @@
+<?php
+
+use App\Modules\Accounts\Models\User;
+use App\Modules\Accounts\Services\AccountAppearance;
+use App\Shared\Enums\FontId;
+use App\Shared\Enums\ThemeId;
+
+beforeEach(function () {
+    $this->user = User::create(['name' => 'Ana', 'email' => 'ana@example.com', 'password' => 'secret-123']);
+    $this->other = User::create(['name' => 'Beto', 'email' => 'beto@example.com', 'password' => 'secret-123']);
+    $this->actingAs($this->user);
+});
+
+it('shows only the account with the session', function () {
+    $this->getJson('/api/me')->assertOk()->assertExactJson(['data' => [
+        'id' => $this->user->id, 'name' => 'Ana', 'email' => 'ana@example.com',
+        'theme_id' => 'fresita', 'font_id' => 'redondita',
+    ]]);
+});
+
+it('saves only the fields that arrive', function () {
+    $this->patchJson('/api/me', ['theme_id' => 'moras'])
+        ->assertOk()->assertJsonPath('data.theme_id', 'moras')->assertJsonPath('data.font_id', 'redondita');
+    $this->patchJson('/api/me', ['name' => 'Ana María', 'font_id' => 'caricatura'])->assertOk();
+
+    expect($this->user->refresh())
+        ->name->toBe('Ana María')->theme_id->toBe(ThemeId::Moras)->font_id->toBe(FontId::Caricatura)
+        ->and($this->other->refresh())->name->toBe('Beto')->theme_id->toBe(ThemeId::Fresita);
+});
+
+it('does not change the email, the password or the id', function () {
+    $before = $this->user->refresh()->getAttributes();
+
+    $this->patchJson('/api/me', ['email' => 'x@example.com', 'password' => 'another-123', 'id' => $this->other->id])
+        ->assertOk();
+
+    expect($this->user->refresh()->getAttributes())->toBe($before);
+});
+
+it('rejects a theme or a font that does not exist', function () {
+    $this->patchJson('/api/me', ['theme_id' => 'neon', 'font_id' => null, 'name' => ''])
+        ->assertJsonValidationErrors(['theme_id' => 'El valor elegido en tema no es válido.', 'font_id', 'name']);
+});
+
+it('tells other modules the theme and font of an account', function () {
+    $this->other->update(['theme_id' => ThemeId::Matcha, 'font_id' => FontId::Cuaderno]);
+    $appearance = app(AccountAppearance::class);
+
+    expect($appearance->themeFor($this->other->id))->toBe(ThemeId::Matcha)
+        ->and($appearance->fontFor($this->other->id))->toBe(FontId::Cuaderno);
+});

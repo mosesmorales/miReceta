@@ -1,0 +1,127 @@
+/* Read from a distance and with busy hands: nothing here is smaller than 22 px. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+app-notice,
+[appButton] {
+  font-size: inherit;
+}
+
+[appButton] {
+  min-height: 3.5rem;
+  padding-inline: 1rem;
+}
+
+.round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+}
+
+.round:hover {
+  background: var(--surface);
+}
+
+.round svg {
+  width: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.track {
+  height: 0.5rem;
+  background: var(--decor);
+}
+
+.track div {
+  height: 100%;
+  border-radius: 0 1rem 1rem 0;
+  background: var(--primary);
+  transition: inline-size 0.25s ease-out;
+}
+
+.keep-on {
+  display: block;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.step-text {
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  max-height: 38dvh;
+  border-radius: 1.5rem;
+  object-fit: cover;
+}
+
+@media (width >= 48rem) {
+  .with-photo {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .photo {
+    max-height: 60dvh;
+  }
+}
+
+/* The buttons stay under the thumb even when the step is long. */
+.dock {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid var(--decor);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bg);
+}
+
+.chip {
+  display: flex;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: 1.75rem;
+  background: var(--surface);
+}
+
+.chip button {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  cursor: pointer;
+}
+
+.chip button:focus-visible {
+  outline-offset: -4px;
+  border-radius: 1.75rem;
+}
+
+.chip.done {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.chip.done button:focus-visible {
+  outline-color: var(--on-primary);
+}

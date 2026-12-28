@@ -44,7 +44,12 @@ scripts/php.sh composer analyse          # Larastan
 scripts/php.sh composer modules          # Deptrac
 scripts/php.sh composer test             # Pest
 scripts/sync-contracts.sh                # si cambió la API; sube los archivos que genere
+
+# e2e/ (con docker compose arriba; preparación en e2e/README.md)
+npm run format:check && npm run typecheck && npm test
 ```
+
+Si `e2e` falla en CI, el reporte con las trazas queda 7 días en la página de la corrida, como `playwright-report`.
 
 ## Reglas de módulos
 

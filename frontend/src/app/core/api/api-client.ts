@@ -21,7 +21,7 @@ interface AnyOptions {
 /**
  * Calls the API with the paths and types of the contract. Rejects with an ApiError.
  *
- *     await api.put('/recipes/{id}/favorite', { path: { id }, body: { is_favorite: true } });
+ *     await api.put('/recipes/{recipe}/favorite', { path: { recipe }, body: { is_favorite: true } });
  *
  * To load data into a page, use `apiResource`.
  */

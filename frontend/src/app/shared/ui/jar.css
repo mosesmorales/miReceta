@@ -5,7 +5,8 @@
 }
 
 :host(.on-shelf) {
-  padding: 0 0.5rem 1.75rem;
+  /* The jars stand on the board, not behind its edge. */
+  padding: 0 0.5rem calc(var(--shelf-height) * 0.8 + var(--trim-height));
 }
 
 /* The jars of a shelf arrive one after another. */
@@ -53,14 +54,14 @@
 }
 
 :host(.on-shelf)::before {
-  bottom: 0.75rem;
-  height: 1rem;
+  bottom: var(--trim-height);
+  height: var(--shelf-height);
   background: var(--shelf);
 }
 
 :host(.on-shelf)::after {
   bottom: 0;
-  height: 0.75rem;
+  height: var(--trim-height);
   background: var(--shelf-trim);
   filter: drop-shadow(0 1px 1px var(--shadow));
 }
@@ -76,6 +77,22 @@
   max-width: 14rem;
   margin-inline: auto;
   aspect-ratio: 5 / 7;
+  transition: translate var(--duration) var(--ease-soft);
+}
+
+.jar:has(.link:hover, .link:focus-visible) {
+  translate: 0 -0.25rem;
+}
+
+/* Where the jar touches the board. */
+.jar::before {
+  content: '';
+  position: absolute;
+  inset: auto 2% -0.375rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--shadow);
+  filter: blur(5px);
 }
 
 .glass {
@@ -86,8 +103,8 @@
   border-radius: var(--jar-radius);
   background: var(--glass);
   box-shadow:
-    0 0 0 1.5px var(--border),
-    0 6px 10px -2px var(--shadow);
+    0 0 0 1px color-mix(in srgb, var(--border) 75%, transparent),
+    var(--elevation-2);
 }
 
 .glass img {
@@ -103,28 +120,60 @@
   inset: var(--filling-top) 0 0;
 }
 
+/* A cylinder: dark at the sides, bright at the shoulder, thick at the base. */
 .shine {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   border-radius: inherit;
+  background:
+    linear-gradient(transparent 94%, rgb(255 255 255 / 0.4) 95% 96.5%, transparent 98%),
+    linear-gradient(rgb(0 0 0 / 0.2), transparent 14%),
+    linear-gradient(
+      90deg,
+      rgb(20 18 10 / 0.3),
+      rgb(20 18 10 / 0.06) 9%,
+      transparent 20% 74%,
+      rgb(20 18 10 / 0.08) 90%,
+      rgb(20 18 10 / 0.34)
+    );
+  box-shadow:
+    inset 0 0 14px rgb(255 255 255 / 0.4),
+    inset 0 -10px 14px -8px rgb(20 18 10 / 0.3);
+}
+
+/* Reflection of the window. */
+.shine::before {
+  content: '';
+  position: absolute;
+  inset: 7% auto 10% 8%;
+  width: 9%;
+  border-radius: 999px;
   opacity: var(--glass-shine);
-  background: linear-gradient(
-      100deg,
-      transparent 6%,
-      rgb(255 255 255 / 0.5) 7% 12%,
-      transparent 13% 15%,
-      rgb(255 255 255 / 0.3) 16% 18%,
-      transparent 19%
-    )
-    no-repeat;
-  box-shadow: inset 0 0 14px rgb(255 255 255 / 0.55);
+  background: linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.3) 55%, transparent);
+  box-shadow: 0.75rem 0 0 -0.1875rem rgb(255 255 255 / 0.22);
+}
+
+/* A gleam that crosses the glass on hover. */
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: -10% auto -10% 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.4), transparent);
+  transform: translateX(-140%) skewX(-14deg);
+}
+
+.jar:has(.link:hover, .link:focus-visible) .shine::after {
+  transform: translateX(320%) skewX(-14deg);
+  transition: transform 0.9s var(--ease-soft);
 }
 
 .lid {
   position: absolute;
   inset: 0 0 auto;
   aspect-ratio: 200 / 72;
-  filter: drop-shadow(0 2px 2px var(--shadow));
+  filter: drop-shadow(0 3px 3px var(--shadow));
   transform-origin: 90% 80%;
   transition: transform var(--duration) var(--ease);
 }
@@ -165,7 +214,7 @@
   outline: var(--label-line);
   outline-offset: var(--label-inset);
   background: var(--label);
-  box-shadow: 0 1px 3px var(--shadow);
+  box-shadow: var(--elevation-1);
   font-size: var(--label-size);
   font-weight: 600;
   line-height: 1.35;
@@ -219,13 +268,13 @@
   padding: 0.3125rem;
   border-radius: 999px;
   background: var(--surface);
-  box-shadow: 0 1px 3px var(--shadow);
+  box-shadow: var(--elevation-2);
   fill: none;
   stroke: var(--primary);
   stroke-width: var(--icon-stroke);
   stroke-linejoin: round;
   transition:
-    transform 0.15s,
+    transform 0.35s var(--ease),
     fill 0.2s;
 }
 

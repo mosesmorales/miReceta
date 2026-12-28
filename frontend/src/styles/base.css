@@ -50,6 +50,8 @@
     --jar-art-1: var(--sticker-1);
     --jar-art-2: var(--sticker-1);
     --jar-art-3: var(--sticker-1);
+    --shelf-height: 1rem;
+    --trim-height: 0.75rem;
     --label-size: 1rem;
     --label-inset: -5px;
 

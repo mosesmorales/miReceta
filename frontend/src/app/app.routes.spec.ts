@@ -1,7 +1,7 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { apiErrorInterceptor } from './core/api/api-interceptors';
@@ -14,7 +14,7 @@ describe('routes', () => {
       providers: [
         provideHttpClient(withInterceptors([apiErrorInterceptor])),
         provideHttpClientTesting(),
-        provideRouter(routes),
+        provideRouter(routes, withComponentInputBinding()),
       ],
     });
     const harness = await RouterTestingHarness.create();
@@ -28,9 +28,13 @@ describe('routes', () => {
       request.flush({ data: { id: '01', name: 'Ana' } as User });
     }
     await visit;
-    await harness.fixture.whenStable();
 
     const page = harness.fixture.nativeElement as HTMLElement;
+    // Not whenStable: a page can still be waiting for its own data.
+    await vi.waitFor(() => {
+      harness.detectChanges();
+      expect(page.querySelector('h1')).not.toBeNull();
+    });
     return {
       url: TestBed.inject(Router).url,
       heading: page.querySelector('h1')?.textContent,

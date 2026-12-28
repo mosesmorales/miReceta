@@ -1,0 +1,150 @@
+<ol appSortable class="grid gap-3" (moved)="list.move($event)">
+  @for (step of list.rows(); track step.key; let i = $index) {
+    @let field = fields[i];
+    @let photo = photoOf(step);
+    <li appSortableItem class="step" [id]="'step-' + step.key">
+      <div class="flex items-center gap-1">
+        <button
+          appSortableHandle
+          class="tool"
+          [attr.aria-label]="'Mover con las flechas: ' + list.name(i)"
+        >
+          <app-editor-icon name="grip" />
+        </button>
+        <h3 class="flex-1 text-xl font-semibold" [id]="'step-title-' + step.key">
+          Paso {{ i + 1 }}
+        </h3>
+        <button
+          type="button"
+          class="tool"
+          [attr.aria-label]="'Opciones: ' + list.name(i)"
+          (click)="list.openOptions(step)"
+        >
+          <app-editor-icon name="more" />
+        </button>
+      </div>
+      <div class="grid gap-3 px-2 pb-2">
+        <textarea
+          appControl
+          rows="3"
+          class="field-sizing-content min-h-24"
+          placeholder="Mezcla la harina con el azúcar…"
+          [class.wrong]="lacksText(step)"
+          [attr.aria-labelledby]="'step-title-' + step.key"
+          [attr.aria-describedby]="lacksText(step) ? 'step-error-' + step.key : null"
+          [formField]="field.text"
+        ></textarea>
+        @if (lacksText(step)) {
+          <p class="font-bold text-danger" [id]="'step-error-' + step.key">
+            Escribe qué se hace para que este paso se guarde.
+          </p>
+        }
+
+        @if (step.hasTimer) {
+          @let error = timerError(i);
+          <div>
+            <div class="timer" role="group" aria-label="Temporizador">
+              <app-editor-icon name="timer" class="text-muted" />
+              <label>
+                <input
+                  appControl
+                  type="number"
+                  inputmode="numeric"
+                  placeholder="0"
+                  [attr.aria-describedby]="error ? 'timer-error-' + step.key : null"
+                  [formField]="field.timerMinutes"
+                />
+                min
+              </label>
+              <label>
+                <input
+                  appControl
+                  type="number"
+                  inputmode="numeric"
+                  placeholder="0"
+                  [attr.aria-describedby]="error ? 'timer-error-' + step.key : null"
+                  [formField]="field.timerSeconds"
+                />
+                s
+              </label>
+              <button
+                type="button"
+                class="tool ml-auto"
+                [attr.aria-label]="'Quitar el temporizador del ' + list.name(i)"
+                (click)="removeTimer(step)"
+              >
+                <app-editor-icon name="close" />
+              </button>
+            </div>
+            @if (error) {
+              <p class="mt-1.5 font-bold text-danger" [id]="'timer-error-' + step.key">
+                {{ error }}
+              </p>
+            }
+          </div>
+        }
+
+        @if (photo) {
+          <div class="relative w-40">
+            <img
+              class="aspect-4/3 w-full rounded-2xl object-cover"
+              [src]="photo.url_small"
+              [alt]="'Foto del ' + list.name(i)"
+            />
+            <button
+              type="button"
+              class="tool absolute top-1 right-1 bg-surface"
+              [attr.aria-label]="'Quitar la foto del ' + list.name(i)"
+              (click)="removePhoto(step)"
+            >
+              <app-editor-icon name="close" />
+            </button>
+          </div>
+        }
+
+        @if (!step.hasTimer || !photo) {
+          <div class="flex flex-wrap gap-x-5">
+            @if (!step.hasTimer) {
+              <button type="button" class="link" (click)="addTimer(step)">
+                <app-editor-icon name="timer" />Temporizador
+                <span class="sr-only">del {{ list.name(i) }}</span>
+              </button>
+            }
+            @if (!photo) {
+              <button type="button" class="link" (click)="choosePhoto(step)">
+                <app-editor-icon name="photo" />Foto
+                <span class="sr-only">del {{ list.name(i) }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </li>
+  } @empty {
+    <li class="text-muted">Agrega el primer paso.</li>
+  }
+</ol>
+
+<app-row-feedback [list]="list" />
+
+<button
+  appButton
+  type="button"
+  variant="secondary"
+  class="mt-4"
+  [disabled]="isFull()"
+  (click)="add()"
+>
+  <app-editor-icon name="plus" />Paso
+</button>
+@if (isFull()) {
+  <p class="mt-2 text-muted">Llegaste al tope de {{ max }} pasos.</p>
+}
+
+<app-row-options [list]="list" heading="Opciones del paso" />
+
+<app-sheet heading="Foto del paso" [(open)]="choosingPhoto">
+  @if (choosingPhoto()) {
+    <app-photo-picker (chosen)="setPhoto($event)" />
+  }
+</app-sheet>

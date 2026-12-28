@@ -1,0 +1,126 @@
+@if (content(); as content) {
+  @let recipe = this.recipe()!;
+  <app-recipe-view [recipe]="content">
+    <button
+      recipeCorner
+      type="button"
+      class="screen-only -mt-1 -mr-2 grid size-12 shrink-0 cursor-pointer place-items-center rounded-full text-primary hover:bg-surface"
+      aria-label="Favorita"
+      [attr.aria-pressed]="recipe.is_favorite"
+      (click)="toggleFavorite(recipe)"
+    >
+      <app-recipe-icon name="heart" class="size-7!" [filled]="recipe.is_favorite" />
+    </button>
+
+    <div class="screen-only">
+      <div class="mt-5 flex flex-wrap gap-3">
+        @if (recipe.steps.length) {
+          <a
+            appButton
+            class="w-full sm:w-auto"
+            [routerLink]="['/recetas', recipe.id, 'cocinar']"
+            queryParamsHandling="preserve"
+          >
+            <app-recipe-icon name="pot" /> Cocinar
+          </a>
+        }
+        <a
+          appButton
+          variant="secondary"
+          class="flex-1 px-4! sm:flex-none"
+          [routerLink]="['/recetas', recipe.id, 'editar']"
+        >
+          <app-recipe-icon name="pencil" /> Editar
+        </a>
+        <button
+          appButton
+          type="button"
+          variant="secondary"
+          class="flex-1 px-4! sm:flex-none"
+          (click)="sharing.set(true)"
+        >
+          <app-recipe-icon name="link" /> Compartir
+        </button>
+        <button
+          appButton
+          type="button"
+          variant="secondary"
+          class="px-3!"
+          aria-label="Más opciones"
+          (click)="showingMore.set(true)"
+        >
+          <app-recipe-icon name="more" />
+        </button>
+      </div>
+      @if (actionError()) {
+        <app-notice kind="error" dismissible class="mt-5" (dismissed)="actionError.set('')">
+          {{ actionError() }}
+        </app-notice>
+      }
+    </div>
+  </app-recipe-view>
+
+  <app-share-sheet
+    [recipeId]="recipe.id"
+    [recipeTitle]="name()"
+    [token]="recipe.share_token"
+    (tokenChange)="patch({ share_token: $event })"
+    [(open)]="sharing"
+  />
+
+  <app-sheet heading="Más opciones" [(open)]="showingMore">
+    <div class="grid gap-3">
+      <button appButton type="button" variant="secondary" (click)="print()">
+        <app-recipe-icon name="print" /> Imprimir
+      </button>
+      <button
+        appButton
+        type="button"
+        variant="secondary"
+        [loading]="duplicating()"
+        (click)="duplicate()"
+      >
+        <app-recipe-icon name="copy" /> Duplicar
+      </button>
+      <button appButton type="button" variant="secondary" (click)="askToDelete()">
+        <app-recipe-icon name="trash" class="text-danger" /> Borrar
+      </button>
+    </div>
+  </app-sheet>
+
+  <app-sheet heading="¿Borrar esta receta?" [(open)]="confirmingDelete">
+    <p class="wrap-anywhere">
+      “{{ name() }}” saldrá de tu alacena y no podrás recuperarla desde aquí.
+      @if (recipe.share_token) {
+        Su enlace público también dejará de abrir.
+      }
+    </p>
+    <div class="mt-5 grid gap-3">
+      <button appButton type="button" variant="secondary" (click)="confirmingDelete.set(false)">
+        Conservarla
+      </button>
+      <button appButton type="button" variant="danger" [loading]="deleting()" (click)="delete()">
+        Borrar receta
+      </button>
+    </div>
+  </app-sheet>
+} @else if (loadError(); as error) {
+  <h1 class="sr-only">Receta</h1>
+  <div class="mx-auto max-w-md pt-8">
+    @if (error.status === 404) {
+      <app-empty-state
+        heading="No encontramos esta receta"
+        text="Quizá la borraste o la dirección está incompleta."
+      >
+        <a appButton routerLink="/">Ir a mi alacena</a>
+      </app-empty-state>
+    } @else {
+      <app-empty-state heading="No pudimos abrir la receta" [text]="error.message">
+        <button appButton type="button" (click)="resource.reload()">Intentar otra vez</button>
+      </app-empty-state>
+    }
+  </div>
+} @else {
+  <h1 class="sr-only">Receta</h1>
+  <p role="status" class="grid min-h-[60dvh] place-items-center p-6">Abriendo la receta…</p>
+}

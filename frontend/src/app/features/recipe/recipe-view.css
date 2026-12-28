@@ -1,0 +1,277 @@
+:host {
+  display: block;
+}
+
+/* The same cloth that hangs over the pantry. */
+.awning {
+  height: 2.25rem;
+  background: var(--cloth);
+  mask: var(
+    --cloth-edge,
+    linear-gradient(#000 0 0) 0 0 / 100% 1.625rem no-repeat,
+    radial-gradient(circle at 50% 0, #000 0.5625rem, transparent 0.625rem) 0 1.5625rem / 1.25rem
+      0.6875rem repeat-x
+  );
+}
+
+.intro,
+.body,
+.gallery {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1rem 1rem 0;
+}
+
+.cover {
+  margin-bottom: 1.25rem;
+}
+
+.cover img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card, 1.5rem);
+  box-shadow: 0 4px 14px var(--shadow);
+  object-fit: cover;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.facts dt {
+  color: var(--text-muted);
+}
+
+.facts dd {
+  font-weight: 700;
+}
+
+.body {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 2rem;
+}
+
+/* The list that goes on the fridge door. */
+.ingredients {
+  align-self: start;
+  min-width: 0;
+  padding: 1.25rem;
+  border-radius: var(--radius-card, 1.5rem);
+  background: var(--surface);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.servings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.round {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  border: var(--line, 2px) solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.round:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.round:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reset {
+  width: 100%;
+}
+
+.lines {
+  margin-top: 0.5rem;
+}
+
+.lines li {
+  padding-block: 0.625rem;
+  border-bottom: 2px dotted var(--decor);
+  overflow-wrap: anywhere;
+}
+
+.lines li:last-child {
+  border-bottom: 0;
+}
+
+.steps {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.steps li {
+  display: flex;
+  gap: 0.875rem;
+}
+
+.number {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  place-items: center;
+  margin-top: -0.25rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+
+.step-photo {
+  width: auto;
+  max-width: 100%;
+  max-height: 24rem;
+  margin-top: 0.875rem;
+  border-radius: var(--radius-card, 1.5rem);
+}
+
+.gallery {
+  padding-bottom: 2.5rem;
+}
+
+.gallery ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 45%), 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card, 1.5rem);
+  object-fit: cover;
+}
+
+@media (width >= 48rem) {
+  .intro,
+  .body,
+  .gallery {
+    padding-inline: 2rem;
+  }
+
+  .with-photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .cover {
+    margin-bottom: 0;
+  }
+
+  .body {
+    grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+  }
+
+  .gallery ul {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+}
+
+/* A clean sheet: the recipe, without buttons or decoration. */
+@media print {
+  .awning,
+  .round,
+  .reset,
+  .step-photo,
+  .gallery {
+    display: none;
+  }
+
+  .intro,
+  .body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .with-photo {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cover {
+    width: 12rem;
+    flex: none;
+    margin: 0;
+  }
+
+  .cover img {
+    border-radius: 0.5rem;
+    box-shadow: none;
+  }
+
+  .body {
+    display: block;
+    margin-top: 1.25rem;
+  }
+
+  .ingredients {
+    margin-bottom: 1.25rem;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .servings {
+    justify-content: flex-start;
+    margin-top: 0.25rem;
+  }
+
+  .lines {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  .lines li {
+    padding-block: 0.25rem;
+    break-inside: avoid;
+  }
+
+  .steps {
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  .steps li {
+    margin-bottom: 0.75rem;
+    break-inside: avoid;
+  }
+
+  .number {
+    width: auto;
+    height: auto;
+    margin: 0;
+    background: none;
+    color: inherit;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

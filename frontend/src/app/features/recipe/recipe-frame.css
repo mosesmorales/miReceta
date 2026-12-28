@@ -1,0 +1,16 @@
+/* On paper the recipe leaves its theme behind, or the letters of the dark one would be white. */
+@media print {
+  :host(.recipe-page) {
+    --bg: #fff;
+    --surface: #fff;
+    --text: #000;
+    --text-muted: #444;
+    --primary: #000;
+    --decor: #bbb;
+    min-height: 0;
+  }
+
+  .screen-only {
+    display: none;
+  }
+}

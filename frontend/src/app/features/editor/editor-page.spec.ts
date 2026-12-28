@@ -89,6 +89,22 @@ describe('EditorPage', () => {
     server.expectNone('/api/recipes/r1');
   });
 
+  it('never reads the text of a recipe as HTML', async () => {
+    const text = '<img src="x" onerror="alert(1)">';
+    await openRecipe(
+      recipe({
+        title: text,
+        description: text,
+        ingredients: [{ group_name: text, name: text, quantity: 1, unit: null, note: text }],
+        steps: [{ text, timer_seconds: null, image_id: null }],
+        tags: [{ name: text, slug: 'img' }],
+      }),
+    );
+
+    await shows(text);
+    expect(page().querySelector('img[src="x"], [onerror]')).toBeNull();
+  });
+
   it('stops saving when someone else saved first, until the person chooses', async () => {
     await openRecipe();
     write('La mía');

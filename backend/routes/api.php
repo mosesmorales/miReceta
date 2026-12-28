@@ -16,10 +16,9 @@ Route::get('/health', HealthController::class)
     ->withoutMiddleware(EnsureFrontendRequestsAreStateful::class)
     ->name('health');
 
-Route::middleware('throttle:10,1')->group(function (): void {
-    Route::post('/auth/register', [AuthController::class, 'register'])->name('auth.register');
-    Route::post('/auth/login', [AuthController::class, 'login'])->name('auth.login');
-});
+// The limits are in AccountsServiceProvider.
+Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:register')->name('auth.register');
+Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('auth.login');
 
 Route::get('/shared/{token}', [ShareController::class, 'show'])->name('shared.show');
 

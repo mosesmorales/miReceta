@@ -16,7 +16,7 @@
           appButton
           [variant]="theme() === option.id ? 'primary' : 'secondary'"
           [attr.aria-pressed]="theme() === option.id"
-          (click)="theme.set(option.id)"
+          (click)="choose(option)"
         >
           {{ option.name }}
         </button>
@@ -34,6 +34,15 @@
             [favorite]="jar.favorite"
             (favoriteToggle)="toggleFavorite(jar.name)"
           />
+        }
+      </app-shelf>
+    </section>
+
+    <section aria-labelledby="mixed">
+      <h2 id="mixed" class="mb-5 text-2xl font-semibold">Recetas con su propio tema</h2>
+      <app-shelf>
+        @for (option of themes; track option.id) {
+          <app-jar [name]="option.name" [theme]="option.id" [attr.data-font]="option.font" />
         }
       </app-shelf>
     </section>

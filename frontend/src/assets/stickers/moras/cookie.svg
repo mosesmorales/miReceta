@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 96">
+  <defs>
+    <path id="b" d="M48 13c5 0 9 1 13 3-1 6 3 11 9 11 0 7 5 11 12 11 2 4 2 7 2 11 0 20-16 36-36 36S12 69 12 49s16-36 36-36Z"/>
+  </defs>
+  <g fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round">
+    <use xlink:href="#b"/>
+  </g>
+  <use xlink:href="#b" fill="#d9985a"/>
+  <path d="M12 49c0 20 16 36 36 36s36-16 36-36v-3C80 63 66 75 48 75S16 63 12 46Z" fill="#b97a3f"/>
+  <g fill="#5a3322"><circle cx="34" cy="30" r="4.500"/><circle cx="52" cy="27" r="3.500"/><circle cx="24" cy="46" r="4"/><circle cx="62" cy="41" r="4.500"/><circle cx="32" cy="69" r="3.500"/><circle cx="64" cy="68" r="4.500"/><circle cx="76" cy="52" r="3.500"/></g>
+  <g fill="#f2a3c8"><circle cx="32" cy="55" r="3.6"/><circle cx="62" cy="55" r="3.6"/></g>
+  <g fill="#1f1738"><circle cx="38" cy="51" r="2.8"/><circle cx="56" cy="51" r="2.8"/></g>
+  <path d="M43 55c1 4 7 4 8 0" fill="none" stroke="#1f1738" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

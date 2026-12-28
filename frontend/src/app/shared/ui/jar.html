@@ -18,10 +18,10 @@
   <p class="label font-title">
     @if (link(); as target) {
       <a [routerLink]="target" class="link">
-        <span class="line-clamp-2">{{ name() }}</span>
+        <span class="title line-clamp-2">{{ name() }}</span>
       </a>
     } @else {
-      <span class="line-clamp-2">{{ name() }}</span>
+      <span class="title line-clamp-2">{{ name() }}</span>
     }
   </p>
 

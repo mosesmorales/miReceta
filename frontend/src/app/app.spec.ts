@@ -9,6 +9,9 @@ import { Session, User } from './core/session/session';
 @Component({ template: '<main>Página</main>' })
 class TestPage {}
 
+@Component({ template: '<main><input /></main>' })
+class FormPage {}
+
 describe('App', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -18,6 +21,7 @@ describe('App', () => {
         provideRouter([
           { path: 'a', component: TestPage },
           { path: 'b', component: TestPage },
+          { path: 'form/:id', component: FormPage },
         ]),
       ],
     });
@@ -55,6 +59,26 @@ describe('App', () => {
     expect(document.activeElement?.tagName).toBe('BODY');
 
     await router.navigateByUrl('/b');
+    await fixture.whenStable();
+    expect(document.activeElement?.tagName).toBe('MAIN');
+  });
+
+  it('keeps the focus in a field when the address changes but the page stays', async () => {
+    const fixture = TestBed.createComponent(App);
+    const page = fixture.nativeElement as HTMLElement;
+    document.body.append(page);
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/form/1');
+    await fixture.whenStable();
+    const field = page.querySelector('input');
+    field?.focus();
+
+    await router.navigateByUrl('/form/2');
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(field);
+
+    await router.navigateByUrl('/a');
     await fixture.whenStable();
     expect(document.activeElement?.tagName).toBe('MAIN');
   });

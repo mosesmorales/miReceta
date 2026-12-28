@@ -66,6 +66,10 @@ export class App {
     afterNextRender(
       () => {
         const main = this.document.querySelector('main');
+        // The page was reused, as when a new recipe gets its address: do not interrupt the typing.
+        if (main?.contains(this.document.activeElement)) {
+          return;
+        }
         main?.setAttribute('tabindex', '-1');
         main?.focus({ preventScroll: true });
       },

@@ -2082,6 +2082,10 @@
                     },
                     "font_id": {
                         "$ref": "#/components/schemas/FontId"
+                    },
+                    "theme_chosen": {
+                        "type": "boolean",
+                        "description": "Solo acepta true: marca que la persona ya respondi\u00f3 qu\u00e9 tema quiere."
                     }
                 },
                 "title": "UpdateMeRequest"
@@ -2128,6 +2132,10 @@
                     },
                     "font_id": {
                         "$ref": "#/components/schemas/FontId"
+                    },
+                    "theme_chosen": {
+                        "type": "boolean",
+                        "description": "Si la persona ya respondi\u00f3 qu\u00e9 tema quiere, aunque haya saltado la pregunta."
                     }
                 },
                 "required": [
@@ -2135,7 +2143,8 @@
                     "name",
                     "email",
                     "theme_id",
-                    "font_id"
+                    "font_id",
+                    "theme_chosen"
                 ],
                 "title": "UserResource"
             }

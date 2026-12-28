@@ -550,6 +550,8 @@ export interface components {
             name?: string;
             theme_id?: components["schemas"]["ThemeId"];
             font_id?: components["schemas"]["FontId"];
+            /** @description Solo acepta true: marca que la persona ya respondió qué tema quiere. */
+            theme_chosen?: boolean;
         };
         /** UploadImageRequest */
         UploadImageRequest: {
@@ -572,6 +574,8 @@ export interface components {
             email: string;
             theme_id: components["schemas"]["ThemeId"];
             font_id: components["schemas"]["FontId"];
+            /** @description Si la persona ya respondió qué tema quiere, aunque haya saltado la pregunta. */
+            theme_chosen: boolean;
         };
     };
     responses: {

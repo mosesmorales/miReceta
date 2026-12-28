@@ -172,6 +172,7 @@ return [
         'password' => 'contraseña',
         'theme_id' => 'tema',
         'font_id' => 'letra',
+        'theme_chosen' => 'tema elegido',
 
         'title' => 'título',
         'description' => 'descripción',

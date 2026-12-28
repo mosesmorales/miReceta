@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
-const ACCOUNT_FIELDS = ['data' => ['id', 'name', 'email', 'theme_id', 'font_id']];
+const ACCOUNT_FIELDS = ['data' => ['id', 'name', 'email', 'theme_id', 'font_id', 'theme_chosen']];
 
 // Sanctum only opens a session for requests that come from the site.
 beforeEach(fn () => $this->withHeader('Origin', 'http://localhost'));
@@ -27,8 +27,9 @@ it('registers an account and leaves it signed in', function () {
         ->assertCreated()
         ->assertExactJsonStructure(ACCOUNT_FIELDS)
         ->assertJsonPath('data.email', 'ana@example.com')
-        ->assertJsonPath('data.theme_id', 'fresita')
-        ->assertJsonPath('data.font_id', 'redondita');
+        ->assertJsonPath('data.theme_id', 'aesthetic')
+        ->assertJsonPath('data.font_id', 'elegante')
+        ->assertJsonPath('data.theme_chosen', false);
 
     expect(Hash::check('secret-123', User::sole()->password))->toBeTrue();
 
@@ -38,7 +39,7 @@ it('registers an account and leaves it signed in', function () {
 
 it('ignores fields that registration does not accept', function () {
     $this->postJson('/api/auth/register', registration() + ['id' => '01kdjq5v0000000000000000a1', 'theme_id' => 'moras'])
-        ->assertCreated()->assertJsonPath('data.theme_id', 'fresita');
+        ->assertCreated()->assertJsonPath('data.theme_id', 'aesthetic');
 
     expect(User::sole()->id)->not->toBe('01kdjq5v0000000000000000a1');
 });

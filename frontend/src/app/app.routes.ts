@@ -21,6 +21,23 @@ export const routes: Routes = [
     title: 'Estado',
     loadComponent: () => import('./features/status/status-page').then((m) => m.StatusPage),
   },
+  // Shell goes before PlainLayout: with an empty address the first one without a path wins.
+  {
+    path: '',
+    component: Shell,
+    canActivate: [signedInGuard],
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadChildren: () => import('./features/pantry/pantry.routes'),
+      },
+      { path: 'ajustes', loadChildren: () => import('./features/account/settings.routes') },
+      // The editor goes first: otherwise "nueva" would be read as the id of a recipe.
+      { path: 'recetas', loadChildren: () => import('./features/editor/editor.routes') },
+      { path: 'recetas/:id', loadChildren: () => import('./features/recipe/recipe.routes') },
+    ],
+  },
   {
     path: '',
     component: PlainLayout,
@@ -44,21 +61,5 @@ export const routes: Routes = [
     ],
   },
   { path: 'sin-conexion', title: 'Sin conexión', component: ConnectionErrorPage },
-  {
-    path: '',
-    component: Shell,
-    canActivate: [signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        loadChildren: () => import('./features/pantry/pantry.routes'),
-      },
-      { path: 'ajustes', loadChildren: () => import('./features/account/settings.routes') },
-      // The editor goes first: otherwise "nueva" would be read as the id of a recipe.
-      { path: 'recetas', loadChildren: () => import('./features/editor/editor.routes') },
-      { path: 'recetas/:id', loadChildren: () => import('./features/recipe/recipe.routes') },
-    ],
-  },
   { path: '**', title: 'No encontrada', component: NotFoundPage },
 ];

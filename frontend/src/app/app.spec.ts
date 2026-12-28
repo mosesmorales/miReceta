@@ -49,19 +49,21 @@ describe('App', () => {
     expect(document.activeElement?.tagName).toBe('MAIN');
   });
 
-  it('uses the theme of the account and removes it after signing out', async () => {
+  it('uses the theme and font of the account and removes them after signing out', async () => {
     const fixture = TestBed.createComponent(App);
     const session = TestBed.inject(Session);
     const loaded = session.load();
     TestBed.inject(HttpTestingController)
       .expectOne('/api/me')
-      .flush({ data: { theme_id: 'matcha' } as User });
+      .flush({ data: { theme_id: 'matcha', font_id: 'redondita' } as User });
     await loaded;
     await fixture.whenStable();
     expect(document.documentElement.dataset['theme']).toBe('matcha');
+    expect(document.documentElement.dataset['font']).toBe('redondita');
 
     session.end();
     await fixture.whenStable();
     expect(document.documentElement.dataset['theme']).toBeUndefined();
+    expect(document.documentElement.dataset['font']).toBeUndefined();
   });
 });

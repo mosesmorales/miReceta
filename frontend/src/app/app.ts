@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Session } from './core/session/session';
+import { applyFont } from './shared/fonts/fonts';
 
 @Component({
   imports: [RouterOutlet],
@@ -25,7 +26,10 @@ export class App {
 
   constructor() {
     const session = inject(Session);
-    effect(() => this.applyTheme(session.user()?.theme_id));
+    effect(() => {
+      this.applyTheme(session.user()?.theme_id ?? null);
+      applyFont(this.document.documentElement, session.user()?.font_id ?? null);
+    });
 
     inject(Router)
       .events.pipe(
@@ -43,7 +47,7 @@ export class App {
   }
 
   /** Without an account, the site keeps the theme the styles bring by default. */
-  private applyTheme(theme: string | undefined): void {
+  private applyTheme(theme: string | null): void {
     const root = this.document.documentElement;
     if (theme) {
       root.dataset['theme'] = theme;

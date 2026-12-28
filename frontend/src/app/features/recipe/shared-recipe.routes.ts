@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { ComingSoonPage } from '../../core/pages/coming-soon-page';
+import { SharedRecipePage } from './shared-recipe-page';
 
 /** Mounted at /r/:token. Public: it opens without a session. */
 export default [
-  { path: '', title: 'Receta compartida', component: ComingSoonPage },
+  { path: '', title: 'Receta compartida', component: SharedRecipePage },
 ] satisfies Routes;

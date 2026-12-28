@@ -1,0 +1,20 @@
+{
+  "name": "e2e",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^24.19.5",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.2"
+  }
+}

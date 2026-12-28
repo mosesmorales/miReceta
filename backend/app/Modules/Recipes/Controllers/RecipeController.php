@@ -85,6 +85,7 @@ class RecipeController
      *
      * @throws ValidationException
      */
+    #[ApiResponse(429, 'Demasiadas copias seguidas', type: 'array{message: string}')]
     public function duplicate(Recipe $recipe): JsonResponse
     {
         return RecipeResource::make($this->recipes->duplicate($recipe))->response()->setStatusCode(201);

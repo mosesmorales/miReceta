@@ -6,6 +6,7 @@ use App\Modules\Images\Requests\UploadImageRequest;
 use App\Modules\Images\Services\ImageService;
 use App\Shared\Images\ImageResource;
 use Dedoc\Scramble\Attributes\Group;
+use Dedoc\Scramble\Attributes\Response as ApiResponse;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,6 +24,7 @@ class ImageController
      *
      * @throws ModelNotFoundException
      */
+    #[ApiResponse(429, 'Demasiadas fotos seguidas', type: 'array{message: string}')]
     public function store(UploadImageRequest $request, string $recipe): JsonResponse
     {
         $image = $this->images->upload($this->userId($request), $recipe, $request->photoPath());

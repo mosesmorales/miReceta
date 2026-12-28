@@ -16,7 +16,7 @@ Route::get('/health', HealthController::class)
     ->withoutMiddleware(EnsureFrontendRequestsAreStateful::class)
     ->name('health');
 
-// The limits are in AccountsServiceProvider.
+// The limits are in AccountsServiceProvider and ImagesServiceProvider.
 Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:register')->name('auth.register');
 Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('auth.login');
 
@@ -32,11 +32,11 @@ Route::middleware('auth:sanctum')->whereUlid(['recipe', 'image'])->group(functio
     Route::get('/recipes/{recipe}', [RecipeController::class, 'show'])->name('recipes.show');
     Route::put('/recipes/{recipe}', [RecipeController::class, 'update'])->name('recipes.update');
     Route::delete('/recipes/{recipe}', [RecipeController::class, 'destroy'])->name('recipes.destroy');
-    Route::post('/recipes/{recipe}/duplicate', [RecipeController::class, 'duplicate'])->name('recipes.duplicate');
+    Route::post('/recipes/{recipe}/duplicate', [RecipeController::class, 'duplicate'])->middleware('throttle:photos')->name('recipes.duplicate');
     Route::put('/recipes/{recipe}/favorite', [FavoriteController::class, 'update'])->name('recipes.favorite');
     Route::post('/recipes/{recipe}/share', [ShareController::class, 'store'])->name('recipes.share');
     Route::delete('/recipes/{recipe}/share', [ShareController::class, 'destroy'])->name('recipes.unshare');
-    Route::post('/recipes/{recipe}/images', [ImageController::class, 'store'])->name('recipes.images.store');
+    Route::post('/recipes/{recipe}/images', [ImageController::class, 'store'])->middleware('throttle:photos')->name('recipes.images.store');
 
     Route::delete('/images/{image}', [ImageController::class, 'destroy'])->name('images.destroy');
     Route::get('/tags', [TagController::class, 'index'])->name('tags.index');

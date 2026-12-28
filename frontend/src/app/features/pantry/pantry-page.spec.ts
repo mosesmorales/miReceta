@@ -100,6 +100,14 @@ describe('PantryPage', () => {
     await answer(await listRequest(params), data);
   }
 
+  it('never reads the text of a recipe as HTML', async () => {
+    const text = '<img src="x" onerror="alert(1)">';
+    await open('/', {}, [recipe('1', { title: text, tags: [{ name: text, slug: 'img' }] })]);
+
+    expect(names()).toEqual([text]);
+    expect(page().querySelector('img[src="x"], [onerror]')).toBeNull();
+  });
+
   it('shows each recipe with its own theme and font, and sends untitled drafts to the editor', async () => {
     await open('/', {}, [
       recipe('1', { title: 'Conchas', theme_id: 'conchita', font_id: 'pasteleria' }),

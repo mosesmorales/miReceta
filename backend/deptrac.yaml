@@ -1,0 +1,20 @@
+# A module may use another module only through its Services/ classes.
+# Shared/ does not know about any module.
+deptrac:
+  paths: [./app]
+  layers:
+    - { name: Shared, collectors: [{ type: directory, value: app/Shared/.* }] }
+    - { name: AccountsServices, collectors: [{ type: directory, value: app/Modules/Accounts/Services/.* }] }
+    - { name: RecipesServices, collectors: [{ type: directory, value: app/Modules/Recipes/Services/.* }] }
+    - { name: ImagesServices, collectors: [{ type: directory, value: app/Modules/Images/Services/.* }] }
+    - { name: Accounts, collectors: [{ type: directory, value: app/Modules/Accounts/(?!Services/).* }] }
+    - { name: Recipes, collectors: [{ type: directory, value: app/Modules/Recipes/(?!Services/).* }] }
+    - { name: Images, collectors: [{ type: directory, value: app/Modules/Images/(?!Services/).* }] }
+  ruleset:
+    Shared: []
+    Accounts: [Shared, AccountsServices, RecipesServices, ImagesServices]
+    AccountsServices: [Shared, Accounts, RecipesServices, ImagesServices]
+    Recipes: [Shared, RecipesServices, AccountsServices, ImagesServices]
+    RecipesServices: [Shared, Recipes, AccountsServices, ImagesServices]
+    Images: [Shared, ImagesServices, AccountsServices, RecipesServices]
+    ImagesServices: [Shared, Images, AccountsServices, RecipesServices]

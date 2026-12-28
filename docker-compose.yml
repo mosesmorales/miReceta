@@ -1,0 +1,34 @@
+# Postgres and an S3-compatible store for local work and CI.
+services:
+  postgres:
+    image: postgres:18-alpine
+    ports: ["127.0.0.1:5432:5432"]
+    environment:
+      POSTGRES_USER: mireceta
+      POSTGRES_PASSWORD: mireceta
+      POSTGRES_DB: mireceta
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -U mireceta -d mireceta_test -c 'select 1'"]
+      interval: 2s
+      retries: 30
+
+  storage:
+    image: chrislusf/seaweedfs:4.59
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json -volume.max=20
+    ports: ["127.0.0.1:8333:8333"]
+    volumes:
+      - storage:/data
+      - ./docker/storage/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      # Creating the bucket is part of being ready. It does nothing if it already exists.
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8333/healthz && echo 's3.bucket.create -name recipe-images' | weed shell -master=127.0.0.1:9333 >/dev/null 2>&1; echo 's3.bucket.list' | weed shell -master=127.0.0.1:9333 2>/dev/null | grep -q recipe-images"]
+      interval: 5s
+      timeout: 15s
+      retries: 20
+
+volumes:
+  postgres:
+  storage:

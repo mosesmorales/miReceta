@@ -433,7 +433,7 @@ export interface components {
             name: string;
             /** Format: email */
             email: string;
-            /** @description Entre 8 y 72 caracteres. */
+            /** @description Entre 8 y 72 caracteres. Los acentos y la ñ cuentan doble. */
             password: string;
         };
         /** SaveRecipeRequest */

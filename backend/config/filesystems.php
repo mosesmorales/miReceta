@@ -57,6 +57,8 @@ return [
             'bucket' => env('S3_BUCKET'),
             'endpoint' => env('S3_ENDPOINT'),
             'use_path_style_endpoint' => true, // The only form Neon accepts.
+            // Copies do not read or repeat the ACL: Neon answers 501 to public ACLs.
+            'retain_visibility' => false,
             'throw' => true,
             'report' => false,
         ],

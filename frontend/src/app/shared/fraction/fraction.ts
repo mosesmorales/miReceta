@@ -15,18 +15,17 @@ const SMALL_FORMAT = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 3 }
 @Component({
   selector: 'app-fraction',
   template: `
-    @let view = parts();
-    @if (view === null) {
-      {{ decimal() }}
-    } @else if (view.fraction; as fraction) {
+    @if (parts()?.fraction; as fraction) {
       <span class="sr-only">{{ spoken() }}</span>
       <span class="drawn" aria-hidden="true"
         >{{ whole() }}<span class="numerator">{{ fraction.numerator }}</span
         ><span class="slash">⁄</span
         ><span class="denominator">{{ fraction.denominator }}</span></span
       >
-    } @else {
+    } @else if (parts()) {
       {{ whole() }}
+    } @else {
+      {{ decimal() }}
     }
   `,
   styles: `
@@ -56,7 +55,7 @@ const SMALL_FORMAT = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 3 }
       font-family: system-ui, sans-serif;
       font-weight: 400;
       line-height: 0;
-      margin-inline: -0.06em;
+      margin-inline: 0.05em;
     }
   `,
 })

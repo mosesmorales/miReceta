@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Injector, afterNextRender, inject, signal } from '@angular/core';
+import { Component, Injector, afterNextRender, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { Session } from './core/session/session';
 
 @Component({
   imports: [RouterOutlet],
@@ -23,6 +24,9 @@ export class App {
   protected readonly starting = signal(true);
 
   constructor() {
+    const session = inject(Session);
+    effect(() => this.applyTheme(session.user()?.theme_id));
+
     inject(Router)
       .events.pipe(
         filter((event) => event instanceof NavigationEnd),
@@ -36,6 +40,16 @@ export class App {
         }
         this.currentPath = path;
       });
+  }
+
+  /** Without an account, the site keeps the theme the styles bring by default. */
+  private applyTheme(theme: string | undefined): void {
+    const root = this.document.documentElement;
+    if (theme) {
+      root.dataset['theme'] = theme;
+    } else {
+      delete root.dataset['theme'];
+    }
   }
 
   /** Changing pages does not reload, so the focus is moved for keyboards and screen readers. */

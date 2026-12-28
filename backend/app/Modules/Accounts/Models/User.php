@@ -25,7 +25,7 @@ class User extends Authenticatable
 
     protected $hidden = ['password'];
 
-    protected $attributes = ['theme_id' => ThemeId::Fresita->value, 'font_id' => FontId::Redondita->value];
+    protected $attributes = ['theme_id' => ThemeId::Aesthetic->value, 'font_id' => FontId::Elegante->value];
 
     protected function casts(): array
     {

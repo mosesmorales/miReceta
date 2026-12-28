@@ -16,18 +16,18 @@ beforeEach(function () {
 it('shows only the account with the session', function () {
     $this->getJson('/api/me')->assertOk()->assertExactJson(['data' => [
         'id' => $this->user->id, 'name' => 'Ana', 'email' => 'ana@example.com',
-        'theme_id' => 'fresita', 'font_id' => 'redondita', 'theme_chosen' => false,
+        'theme_id' => 'aesthetic', 'font_id' => 'elegante', 'theme_chosen' => false,
     ]]);
 });
 
 it('saves only the fields that arrive', function () {
     $this->patchJson('/api/me', ['theme_id' => 'moras'])
-        ->assertOk()->assertJsonPath('data.theme_id', 'moras')->assertJsonPath('data.font_id', 'redondita');
+        ->assertOk()->assertJsonPath('data.theme_id', 'moras')->assertJsonPath('data.font_id', 'elegante');
     $this->patchJson('/api/me', ['name' => 'Ana María', 'font_id' => 'caricatura'])->assertOk();
 
     expect($this->user->refresh())
         ->name->toBe('Ana María')->theme_id->toBe(ThemeId::Moras)->font_id->toBe(FontId::Caricatura)
-        ->and($this->other->refresh())->name->toBe('Beto')->theme_id->toBe(ThemeId::Fresita);
+        ->and($this->other->refresh())->name->toBe('Beto')->theme_id->toBe(ThemeId::Aesthetic);
 });
 
 it('does not change the email, the password or the id', function () {

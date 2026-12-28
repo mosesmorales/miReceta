@@ -27,7 +27,7 @@ export type IconName = keyof typeof PATHS;
       height: 100%;
       fill: none;
       stroke: currentColor;
-      stroke-width: 2.25;
+      stroke-width: var(--icon-stroke);
       stroke-linecap: round;
       stroke-linejoin: round;
     }

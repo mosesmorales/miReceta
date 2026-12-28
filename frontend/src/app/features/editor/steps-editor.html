@@ -11,8 +11,11 @@
         >
           <app-editor-icon name="grip" />
         </button>
-        <h3 class="flex-1 text-xl font-semibold" [id]="'step-title-' + step.key">
-          Paso {{ i + 1 }}
+        <h3 class="flex flex-1 items-center text-lg font-semibold" [id]="'step-title-' + step.key">
+          <span class="number" aria-hidden="true">{{ i + 1 }}</span>
+          <span
+            >Paso <span class="sr-only">{{ i + 1 }}</span></span
+          >
         </h3>
         <button
           type="button"
@@ -87,7 +90,7 @@
         @if (photo) {
           <div class="relative w-40">
             <img
-              class="aspect-4/3 w-full rounded-2xl object-cover"
+              class="aspect-4/3 w-full rounded-(--radius-card) object-cover"
               [src]="photo.url_small"
               [alt]="'Foto del ' + list.name(i)"
             />
@@ -103,7 +106,7 @@
         }
 
         @if (!step.hasTimer || !photo) {
-          <div class="flex flex-wrap gap-x-5">
+          <div class="flex flex-wrap gap-2">
             @if (!step.hasTimer) {
               <button type="button" class="link" (click)="addTimer(step)">
                 <app-editor-icon name="timer" />Temporizador

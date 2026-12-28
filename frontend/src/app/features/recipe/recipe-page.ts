@@ -6,6 +6,8 @@ import { ApiClient, apiResource } from '../../core/api/api-client';
 import { ApiError } from '../../core/api/api-error';
 import { APP_NAME } from '../../core/app-name';
 import { OpeningRecipe } from '../../shared/recipe/recipe-preview';
+import { LoadingPot } from '../../shared/scene/loading-pot';
+import { WallCard } from '../../shared/scene/wall-card';
 import { Button, ButtonLink } from '../../shared/ui/button';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { Notice } from '../../shared/ui/notice';
@@ -23,12 +25,14 @@ import { ShareSheet } from './share-sheet';
     Button,
     ButtonLink,
     EmptyState,
+    LoadingPot,
     Notice,
     RecipeIcon,
     RecipeView,
     RouterLink,
     ShareSheet,
     Sheet,
+    WallCard,
   ],
   templateUrl: './recipe-page.html',
   styleUrl: './recipe-frame.css',

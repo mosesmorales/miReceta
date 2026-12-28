@@ -1,11 +1,11 @@
 .step {
-  border-radius: 1.25rem;
-  background: var(--surface);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
   padding: 0.5rem;
 }
 
 .step.dragging {
-  box-shadow: 0 6px 20px var(--shadow);
+  box-shadow: var(--elevation-3);
   outline: 2px solid var(--primary);
 }
 
@@ -20,8 +20,23 @@
 }
 
 .tool:hover {
-  background: var(--bg);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
   color: var(--text);
+}
+
+.number {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  margin-inline-end: 0.625rem;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-1);
+  color: var(--primary);
+  font-family: var(--font-title, inherit);
+  font-size: 1.25rem;
 }
 
 .link {
@@ -29,12 +44,20 @@
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
-  font-weight: 700;
+  padding-inline: 0.875rem;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-1);
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    translate 0.3s var(--ease-soft),
+    box-shadow 0.3s;
 }
 
 .link:hover {
-  text-decoration: underline;
+  box-shadow: var(--elevation-2);
+  translate: 0 -2px;
 }
 
 .timer {
@@ -55,5 +78,7 @@
 }
 
 .wrong {
+  --control-line: var(--danger);
+
   border-color: var(--danger);
 }

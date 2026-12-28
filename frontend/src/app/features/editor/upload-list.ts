@@ -9,7 +9,7 @@ import { PhotoUploads } from './photo-uploads';
   template: `
     <ul class="grid gap-3" aria-live="polite">
       @for (upload of uploads.uploads(); track upload.key) {
-        <li class="flex items-center gap-3 rounded-2xl bg-surface p-2">
+        <li class="flex items-center gap-3 rounded-(--radius-card) bg-primary/10 p-2">
           <img class="size-16 shrink-0 rounded-xl object-cover" [src]="upload.preview" alt="" />
           <div class="min-w-0 flex-1">
             @if (upload.error) {

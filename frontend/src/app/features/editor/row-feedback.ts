@@ -10,7 +10,7 @@ import type { RowList } from './row-list';
     <p class="sr-only" aria-live="polite">{{ list().announcement() }}</p>
     @if (list().removed(); as removed) {
       <div
-        class="mt-3 flex flex-wrap items-center justify-between gap-x-3 rounded-2xl bg-surface px-4"
+        class="mt-3 flex flex-wrap items-center justify-between gap-x-3 rounded-(--radius-card) bg-primary/10 px-4"
       >
         <p class="min-w-0 wrap-anywhere">Quitaste: {{ removed.name }}.</p>
         <button #undo appButton type="button" variant="ghost" (click)="list().undoRemove()">

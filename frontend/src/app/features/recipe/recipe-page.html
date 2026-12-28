@@ -112,7 +112,7 @@
   }
 } @else if (loadError(); as error) {
   <h1 class="sr-only">Receta</h1>
-  <div class="mx-auto max-w-md pt-8">
+  <app-wall-card>
     @if (error.status === 404) {
       <app-empty-state
         heading="No encontramos esta receta"
@@ -125,8 +125,8 @@
         <button appButton type="button" (click)="resource.reload()">Intentar otra vez</button>
       </app-empty-state>
     }
-  </div>
+  </app-wall-card>
 } @else {
   <h1 class="sr-only">Receta</h1>
-  <p role="status" class="grid min-h-[60dvh] place-items-center p-6">Abriendo la receta…</p>
+  <app-loading-pot text="Abriendo la receta…" />
 }

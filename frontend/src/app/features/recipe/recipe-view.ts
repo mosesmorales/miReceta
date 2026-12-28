@@ -25,7 +25,7 @@ import { RecipeIcon } from './recipe-icon';
   selector: 'app-recipe-view',
   imports: [Button, CategoryIcon, IngredientLine, Jar, RecipeIcon, WindowLight],
   templateUrl: './recipe-view.html',
-  styleUrl: './recipe-view.css',
+  styleUrls: ['./recipe-view.css', './recipe-print.css'],
 })
 export class RecipeView {
   private readonly route = inject(ActivatedRoute);

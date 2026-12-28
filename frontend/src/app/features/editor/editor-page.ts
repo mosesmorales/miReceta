@@ -5,6 +5,9 @@ import { Session } from '../../core/session/session';
 import { FontPicker } from '../../shared/fonts/font-picker';
 import type { FontId } from '../../shared/fonts/fonts';
 import { CATEGORIES, DIFFICULTIES } from '../../shared/recipe/labels';
+import { LoadingPot } from '../../shared/scene/loading-pot';
+import { WallCard } from '../../shared/scene/wall-card';
+import { WindowLight } from '../../shared/scene/window-light';
 import { Button, ButtonLink } from '../../shared/ui/button';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { Control, Field } from '../../shared/ui/field';
@@ -34,6 +37,7 @@ type NumberField = 'servings' | 'prepMinutes' | 'cookMinutes';
     FontPicker,
     FormField,
     IngredientsEditor,
+    LoadingPot,
     Notice,
     PhotosEditor,
     RouterLink,
@@ -41,13 +45,15 @@ type NumberField = 'servings' | 'prepMinutes' | 'cookMinutes';
     StepsEditor,
     TagsEditor,
     ThemePicker,
+    WallCard,
+    WindowLight,
   ],
   providers: [RecipeEditor, PhotoUploads],
   templateUrl: './editor-page.html',
   styleUrl: './editor-page.css',
   host: {
     // The recipe is written wearing its own theme and font.
-    class: 'block min-h-dvh bg-bg text-text',
+    class: 'relative block min-h-dvh text-text',
     '[attr.data-theme]': 'themeId()',
     '[attr.data-font]': 'fontId()',
     '(window:online)': 'editor.flush()',

@@ -33,9 +33,7 @@ import { MAX_TAGS, MAX_TAG_LENGTH, tagKey } from './recipe-form';
     @if (tags().length) {
       <ul class="mt-3 flex flex-wrap gap-2" aria-label="Etiquetas de la receta">
         @for (tag of tags(); track tag) {
-          <li
-            class="flex max-w-full items-center rounded-full border-2 border-border bg-surface pl-4"
-          >
+          <li class="flex max-w-full items-center rounded-full bg-primary/10 pl-4 font-semibold">
             <span class="min-w-0 wrap-anywhere">{{ tag }}</span>
             <button
               type="button"

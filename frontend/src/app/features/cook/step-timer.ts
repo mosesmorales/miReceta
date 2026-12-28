@@ -10,14 +10,27 @@ import { CookTimers } from './cook-timers';
   imports: [Button],
   template: `
     @if (timer(); as timer) {
-      <p
-        role="timer"
-        class="time"
-        [class.text-muted]="timer.state === 'paused'"
-        [attr.aria-label]="'Temporizador del paso ' + step()"
-      >
-        {{ timer.state === 'done' ? '¡Tiempo!' : clock() }}
-      </p>
+      <div class="dial" [class.ringing]="timer.state === 'done'">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring" cx="60" cy="60" r="54" />
+          <circle
+            class="ring left"
+            cx="60"
+            cy="60"
+            r="54"
+            pathLength="100"
+            [style.stroke-dashoffset]="100 - share()"
+          />
+        </svg>
+        <p
+          role="timer"
+          class="time"
+          [class.text-muted]="timer.state === 'paused'"
+          [attr.aria-label]="'Temporizador del paso ' + step()"
+        >
+          {{ timer.state === 'done' ? '¡Tiempo!' : clock() }}
+        </p>
+      </div>
       <div class="flex flex-wrap justify-center gap-3">
         @switch (timer.state) {
           @case ('running') {
@@ -60,7 +73,7 @@ import { CookTimers } from './cook-timers';
     :host {
       display: grid;
       justify-items: center;
-      gap: 0.75rem;
+      gap: 1.25rem;
     }
 
     button {
@@ -72,8 +85,69 @@ import { CookTimers } from './cook-timers';
       stroke-width: var(--icon-stroke, 2.25);
     }
 
+    .dial {
+      display: grid;
+      width: min(15rem, 60vw);
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 999px;
+      box-shadow: var(--elevation-2);
+    }
+
+    .dial > * {
+      grid-area: 1 / 1;
+    }
+
+    .dial svg {
+      width: 100%;
+      rotate: -90deg;
+    }
+
+    .ring {
+      fill: none;
+      stroke: color-mix(in srgb, var(--primary) 14%, var(--surface));
+      stroke-width: 7;
+    }
+
+    .left {
+      stroke: var(--primary);
+      stroke-dasharray: 100;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1s linear;
+    }
+
+    /* On a wide screen the clock and its buttons share a line, so both stay in sight. */
+    @media (width >= 64rem) {
+      :host {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .dial {
+        width: 11.5rem;
+        flex: none;
+      }
+
+      .dial + div {
+        justify-content: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ringing {
+        animation: ring 0.5s ease-in-out infinite alternate;
+      }
+    }
+
+    @keyframes ring {
+      to {
+        scale: 1.04;
+      }
+    }
+
     .time {
-      font-size: 3.5rem;
+      font-size: clamp(2.25rem, 11vw, 2.75rem);
       font-weight: 700;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
@@ -89,5 +163,12 @@ export class StepTimer {
     this.timers.timers().find(({ step }) => step === this.step()),
   );
   protected readonly clock = computed(() => clockTime(this.timer()?.secondsLeft ?? 0));
+  /** How much of the time is left, for the ring. It is full when the timer is done. */
+  protected readonly share = computed(() => {
+    const timer = this.timer();
+    return !timer || timer.state === 'done'
+      ? 100
+      : Math.min(100, (timer.secondsLeft / this.seconds()) * 100);
+  });
   protected readonly duration = computed(() => formatSeconds(this.seconds()));
 }

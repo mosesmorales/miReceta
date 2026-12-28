@@ -16,7 +16,7 @@ let nextId = 0;
       >
         @for (theme of themes; track theme.id) {
           <label
-            class="option relative cursor-pointer rounded-(--radius-card) p-3 pt-4"
+            class="option relative cursor-pointer rounded-(--radius-card) px-1.5 pt-4 pb-3 sm:px-3"
             [attr.data-theme]="theme.id"
             [attr.data-font]="theme.font"
           >

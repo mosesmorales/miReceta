@@ -1,9 +1,10 @@
 /* Read from a distance and with busy hands: nothing here is smaller than 22 px. */
 :host {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  background: var(--bg);
+  background: var(--wall);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 1.375rem;
@@ -12,9 +13,6 @@
 
 [appButton] {
   font-size: inherit;
-}
-
-[appButton] {
   min-height: 3.5rem;
   padding-inline: 1rem;
 }
@@ -41,16 +39,66 @@
   stroke-linecap: round;
 }
 
-.track {
-  height: 0.5rem;
-  background: var(--decor);
+.light {
+  height: 100%;
+  max-height: 48rem;
 }
 
-.track div {
+.top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+}
+
+.top .round {
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-1);
+}
+
+/* One piece for each step. */
+.track {
+  position: relative;
+  display: flex;
+  gap: 0.375rem;
+  padding-inline: 1rem;
+}
+
+.track i {
+  height: 0.5rem;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border) 45%, var(--surface));
+}
+
+.track i::before {
+  content: '';
+  display: block;
   height: 100%;
-  border-radius: 0 1rem 1rem 0;
+  border-radius: inherit;
   background: var(--primary);
-  transition: inline-size 0.25s ease-out;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.5s var(--ease-soft);
+}
+
+.track .reached::before {
+  scale: 1;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 76rem;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-inline: auto;
+  padding: 1.25rem 1rem;
 }
 
 .screen-notice {
@@ -79,29 +127,107 @@
   cursor: pointer;
 }
 
+.scene {
+  display: grid;
+  align-items: center;
+  margin-block: auto;
+}
+
+.card {
+  display: grid;
+  gap: 1.75rem;
+  padding: 1.5rem;
+  box-shadow: var(--elevation-3);
+}
+
+.step-name {
+  margin-bottom: 0.75rem;
+  outline: none;
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .step-text {
-  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
-  line-height: 1.4;
+  font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+  line-height: 1.35;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
 .photo {
   width: 100%;
-  height: auto;
-  max-height: 38dvh;
-  border-radius: var(--radius-card, 1.5rem);
+  height: 26dvh;
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--elevation-2);
   object-fit: cover;
 }
 
-@media (width >= 48rem) {
-  .with-photo {
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
+/* The card comes up over the photo. */
+.with-photo .card {
+  position: relative;
+  margin: -2.5rem 0.75rem 0;
+}
+
+.finish {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin: auto;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+@media (width >= 64rem) {
+  .top,
+  .track {
+    padding-inline: 2rem;
   }
 
-  .photo {
-    max-height: 60dvh;
+  .stage {
+    padding: 2rem;
+  }
+
+  .card {
+    padding: 3.5rem;
+  }
+
+  .scene:not(.with-photo) .card {
+    width: 100%;
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+
+  .with-photo {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .with-photo .photo {
+    grid-area: 1 / 1 / 2 / 7;
+    height: 66dvh;
+  }
+
+  .with-photo .card {
+    grid-area: 1 / 6 / 2 / 13;
+    margin: 0;
+  }
+
+  .finish {
+    padding: 4rem 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step-text,
+  .photo,
+  .finish {
+    animation: next-step 0.55s var(--ease-soft) backwards;
+  }
+}
+
+@keyframes next-step {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
   }
 }
 
@@ -109,17 +235,19 @@
 .dock {
   position: sticky;
   bottom: 0;
-  border-top: 1px solid var(--decor);
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--bg);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: 0 -8px 24px -10px var(--shadow);
+  backdrop-filter: blur(14px) saturate(1.4);
 }
 
 .chip {
   display: flex;
   overflow: hidden;
-  border: var(--line, 2px) solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--border) 38%, transparent);
   border-radius: var(--radius-button, 1.75rem);
-  background: var(--surface);
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-1);
 }
 
 .chip button {
@@ -144,7 +272,7 @@
 }
 
 .ingredient {
-  border-bottom: 2px dotted var(--decor);
+  border-bottom: 1px solid var(--decor);
   padding-bottom: 0.5rem;
   overflow-wrap: anywhere;
 }

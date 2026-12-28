@@ -1,0 +1,80 @@
+/* The look takes the room it needs, and the account goes at its side. */
+:host {
+  position: relative;
+  display: block;
+  min-height: 100dvh;
+}
+
+.light {
+  height: 44rem;
+}
+
+.page {
+  position: relative;
+  display: grid;
+  max-width: 78rem;
+  gap: 1rem;
+  margin-inline: auto;
+  padding: 1.75rem 0.75rem 2rem;
+}
+
+.heading {
+  padding-inline: 0.5rem;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.side {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 1rem;
+}
+
+@media (width >= 48rem) {
+  .page {
+    gap: 1.5rem;
+    padding: 3rem 2rem;
+  }
+
+  .heading {
+    padding: 0;
+    font-size: 3.75rem;
+  }
+
+  .side {
+    gap: 1.5rem;
+  }
+}
+
+@media (width >= 80rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  .heading {
+    grid-column: 1 / -1;
+  }
+
+  .side .panel {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: rise 0.7s var(--ease-soft) backwards;
+  }
+
+  .side .panel {
+    animation-delay: 0.1s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}

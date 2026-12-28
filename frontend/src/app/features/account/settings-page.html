@@ -1,8 +1,9 @@
-<div class="mx-auto grid max-w-4xl gap-10 px-4 pt-6 pb-10 md:px-8">
-  <h1 class="text-3xl leading-tight font-semibold">Ajustes</h1>
+<app-window-light class="light" />
+<div class="page">
+  <h1 class="heading">Ajustes</h1>
 
-  <section aria-labelledby="look">
-    <h2 id="look" class="text-2xl leading-tight font-semibold">Tu estilo</h2>
+  <section class="panel" aria-labelledby="look">
+    <h2 id="look" class="panel-title">Tu estilo</h2>
     <p class="mt-1 text-muted">Así se ve tu alacena. Cada receta puede llevar el suyo.</p>
     <p role="status" class="min-h-6 text-muted">
       @if (savingLook()) {
@@ -25,41 +26,51 @@
     }
   </section>
 
-  <section aria-labelledby="account" class="max-w-md">
-    <h2 id="account" class="mb-4 text-2xl leading-tight font-semibold">Tu cuenta</h2>
-    <form novalidate class="grid gap-5" (submit)="saveName($event)">
-      <app-field label="Nombre" [error]="nameForm.error('name')">
-        <input appControl type="text" autocomplete="name" [formField]="nameForm.fields.name" />
-      </app-field>
-      <div>
-        <p class="font-bold">Correo</p>
-        <p class="wrap-anywhere">{{ session.user()?.email }}</p>
-      </div>
-      @if (nameForm.message(); as message) {
-        <app-notice kind="error">{{ message }}</app-notice>
-      }
-      @if (nameSaved()) {
-        <app-notice kind="success">Guardamos tu nombre.</app-notice>
-      }
-      <button appButton type="submit" class="justify-self-start" [loading]="nameForm.submitting()">
-        {{ nameForm.submitting() ? 'Guardando…' : 'Guardar nombre' }}
-      </button>
-    </form>
-  </section>
+  <div class="side">
+    <section aria-labelledby="account" class="panel">
+      <h2 id="account" class="panel-title mb-5">Tu cuenta</h2>
+      <form novalidate class="grid gap-5" (submit)="saveName($event)">
+        <app-field label="Nombre" [error]="nameForm.error('name')">
+          <svg fieldIcon viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.500 20.500a7.500 7.500 0 0 1 15 0" />
+          </svg>
+          <input appControl type="text" autocomplete="name" [formField]="nameForm.fields.name" />
+        </app-field>
+        <div>
+          <p class="font-bold">Correo</p>
+          <p class="wrap-anywhere">{{ session.user()?.email }}</p>
+        </div>
+        @if (nameForm.message(); as message) {
+          <app-notice kind="error">{{ message }}</app-notice>
+        }
+        @if (nameSaved()) {
+          <app-notice kind="success">Guardamos tu nombre.</app-notice>
+        }
+        <button
+          appButton
+          type="submit"
+          class="justify-self-start"
+          [loading]="nameForm.submitting()"
+        >
+          {{ nameForm.submitting() ? 'Guardando…' : 'Guardar nombre' }}
+        </button>
+      </form>
+    </section>
 
-  <section aria-labelledby="session" class="max-w-md">
-    <h2 id="session" class="mb-4 text-2xl leading-tight font-semibold">Sesión</h2>
-    @if (signOutError(); as message) {
-      <app-notice kind="error" class="mb-5">{{ message }}</app-notice>
-    }
-    <button
-      appButton
-      type="button"
-      variant="secondary"
-      [loading]="signingOut()"
-      (click)="signOut()"
-    >
-      {{ signingOut() ? 'Cerrando…' : 'Cerrar sesión' }}
-    </button>
-  </section>
+    <section aria-labelledby="session" class="panel">
+      <h2 id="session" class="panel-title mb-5">Sesión</h2>
+      @if (signOutError(); as message) {
+        <app-notice kind="error" class="mb-5">{{ message }}</app-notice>
+      }
+      <button
+        appButton
+        type="button"
+        variant="secondary"
+        [loading]="signingOut()"
+        (click)="signOut()"
+      >
+        {{ signingOut() ? 'Cerrando…' : 'Cerrar sesión' }}
+      </button>
+    </section>
+  </div>
 </div>

@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ApiError } from '../../core/api/api-error';
 import { RETURN_PARAM, safeReturnUrl } from '../../core/navigation/return-url';
 import { Session } from '../../core/session/session';
+import { WindowLight } from '../../shared/scene/window-light';
 import { Button } from '../../shared/ui/button';
 import { Notice } from '../../shared/ui/notice';
 import { ThemePicker } from '../../shared/ui/theme-picker';
@@ -16,16 +17,17 @@ const UNASKED: ThemeId = 'fresita';
 /** Asks once which theme to use. The page wears the selected one, but nothing is saved until then. */
 @Component({
   selector: 'app-welcome-page',
-  imports: [Button, Notice, ThemePicker],
+  imports: [Button, Notice, ThemePicker, WindowLight],
   template: `
     <div
-      class="min-h-dvh bg-bg text-text"
+      class="wall"
       [attr.data-theme]="theme()"
       [attr.data-font]="look().font_id ?? session.user()?.font_id"
     >
-      <div class="mx-auto max-w-4xl px-4 pt-8 md:px-8 md:pt-16">
-        <h1 class="text-3xl leading-tight font-semibold md:text-4xl">¿Cómo quieres tu cocina?</h1>
-        <p class="mt-2 mb-6 text-muted">
+      <app-window-light />
+      <div class="content">
+        <h1 class="text-4xl leading-tight font-semibold md:text-6xl">¿Cómo quieres tu cocina?</h1>
+        <p class="mt-3 mb-6 text-muted md:mb-10 md:text-xl">
           Elige el tema que más te guste. Puedes cambiarlo cuando quieras en Ajustes.
         </p>
         <app-theme-picker [value]="theme()" (valueChange)="choose($event)" />
@@ -33,8 +35,8 @@ const UNASKED: ThemeId = 'fresita';
           <app-notice kind="error" class="mt-6">{{ message }}</app-notice>
         }
       </div>
-      <div class="sticky bottom-0 mt-4 bg-bg">
-        <div class="mx-auto flex max-w-4xl flex-wrap gap-3 px-4 py-4 md:px-8">
+      <div class="actions">
+        <div class="flex flex-wrap gap-3">
           <button
             appButton
             type="button"
@@ -50,6 +52,65 @@ const UNASKED: ThemeId = 'fresita';
         </div>
       </div>
     </div>
+  `,
+  styles: `
+    .wall {
+      position: relative;
+      display: grid;
+      min-height: 100dvh;
+      align-content: space-between;
+      background: var(--wall);
+      color: var(--text);
+    }
+
+    .content {
+      position: relative;
+      width: 100%;
+      max-width: 72rem;
+      margin-inline: auto;
+      padding: 2rem 1rem 1.5rem;
+    }
+
+    .actions {
+      position: sticky;
+      z-index: 1;
+      bottom: 0.75rem;
+      width: calc(100% - 1.5rem);
+      max-width: 30rem;
+      margin: 0 auto 0.75rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-sheet);
+      background: var(--surface-raised);
+      box-shadow: var(--elevation-3);
+    }
+
+    @media (width >= 48rem) {
+      .wall {
+        align-content: center;
+      }
+
+      .content {
+        padding: 3rem 2rem 2.5rem;
+        text-align: center;
+      }
+
+      .actions {
+        width: fit-content;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .content {
+        animation: rise 0.8s var(--ease-soft) backwards;
+      }
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        translate: 0 1.25rem;
+      }
+    }
   `,
 })
 export class WelcomePage {

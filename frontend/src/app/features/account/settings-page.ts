@@ -5,6 +5,7 @@ import { ApiError } from '../../core/api/api-error';
 import { Session } from '../../core/session/session';
 import { FontPicker } from '../../shared/fonts/font-picker';
 import type { FontId } from '../../shared/fonts/fonts';
+import { WindowLight } from '../../shared/scene/window-light';
 import { Button } from '../../shared/ui/button';
 import { Control, Field } from '../../shared/ui/field';
 import { Notice } from '../../shared/ui/notice';
@@ -15,8 +16,9 @@ import { Look, changeTheme } from './look';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [Button, Control, Field, FontPicker, FormField, Notice, ThemePicker],
+  imports: [Button, Control, Field, FontPicker, FormField, Notice, ThemePicker, WindowLight],
   templateUrl: './settings-page.html',
+  styleUrl: './settings-page.css',
 })
 export class SettingsPage {
   protected readonly session = inject(Session);

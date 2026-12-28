@@ -25,6 +25,8 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'theme_id' => $this->theme_id,
             'font_id' => $this->font_id,
+            // Si la persona ya respondió qué tema quiere, aunque haya saltado la pregunta.
+            'theme_chosen' => $this->theme_chosen_at !== null,
         ];
     }
 }

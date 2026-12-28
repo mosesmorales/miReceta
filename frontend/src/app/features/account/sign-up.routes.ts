@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { ComingSoonPage } from '../../core/pages/coming-soon-page';
+import { SignUpPage } from './sign-up-page';
 
 /** Mounted at /registro, only without a session. */
-export default [{ path: '', title: 'Crear cuenta', component: ComingSoonPage }] satisfies Routes;
+export default [{ path: '', title: 'Crear cuenta', component: SignUpPage }] satisfies Routes;

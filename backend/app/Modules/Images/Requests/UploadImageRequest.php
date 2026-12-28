@@ -14,4 +14,9 @@ class UploadImageRequest extends FormRequest
             'image' => ['required', 'file', 'mimetypes:image/jpeg,image/png,image/webp', 'max:4096'],
         ];
     }
+
+    public function photoPath(): string
+    {
+        return (string) $this->file('image')?->getRealPath();
+    }
 }

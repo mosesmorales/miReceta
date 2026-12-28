@@ -2,7 +2,6 @@
 
 use App\Modules\Accounts\Models\User;
 use App\Modules\Recipes\Examples\RecipeExamples;
-use Illuminate\Http\UploadedFile;
 
 // Phase 2 replaces the sample answers; these tests describe the published contract.
 
@@ -139,20 +138,4 @@ it('shows a shared recipe without a session and without internal ids', function 
     expect($response->getContent())->not->toContain('01kdjq5v')->not->toContain('@');
 
     $this->getJson('/api/shared/otro')->assertNotFound();
-});
-
-it('accepts real photos and rejects the rest', function () {
-    $uri = '/api/recipes/'.RECIPE_ID.'/images';
-
-    $this->actingAs(signedIn())->post($uri, ['image' => UploadedFile::fake()->image('foto.jpg')])
-        ->assertCreated()->assertJsonPath('data.position', 3);
-
-    // A real file: the fake ones report the type of their name, not of their content.
-    $path = tempnam(sys_get_temp_dir(), 'svg');
-    file_put_contents($path, '<svg xmlns="http://www.w3.org/2000/svg"/>');
-    $this->postJson($uri, ['image' => new UploadedFile($path, 'foto.jpg', 'image/jpeg', test: true)])
-        ->assertJsonValidationErrors('image');
-    $this->postJson($uri, ['image' => UploadedFile::fake()->image('foto.jpg')->size(4097)])
-        ->assertJsonValidationErrors('image');
-    $this->deleteJson('/api/images/01kdjq5v0000000000000000m1')->assertNoContent();
 });

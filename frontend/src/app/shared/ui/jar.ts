@@ -8,7 +8,7 @@ import { Sticker, StickerKind } from './sticker';
   selector: 'app-jar',
   imports: [RouterLink, Sticker],
   templateUrl: './jar.html',
-  styleUrl: './jar.css',
+  styleUrls: ['./jar.css', './jar-glass.css'],
   host: {
     '[attr.role]': 'shelf ? "listitem" : null',
     '[class.on-shelf]': 'shelf',

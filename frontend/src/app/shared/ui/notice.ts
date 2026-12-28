@@ -8,11 +8,36 @@ export type NoticeKind = 'info' | 'success' | 'error';
   templateUrl: './notice.html',
   host: {
     class:
-      'relative flex items-start gap-3 rounded-(--radius-card) border-(length:--line) bg-surface p-4 pt-5 text-base text-text',
+      'relative flex items-start gap-3 rounded-(--radius-card) border-(length:--line) bg-(image:--surface-raised) p-4 shadow-(--elevation-2) text-base text-text',
     '[class]': 'kind() === "error" ? "border-danger" : "border-decor"',
     '[attr.role]': 'kind() === "error" ? "alert" : "status"',
   },
   styles: `
+    @media (prefers-reduced-motion: no-preference) {
+      :host {
+        animation: arrive 0.5s var(--ease-soft) backwards;
+      }
+
+      .mark path[pathLength] {
+        stroke-dasharray: 1;
+        animation: draw 0.5s 0.2s ease-out backwards;
+      }
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        translate: 0 0.75rem;
+        scale: 0.98;
+      }
+    }
+
+    @keyframes draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+
     .tape {
       display: var(--tape);
       background: var(--cloth);

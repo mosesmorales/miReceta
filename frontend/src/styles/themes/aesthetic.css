@@ -21,7 +21,7 @@
   --shadow: rgb(43 45 38 / 0.14);
 
   /* Handmade tiles in the morning light. */
-  --wall: url('./patterns/tiles.svg') 0 0 / 24rem 16rem, var(--bg);
+  --wall: url('./patterns/tiles.svg') 0 0 / 21rem 14rem, var(--bg);
   --glow: rgb(255 226 168 / 0.6);
   --field: #fdfdfb;
 
@@ -45,45 +45,48 @@
       0 0 / 1rem 100%,
     #e4e2d7;
 
-  /* Lid: turned oak with a small knob. */
-  --lid:
-    linear-gradient(rgb(255 255 255 / 0.28), transparent 45%, rgb(70 45 20 / 0.28) 64%),
-    repeating-linear-gradient(1deg, transparent 0 4px, rgb(110 74 38 / 0.16) 4px 5px), #d2b083;
-  --lid-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath d='M100 3a9 9 0 0 1 6 15.700V22h62q14 0 14 8v8q0 7-10 7H28q-10 0-10-7v-8q0-8 14-8h62v-3.300A9 9 0 0 1 100 3Z'/%3E%3C/svg%3E");
+  /* Lid: turned oak over a steel ring. */
+  --lid: url('../../assets/stickers/aesthetic/lid-oak.svg') 0 0 / 100% 100%;
+  --lid-shape: linear-gradient(#000 0 0);
   --lid-folds: none;
   --ribbon: transparent;
 
   /* Jar label. */
-  --label: #fbfaf5;
+  --label: #fdfaf1;
   --label-line: 1px solid #cfcdbf;
   --label-radius: 0.1875rem;
   --label-size: 1.0625rem;
   --label-inset: -4px;
 
-  --jar-radius: 1.125rem 1.125rem 0.75rem 0.75rem;
+  --jar-radius: 1.75rem 1.75rem 1.125rem 1.125rem;
   --glass: rgb(255 255 255 / 0.5);
   --glass-edge: rgb(255 255 255 / 0.85);
   --glass-line: 2px;
-  --glass-shine: 0.55;
+  --glass-shine: 0.8;
 
-  /* What fills a jar that has no photo yet: olives, grains or citrus. */
-  --filling: linear-gradient(#8d9670, #6c7650);
-  --filling-2: linear-gradient(#d0ab70, #b48a4c);
-  --filling-3: linear-gradient(#c58360, #a4613f);
-  --filling-top: 22%;
-  --jar-art-1: url('../../assets/stickers/aesthetic/jar-olive.svg');
-  --jar-art-2: url('../../assets/stickers/aesthetic/jar-wheat.svg');
-  --jar-art-3: url('../../assets/stickers/aesthetic/jar-citrus.svg');
+  /* What fills a jar that has no photo yet: olives, chickpeas or citrus. */
+  --filling-1: url('../../assets/stickers/aesthetic/fill-olive.svg') 50% 100% / cover;
+  --filling-2: url('../../assets/stickers/aesthetic/fill-grain.svg') 50% 100% / cover;
+  --filling-3: url('../../assets/stickers/aesthetic/fill-citrus.svg') 50% 100% / cover;
+  --filling-top: 0%;
+  --jar-art-1: none;
+  --jar-art-2: none;
+  --jar-art-3: none;
 
-  /* Shelf: a thin oak board and its shadow on the wall. */
-  --shelf: linear-gradient(#dcbf97 60%, #b8935f 0);
-  --shelf-trim: linear-gradient(rgb(43 45 38 / 0.16), transparent);
+  /* Shelf: a thick oak board seen from slightly above, and its shadow on the wall. */
+  --shelf:
+    linear-gradient(transparent 34%, rgb(255 244 220 / 0.7) 34% 38%, transparent 38%),
+    repeating-linear-gradient(0.6deg, transparent 0 5px, rgb(110 70 30 / 0.13) 5px 6px),
+    linear-gradient(#e9cda2 0 34%, #cfa26a 38%, #a8763f);
+  --shelf-height: 1.625rem;
+  --shelf-trim: linear-gradient(rgb(43 45 38 / 0.26), rgb(43 45 38 / 0.08) 40%, transparent);
+  --trim-height: 1.5rem;
 
   /* Slow, without bounces. */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration: 0.45s;
-  --lid-open: translateY(-9%);
-  --photo-zoom: 1.04;
+  --lid-open: translateY(-11%) rotate(-1.5deg);
+  --photo-zoom: 1.06;
   --jar-enter: jar-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   --sheet-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --sheet-duration: 0.4s;

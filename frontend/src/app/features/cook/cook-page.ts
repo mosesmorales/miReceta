@@ -132,7 +132,7 @@ export class CookPage {
 
   /** The timers only ring on this page. */
   canLeave(): boolean | Promise<boolean> {
-    if (!this.timers.running()) {
+    if (!this.timers.unfinished()) {
       this.timers.clear();
       return true;
     }

@@ -6,8 +6,8 @@ import { filter, map } from 'rxjs';
 import { Session } from './core/session/session';
 import { FontId, applyFont } from './shared/fonts/fonts';
 
-/** The pairing of Fresita, the theme people see before they have an account. */
-const GUEST_FONT: FontId = 'redondita';
+/** The pairing of Aesthetic, the theme people see before they have an account. */
+const GUEST_FONT: FontId = 'elegante';
 
 @Component({
   imports: [RouterOutlet],

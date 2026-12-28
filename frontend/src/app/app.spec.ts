@@ -46,7 +46,7 @@ describe('App', () => {
 
     await TestBed.inject(Router).navigateByUrl('/a');
     await fixture.whenStable();
-    expect(document.documentElement.dataset['font']).toBe('redondita');
+    expect(document.documentElement.dataset['font']).toBe('elegante');
   });
 
   it('moves the focus to the new page, but not to the first one', async () => {

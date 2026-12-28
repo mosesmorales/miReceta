@@ -1,4 +1,5 @@
-/* Aesthetic: a calm kitchen of stone, linen, olive and wood. */
+/* Aesthetic: a calm kitchen of stone, linen, olive and wood. It is also the default theme. */
+:root:not([data-theme]),
 [data-theme='aesthetic'] {
   color-scheme: light;
 

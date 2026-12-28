@@ -5,12 +5,13 @@ import { Router, RouterLink } from '@angular/router';
 import { ApiClient, apiResource } from '../../core/api/api-client';
 import { ApiError } from '../../core/api/api-error';
 import { APP_NAME } from '../../core/app-name';
+import { OpeningRecipe } from '../../shared/recipe/recipe-preview';
 import { Button, ButtonLink } from '../../shared/ui/button';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { Notice } from '../../shared/ui/notice';
 import { Sheet } from '../../shared/ui/sheet';
 import { errorText } from './error-text';
-import { Recipe, toContent } from './recipe-content';
+import { Recipe, previewContent, toContent } from './recipe-content';
 import { RecipeIcon } from './recipe-icon';
 import { RecipeView } from './recipe-view';
 import { ShareSheet } from './share-sheet';
@@ -33,9 +34,9 @@ import { ShareSheet } from './share-sheet';
   styleUrl: './recipe-frame.css',
   host: {
     // Without its own theme or font, the recipe wears the ones of the account.
-    class: 'recipe-page block min-h-dvh bg-bg text-text',
-    '[attr.data-theme]': 'recipe()?.theme_id',
-    '[attr.data-font]': 'recipe()?.font_id',
+    class: 'recipe-page block min-h-dvh text-text',
+    '[attr.data-theme]': 'look()?.theme_id',
+    '[attr.data-font]': 'look()?.font_id',
   },
 })
 export class RecipePage {
@@ -52,9 +53,20 @@ export class RecipePage {
   protected readonly recipe = computed(() =>
     this.resource.hasValue() ? this.resource.value().data : undefined,
   );
+  /** From the pantry, while the recipe arrives. */
+  private readonly opening = inject(OpeningRecipe);
+  private readonly preview = computed(() => {
+    const preview = this.opening.preview();
+    return preview?.id === this.id() ? preview : undefined;
+  });
+  protected readonly look = computed(() => this.recipe() ?? this.preview());
   protected readonly content = computed(() => {
     const recipe = this.recipe();
-    return recipe && toContent(recipe);
+    if (recipe) {
+      return toContent(recipe);
+    }
+    const preview = this.preview();
+    return preview && !this.loadError() ? previewContent(preview) : undefined;
   });
   protected readonly loadError = computed(() => this.resource.error() as ApiError | undefined);
   protected readonly name = computed(() => this.recipe()?.title || 'Receta sin título');

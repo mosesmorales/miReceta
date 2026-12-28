@@ -215,7 +215,7 @@
 
   .categories {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(5.75rem, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     margin: 1.5rem 0 0;
     padding-inline: 0;
     overflow: visible;
@@ -227,9 +227,17 @@
 }
 
 @media (width >= 64rem) {
+  .categories {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .category {
+    padding-inline: 0.25rem;
+  }
+
   .welcome.with-today {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    align-items: stretch;
+    align-items: center;
     gap: 2.5rem;
   }
 

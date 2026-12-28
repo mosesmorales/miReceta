@@ -207,7 +207,7 @@ main {
   }
 
   .item.active {
-    background: color-mix(in srgb, var(--primary, #111) 13%, transparent);
+    background: color-mix(in srgb, var(--primary, #111) 10%, transparent);
     color: var(--primary, #111);
   }
 

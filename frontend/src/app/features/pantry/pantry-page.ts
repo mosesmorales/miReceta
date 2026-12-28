@@ -34,7 +34,18 @@ const SEARCH_DELAY = 300;
 /** The recipes of the account as jars on shelves, with search, filters and favorites. */
 @Component({
   selector: 'app-pantry-page',
-  imports: [Button, ButtonLink, CategoryIcon, Control, EmptyState, Jar, Notice, RouterLink, Shelf, WindowLight],
+  imports: [
+    Button,
+    ButtonLink,
+    CategoryIcon,
+    Control,
+    EmptyState,
+    Jar,
+    Notice,
+    RouterLink,
+    Shelf,
+    WindowLight,
+  ],
   providers: [PantryFilters, PantryRecipes],
   templateUrl: './pantry-page.html',
   styleUrl: './pantry-page.css',

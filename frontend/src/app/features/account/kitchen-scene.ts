@@ -141,7 +141,7 @@ import { Shelf } from '../../shared/ui/shelf';
     }
 
     .shelf {
-      --label-size: clamp(0.75rem, 3.4cqi, 1.0625rem);
+      --label-size: clamp(0.625rem, 2.8cqi, 1.0625rem);
 
       position: relative;
       grid-template-columns: repeat(4, 1fr);
@@ -177,7 +177,7 @@ import { Shelf } from '../../shared/ui/shelf';
   `,
 })
 export class KitchenScene {
-  protected readonly jars = ['Arroz', 'Canela', 'Cacao', 'Maíz'];
+  protected readonly jars = ['Garbanzo', 'Aceituna', 'Toronjas', 'Oliva'];
   protected readonly herbs = [
     'translate(388 88) rotate(200)',
     'translate(396 94) rotate(120)',

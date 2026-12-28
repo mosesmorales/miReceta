@@ -6,6 +6,8 @@ export interface RecipePreview {
   id: string;
   title: string;
   category: Category | null;
+  theme_id: string | null;
+  font_id: string | null;
   servings: number;
   prep_minutes: number | null;
   cook_minutes: number | null;

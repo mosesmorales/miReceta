@@ -27,7 +27,7 @@ import { RecipeView } from './recipe-view';
           <app-recipe-icon name="print" /> Imprimir
         </button>
       </app-recipe-view>
-      <footer class="screen-only border-t-2 border-dotted border-decor px-4 py-8 text-center">
+      <footer class="screen-only px-4 pt-2 pb-10 text-center">
         <p>Esta receta se guardó en {{ appName }}.</p>
         <a appButton variant="ghost" routerLink="/">Hacer mi propio recetario</a>
       </footer>
@@ -52,7 +52,7 @@ import { RecipeView } from './recipe-view';
   `,
   styleUrl: './recipe-frame.css',
   host: {
-    class: 'recipe-page block min-h-dvh bg-bg text-text',
+    class: 'recipe-page block min-h-dvh text-text',
     '[attr.data-theme]': 'recipe()?.theme_id',
     '[attr.data-font]': 'recipe()?.font_id',
   },

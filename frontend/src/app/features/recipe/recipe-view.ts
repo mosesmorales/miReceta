@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CategoryIcon } from '../../shared/recipe/category-icon';
 import { formatMinutes, formatSeconds } from '../../shared/recipe/duration';
 import { IngredientLine } from '../../shared/recipe/ingredient-line';
 import { CATEGORIES, DIFFICULTIES } from '../../shared/recipe/labels';
@@ -10,7 +11,9 @@ import {
   SERVINGS_PARAM,
   readServings,
 } from '../../shared/recipe/servings';
+import { WindowLight } from '../../shared/scene/window-light';
 import { Button } from '../../shared/ui/button';
+import { Jar } from '../../shared/ui/jar';
 import { RecipeContent, groupIngredients, otherPhotos, photoSources } from './recipe-content';
 import { RecipeIcon } from './recipe-icon';
 
@@ -20,7 +23,7 @@ import { RecipeIcon } from './recipe-icon';
  */
 @Component({
   selector: 'app-recipe-view',
-  imports: [Button, IngredientLine, RecipeIcon],
+  imports: [Button, CategoryIcon, IngredientLine, Jar, RecipeIcon, WindowLight],
   templateUrl: './recipe-view.html',
   styleUrl: './recipe-view.css',
 })
@@ -30,6 +33,8 @@ export class RecipeView {
   private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
 
   readonly recipe = input.required<RecipeContent>();
+  /** Only the photo and the title are known; the rest is on its way. */
+  readonly pending = input(false);
 
   protected readonly minServings = MIN_SERVINGS;
   protected readonly maxServings = MAX_SERVINGS;
@@ -39,10 +44,13 @@ export class RecipeView {
   protected readonly title = computed(() => this.recipe().title || 'Receta sin título');
   protected readonly groups = computed(() => groupIngredients(this.recipe().ingredients));
   protected readonly gallery = computed(() => otherPhotos(this.recipe()));
+  protected readonly category = computed(() => {
+    const { category } = this.recipe();
+    return category && { id: category, name: CATEGORIES[category] };
+  });
   protected readonly facts = computed(() => {
-    const { category, difficulty, prep_minutes: prep, cook_minutes: cook } = this.recipe();
+    const { difficulty, prep_minutes: prep, cook_minutes: cook } = this.recipe();
     return [
-      { name: 'Categoría', value: category && CATEGORIES[category] },
       { name: 'Dificultad', value: difficulty && DIFFICULTIES[difficulty] },
       { name: 'Preparación', value: prep && formatMinutes(prep) },
       { name: 'Cocción', value: cook && formatMinutes(cook) },

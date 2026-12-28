@@ -1,68 +1,125 @@
+/* On a phone the photo goes from edge to edge and the card comes up over it. */
 :host {
   display: block;
 }
 
-/* The same cloth that hangs over the pantry. */
-.awning {
-  height: 2.25rem;
-  background: var(--cloth);
-  mask: var(
-    --cloth-edge,
-    linear-gradient(#000 0 0) 0 0 / 100% 1.625rem no-repeat,
-    radial-gradient(circle at 50% 0, #000 0.5625rem, transparent 0.625rem) 0 1.5625rem / 1.25rem
-      0.6875rem repeat-x
-  );
+article {
+  max-width: 88rem;
+  margin-inline: auto;
 }
 
-.intro,
-.body,
-.gallery {
-  max-width: 64rem;
-  margin-inline: auto;
-  padding: 1rem 1rem 0;
+.intro {
+  position: relative;
 }
 
 .cover {
-  margin-bottom: 1.25rem;
+  position: relative;
+  display: grid;
+  height: clamp(15rem, 40svh, 24rem);
+  overflow: clip;
+  place-items: center;
+}
+
+.cover.is-photo {
+  background: var(--decor);
 }
 
 .cover img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-card, 1.5rem);
-  box-shadow: 0 4px 14px var(--shadow);
+  height: 100%;
+  /* The small photo of the jar is already here while the large one arrives. */
+  background-position: center;
+  background-size: cover;
   object-fit: cover;
+  view-transition-name: recipe-cover;
+}
+
+.cover-jar {
+  width: 10rem;
+  margin-top: -2rem;
+}
+
+.card {
+  container-type: inline-size;
+  position: relative;
+  margin: -2.75rem 0.75rem 0;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius-sheet);
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-3);
+}
+
+.corner {
+  position: absolute;
+  top: -1.625rem;
+  right: 1.25rem;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  margin-top: 0.75rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 
 .facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
 .facts dt {
   color: var(--text-muted);
+  font-size: 0.875rem;
 }
 
 .facts dd {
-  font-weight: 700;
+  font-family: var(--font-title, inherit);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.body,
+.gallery {
+  padding: 1.5rem 0.75rem 0;
 }
 
 .body {
   display: grid;
   gap: 2.5rem;
-  padding-block: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.heading {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 /* The list that goes on the fridge door. */
 .ingredients {
   align-self: start;
   min-width: 0;
-  padding: 1.25rem;
-  border-radius: var(--radius-card, 1.5rem);
-  background: var(--surface);
-  box-shadow: 0 2px 8px var(--shadow);
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius-sheet);
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-2);
 }
 
 .servings {
@@ -70,23 +127,40 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.375rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+}
+
+.servings b {
+  display: inline-block;
+  min-width: 1.25em;
+  font-family: var(--font-title, inherit);
+  font-size: 1.375rem;
+  text-align: center;
 }
 
 .round {
   display: grid;
-  width: 3rem;
-  height: 3rem;
+  width: 2.875rem;
+  height: 2.875rem;
   flex: none;
   place-items: center;
-  border: var(--line, 2px) solid var(--border);
   border-radius: 999px;
-  color: var(--text);
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-1);
+  color: var(--primary);
   cursor: pointer;
+  transition: scale 0.3s var(--ease-soft);
 }
 
 .round:hover:not(:disabled) {
-  border-color: var(--primary);
+  scale: 1.06;
+}
+
+.round:active:not(:disabled) {
+  scale: 0.9;
 }
 
 .round:disabled {
@@ -98,13 +172,21 @@
   width: 100%;
 }
 
+.group {
+  margin-top: 1.5rem;
+  color: var(--primary);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .lines {
   margin-top: 0.5rem;
 }
 
 .lines li {
-  padding-block: 0.625rem;
-  border-bottom: 2px dotted var(--decor);
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--decor);
   overflow-wrap: anywhere;
 }
 
@@ -112,40 +194,82 @@
   border-bottom: 0;
 }
 
-.steps {
-  display: grid;
-  gap: 1.75rem;
-  margin-top: 1.25rem;
+.preparation {
+  min-width: 0;
+  padding-inline: 0.5rem;
 }
 
+.steps {
+  display: grid;
+  margin-top: 1.5rem;
+}
+
+/* A thread goes from each number to the next. */
 .steps li {
+  position: relative;
   display: flex;
-  gap: 0.875rem;
+  gap: 1.125rem;
+  padding-bottom: 2rem;
+}
+
+.steps li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 3rem;
+  bottom: 0.25rem;
+  left: 1.4375rem;
+  width: 2px;
+  background: var(--border);
+  opacity: 0.45;
 }
 
 .number {
   display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 3rem;
+  height: 3rem;
   flex: none;
   place-items: center;
-  margin-top: -0.25rem;
   border-radius: 999px;
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-2);
+  color: var(--primary);
+  font-family: var(--font-title, inherit);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.step-text {
+  padding-top: 0.5625rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.625rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  color: var(--primary);
   font-weight: 700;
 }
 
 .step-photo {
   width: auto;
   max-width: 100%;
-  max-height: 24rem;
-  margin-top: 0.875rem;
-  border-radius: var(--radius-card, 1.5rem);
+  max-height: 26rem;
+  margin-top: 1rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-2);
 }
 
 .gallery {
-  padding-bottom: 2.5rem;
+  padding: 0 1.25rem 2.5rem;
 }
 
 .gallery ul {
@@ -158,19 +282,63 @@
 .gallery img {
   width: 100%;
   aspect-ratio: 1;
-  border-radius: var(--radius-card, 1.5rem);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-1);
   object-fit: cover;
 }
 
-@media (width >= 48rem) {
-  .intro,
-  .body,
-  .gallery {
-    padding-inline: 2rem;
+/* The shape of what is about to arrive. */
+.pending i {
+  display: block;
+  height: 1.125rem;
+  margin-block: 1.25rem;
+  border-radius: 999px;
+  background: var(--decor);
+}
+
+.pending i:nth-child(even) {
+  width: 70%;
+}
+
+/* In a row where they fit. */
+@container (width >= 24rem) {
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 0;
   }
 
-  .cover img {
-    aspect-ratio: 16 / 9;
+  .facts > div {
+    padding-inline: 1rem;
+    border-inline-start: 1px solid var(--decor);
+  }
+
+  .facts > div:first-child {
+    padding-inline-start: 0;
+    border: 0;
+  }
+}
+
+@media (width >= 48rem) {
+  .cover {
+    height: 30rem;
+  }
+
+  .card {
+    margin-inline: 2rem;
+    padding: 2rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .body {
+    padding: 2rem 2rem 3rem;
+  }
+
+  .gallery {
+    padding-inline: 2rem;
   }
 
   .gallery ul {
@@ -178,32 +346,118 @@
   }
 }
 
-/* The side navigation takes its own column, so two more only fit from here on. */
+/* On a desktop the card lies over the edge of a large photo, like a page of a magazine. */
 @media (width >= 64rem) {
-  .with-photo {
+  .intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: center;
-    gap: 2.5rem;
-    padding-top: 1.5rem;
+    padding: 1rem 1rem 0 2rem;
   }
 
   .cover {
-    margin-bottom: 0;
+    grid-area: 1 / 6 / 2 / 13;
+    height: clamp(30rem, 76dvh, 44rem);
+    border-radius: var(--radius-sheet);
+    box-shadow: var(--elevation-3);
   }
 
-  .cover img {
-    aspect-ratio: 4 / 3;
+  .card {
+    z-index: 1;
+    grid-area: 1 / 1 / 2 / 8;
+    margin: 0;
+    padding: 2.5rem;
+  }
+
+  .title {
+    font-size: clamp(3rem, 4.4vw, 4.25rem);
+  }
+
+  .description {
+    font-size: 1.125rem;
+  }
+
+  .corner {
+    right: 2.5rem;
   }
 
   .body {
-    grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(20rem, 5fr) minmax(0, 7fr);
+    gap: 3.5rem;
+    padding: 3rem 2rem 4rem;
+  }
+
+  /* The ingredients stay at hand while the steps go by. */
+  .ingredients {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100dvh - 2rem);
+    padding: 2rem;
+    overflow-y: auto;
+  }
+
+  .heading {
+    font-size: 2.25rem;
+  }
+
+  .step-text {
+    font-size: 1.1875rem;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: rise 0.8s 0.1s var(--ease-soft) backwards;
+  }
+
+  .servings b {
+    animation: count 0.35s var(--ease-soft);
+  }
+
+  .pending i {
+    animation: wait 1.2s ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: view()) {
+    .steps li,
+    .gallery li {
+      animation: arrive linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
+/* Never invisible: what is about to come in can already be read. */
+@keyframes arrive {
+  from {
+    opacity: 0.35;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes count {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@keyframes wait {
+  from {
+    opacity: 0.45;
   }
 }
 
 /* A clean sheet: the recipe, without buttons or decoration. */
 @media print {
-  .awning,
   .round,
   .reset,
   .step-photo,
@@ -217,7 +471,7 @@
     padding: 0;
   }
 
-  .with-photo {
+  .intro {
     display: flex;
     flex-direction: row-reverse;
     align-items: flex-start;
@@ -227,13 +481,29 @@
 
   .cover {
     width: 12rem;
+    height: 9rem;
     flex: none;
     margin: 0;
   }
 
+  .cover:not(.is-photo),
+  .category {
+    display: none;
+  }
+
   .cover img {
     border-radius: 0.5rem;
+  }
+
+  .card {
+    margin: 0;
+    padding: 0;
+    flex: 1;
     box-shadow: none;
+  }
+
+  .facts > div {
+    padding-block: 0;
   }
 
   .body {
@@ -249,6 +519,8 @@
   }
 
   .servings {
+    padding: 0;
+    background: none;
     justify-content: flex-start;
     margin-top: 0.25rem;
   }
@@ -273,7 +545,24 @@
     break-inside: avoid;
   }
 
+  .steps li::before {
+    display: none;
+  }
+
+  .step-text {
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .timer {
+    padding: 0;
+    background: none;
+  }
+
   .number {
+    box-shadow: none;
+    font: inherit;
+    font-weight: 700;
     display: block;
     width: auto;
     height: auto;

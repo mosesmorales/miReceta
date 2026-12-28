@@ -1,5 +1,5 @@
 /*
- * The 6 font pairings of docs/PLAN.md, section 7. Import this file once from src/styles.css.
+ * The 6 font pairings of docs/PLAN.md, section 7, and the one of the Aesthetic theme. Import this file once from src/styles.css.
  *
  * The browser downloads a face only when some text uses it, so declaring all of them here costs
  * nothing until a pairing is applied.
@@ -115,12 +115,38 @@
     format('woff2');
 }
 
+@font-face {
+  font-family: 'Fraunces';
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url('@fontsource/fraunces/files/fraunces-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Figtree';
+  font-weight: 1 599;
+  font-display: swap;
+  src: url('@fontsource/figtree/files/figtree-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Figtree';
+  font-weight: 600 1000;
+  font-display: swap;
+  src: url('@fontsource/figtree/files/figtree-latin-600-normal.woff2') format('woff2');
+}
+
 /*
  * font-family is set here too: text inherits the family already resolved by its ancestor, so
  * changing only the variables would not reach the body text of a recipe with its own pairing.
  */
 [data-font] {
   font-family: var(--font-body);
+}
+
+[data-font='elegante'] {
+  --font-title: 'Fraunces', Georgia, serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
 }
 
 [data-font='redondita'] {

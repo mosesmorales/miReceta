@@ -21,8 +21,8 @@ import { PANCAKES, SOUP } from './sample-photos';
 })
 export class StyleguidePage {
   protected readonly themes = THEMES;
-  protected readonly theme = signal<ThemeId>('fresita');
-  protected readonly font = signal<FontId | null>('redondita');
+  protected readonly theme = signal<ThemeId>('aesthetic');
+  protected readonly font = signal<FontId | null>('elegante');
   protected readonly sheetOpen = signal(false);
   protected readonly noticeVisible = signal(true);
 

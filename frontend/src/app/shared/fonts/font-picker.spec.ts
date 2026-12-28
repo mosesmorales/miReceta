@@ -33,6 +33,7 @@ describe('FontPicker', () => {
     const { account } = await setup();
     const options = Array.from(account.querySelectorAll('label'));
     expect(options.map((label) => [label.dataset['font'], label.textContent?.trim()])).toEqual([
+      ['elegante', 'Elegante'],
       ['redondita', 'Redondita'],
       ['cuaderno', 'Cuaderno'],
       ['caricatura', 'Caricatura'],

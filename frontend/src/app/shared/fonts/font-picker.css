@@ -27,9 +27,9 @@ label {
   gap: 0.75rem;
   min-height: 3.25rem;
   padding: 0.5rem 1rem;
-  border: 2px solid;
+  border: var(--line) solid;
   border-color: var(--decor);
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
   background-color: var(--surface);
   color: var(--text);
   font-family: var(--font-title);

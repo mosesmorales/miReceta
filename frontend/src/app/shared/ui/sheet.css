@@ -5,15 +5,15 @@ dialog {
   max-height: 88dvh;
   margin: auto auto 0;
   overflow: hidden;
-  border-radius: 1.75rem 1.75rem 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   padding-bottom: env(safe-area-inset-bottom);
   box-shadow: 0 -4px 24px var(--shadow);
   translate: 0 100%;
   transition:
-    translate 0.25s ease-out,
-    opacity 0.25s ease-out,
-    overlay 0.25s allow-discrete,
-    display 0.25s allow-discrete;
+    translate var(--sheet-duration) var(--sheet-ease),
+    opacity var(--sheet-duration) var(--sheet-ease),
+    overlay var(--sheet-duration) allow-discrete,
+    display var(--sheet-duration) allow-discrete;
 }
 
 dialog[open] {
@@ -25,9 +25,9 @@ dialog::backdrop {
   background: rgb(0 0 0 / 0.45);
   opacity: 0;
   transition:
-    opacity 0.25s,
-    overlay 0.25s allow-discrete,
-    display 0.25s allow-discrete;
+    opacity var(--sheet-duration),
+    overlay var(--sheet-duration) allow-discrete,
+    display var(--sheet-duration) allow-discrete;
 }
 
 dialog[open]::backdrop {
@@ -47,7 +47,7 @@ dialog[open]::backdrop {
 @media (width >= 40rem) {
   dialog {
     margin: auto;
-    border-radius: 1.75rem;
+    border-radius: var(--radius-sheet);
     opacity: 0;
     translate: 0 1.5rem;
   }
@@ -68,8 +68,5 @@ dialog[open]::backdrop {
   flex: none;
   height: 1.75rem;
   background: var(--cloth);
-  mask:
-    linear-gradient(#000 0 0) 0 0 / 100% 1.125rem no-repeat,
-    radial-gradient(circle at 50% 0, #000 0.5625rem, transparent 0.625rem) 0 1.0625rem / 1.25rem
-      0.6875rem repeat-x;
+  mask: var(--cloth-edge);
 }

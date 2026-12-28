@@ -41,6 +41,8 @@ export class CookTimers {
     }),
   );
   readonly running = computed(() => this.timers().some(({ state }) => state === 'running'));
+  /** Some timer still has time left, even if it is paused. */
+  readonly unfinished = computed(() => this.timers().some(({ state }) => state !== 'done'));
   private readonly doneCount = computed(
     () => this.timers().filter(({ state }) => state === 'done').length,
   );

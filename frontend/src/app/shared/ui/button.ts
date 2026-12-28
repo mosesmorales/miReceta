@@ -3,18 +3,19 @@ import { booleanAttribute, computed, Directive, input } from '@angular/core';
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 const BASE =
-  'relative inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2 ' +
-  'font-body text-base font-bold no-underline transition-transform duration-150 select-none ' +
+  'relative inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-(--radius-button) px-6 py-2 ' +
+  'font-body text-base font-(--button-weight) no-underline transition duration-200 select-none ' +
   'active:translate-y-0.5 disabled:cursor-not-allowed disabled:active:translate-y-0';
 
-// The dashed line imitates the stitching of a cloth patch.
+// The dashed line imitates the stitching of a cloth patch. A theme can leave it out.
 const STITCHES =
-  'after:pointer-events-none after:absolute after:inset-1 after:rounded-full after:border-2 after:border-dashed after:opacity-50';
+  'after:pointer-events-none after:absolute after:inset-1 after:rounded-(--radius-button) after:border-2 after:[border-style:var(--stitches)] after:opacity-50';
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: `bg-primary text-on-primary hover:brightness-95 ${STITCHES} after:border-on-primary`,
-  secondary: 'border-2 border-border bg-surface text-text hover:border-primary',
-  ghost: 'text-text underline decoration-2 underline-offset-4 hover:decoration-primary',
+  secondary: 'border-(length:--line) border-border bg-surface text-text hover:border-primary',
+  ghost:
+    'text-text underline decoration-(length:--line) underline-offset-4 hover:decoration-primary',
   danger: `bg-danger text-on-danger hover:brightness-95 ${STITCHES} after:border-on-danger`,
 };
 

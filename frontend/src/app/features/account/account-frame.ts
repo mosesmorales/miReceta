@@ -9,9 +9,16 @@ import { Sticker } from '../../shared/ui/sticker';
   host: { class: 'block pb-12' },
   template: `
     <div class="cloth px-4 pt-8 pb-14">
-      <div class="relative mx-auto w-fit rounded-3xl bg-(--label) px-10 py-4 text-center">
-        <app-sticker class="absolute -top-5 -left-7 -rotate-12" />
-        <app-sticker [kind]="2" class="absolute -right-6 -bottom-6 rotate-12" />
+      <div
+        class="relative mx-auto w-fit rounded-(--radius-sheet) bg-(--label) px-10 py-4 text-center"
+      >
+        <app-sticker
+          class="absolute -top-5 -left-7 -translate-x-(--sticker-gap) rotate-[calc(var(--tilt)*-12deg)]"
+        />
+        <app-sticker
+          [kind]="2"
+          class="absolute -right-6 -bottom-6 translate-x-(--sticker-gap) rotate-[calc(var(--tilt)*12deg)]"
+        />
         <p class="font-title text-4xl leading-tight font-semibold">{{ appName }}</p>
       </div>
     </div>
@@ -22,13 +29,10 @@ import { Sticker } from '../../shared/ui/sticker';
     </div>
   `,
   styles: `
-    /* A tablecloth with a scalloped edge. */
+    /* A tablecloth; the theme cuts its edge. */
     .cloth {
       background: var(--cloth);
-      mask:
-        linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 1rem) no-repeat,
-        radial-gradient(circle at 50% 0, #000 0.9rem, transparent 0.95rem) 50% 100% / 1.9rem 1.05rem
-          round no-repeat;
+      mask: var(--cloth-edge);
     }
   `,
 })

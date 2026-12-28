@@ -1,0 +1,42 @@
+<span
+  class="tape absolute -top-2.5 left-6 h-5 w-16 -rotate-3 rounded-xs opacity-90"
+  aria-hidden="true"
+></span>
+<svg
+  viewBox="0 0 24 24"
+  class="size-6 shrink-0 fill-none stroke-3"
+  [class]="kind() === 'error' ? 'stroke-danger' : 'stroke-text'"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  @switch (kind()) {
+    @case ('success') {
+      <path d="m4 13 5 5L20 6" />
+    }
+    @case ('error') {
+      <path d="M12 4v10m0 6v.1" />
+    }
+    @default {
+      <path d="M12 10v10m0-16v.1" />
+    }
+  }
+</svg>
+<div class="min-w-0 flex-1"><ng-content /></div>
+@if (dismissible()) {
+  <button
+    type="button"
+    class="-my-2.5 -mr-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-bg"
+    aria-label="Cerrar aviso"
+    (click)="dismissed.emit()"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      class="size-5 fill-none stroke-current stroke-3"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="m6 6 12 12M18 6 6 18" />
+    </svg>
+  </button>
+}

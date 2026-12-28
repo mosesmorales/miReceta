@@ -1,0 +1,43 @@
+/* Fresita: a picnic day. It is also the default theme. */
+:root,
+[data-theme='fresita'] {
+  color-scheme: light;
+
+  --bg: #fff6ec;
+  --surface: #ffffff;
+  --text: #4a1f24;
+  --text-muted: #8a4b50;
+  --primary: #c8283c;
+  --on-primary: #ffffff;
+
+  /* Decoration only: never for text or to convey meaning. */
+  --accent: #3f7d3a;
+  --decor: #f7b8be;
+
+  --border: #b8737a;
+  --danger: #9a1b12;
+  --on-danger: #ffffff;
+  --focus: #4a1f24;
+  --shadow: rgb(74 31 36 / 0.18);
+
+  /* Lid cloth: red gingham. */
+  --cloth:
+    linear-gradient(90deg, rgb(200 40 60 / 0.6) 50%, transparent 50%) 0 0 / 14px 14px,
+    linear-gradient(rgb(200 40 60 / 0.6) 50%, transparent 50%) 0 0 / 14px 14px, #fffaf5;
+  --ribbon: #3f7d3a;
+
+  /* Jar label. */
+  --label: #fffdf8;
+  --label-line: #f7b8be;
+
+  /* What fills a jar that has no photo yet. */
+  --filling: linear-gradient(#e4566a, #b91f36);
+
+  /* Shelf: painted wood with a lace edge. */
+  --shelf: linear-gradient(#f3cfae, #dca67c);
+  --shelf-trim: #ffffff;
+
+  --sticker-1: url('../../assets/stickers/fresita/strawberry.svg');
+  --sticker-2: url('../../assets/stickers/fresita/flower.svg');
+  --sticker-3: url('../../assets/stickers/fresita/bow.svg');
+}

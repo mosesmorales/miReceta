@@ -1,21 +1,18 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Session } from '../session/session';
+import { Button } from '../../shared/ui/button';
 import { safeReturnUrl } from '../navigation/return-url';
 
 /** Shown in place of a page when the session could not be checked. The address stays the same. */
 @Component({
   selector: 'app-connection-error-page',
+  imports: [Button],
   template: `
     <main class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 p-6">
       <h1 class="text-2xl font-bold">No pudimos abrir tu alacena</h1>
       <p role="alert">{{ message }}</p>
-      <button
-        type="button"
-        class="min-h-11 rounded border px-4"
-        [disabled]="retrying()"
-        (click)="retry()"
-      >
+      <button type="button" appButton [loading]="retrying()" (click)="retry()">
         {{ retrying() ? 'Intentando…' : 'Intentar otra vez' }}
       </button>
     </main>

@@ -9,7 +9,946 @@
             "url": "/api"
         }
     ],
+    "tags": [
+        {
+            "name": "Accounts"
+        },
+        {
+            "name": "Sharing"
+        },
+        {
+            "name": "Recipes"
+        },
+        {
+            "name": "Images"
+        }
+    ],
     "paths": {
+        "/auth/register": {
+            "post": {
+                "operationId": "auth.register",
+                "summary": "Crea la cuenta e inicia sesi\u00f3n",
+                "tags": [
+                    "Accounts"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`UserResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Demasiados intentos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "operationId": "auth.login",
+                "description": "Si el correo o la contrase\u00f1a no coinciden, responde 422 con el error en `email`.",
+                "summary": "Inicia sesi\u00f3n",
+                "tags": [
+                    "Accounts"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`UserResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Demasiados intentos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "operationId": "auth.logout",
+                "summary": "Cierra la sesi\u00f3n",
+                "tags": [
+                    "Accounts"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/me": {
+            "get": {
+                "operationId": "me.show",
+                "summary": "La cuenta con sesi\u00f3n abierta",
+                "tags": [
+                    "Accounts"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`UserResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "me.update",
+                "description": "Solo cambia los campos que llegan.",
+                "summary": "Cambia el nombre, el tema o la letra de la cuenta",
+                "tags": [
+                    "Accounts"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateMeRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`UserResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UserResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/recipes/{recipe}/images": {
+            "post": {
+                "operationId": "recipes.images.store",
+                "description": "Queda al final de la galer\u00eda. No cambia `version`. Responde 422 si la receta ya tiene 8 fotos.",
+                "summary": "Sube una foto a la receta",
+                "tags": [
+                    "Images"
+                ],
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UploadImageRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`ImageResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ImageResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/images/{image}": {
+            "delete": {
+                "operationId": "images.destroy",
+                "description": "Si era la portada o la foto de un paso, ese lugar queda vac\u00edo. No cambia `version`.",
+                "summary": "Borra una foto",
+                "tags": [
+                    "Images"
+                ],
+                "parameters": [
+                    {
+                        "name": "image",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/recipes": {
+            "get": {
+                "operationId": "recipes.index",
+                "description": "Los filtros se pueden combinar. Trae 24 por p\u00e1gina.",
+                "summary": "La alacena: las recetas de la cuenta",
+                "tags": [
+                    "Recipes"
+                ],
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Busca en el t\u00edtulo.",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "maxLength": 100
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/components/schemas/Category"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "tag",
+                        "in": "query",
+                        "description": "El slug de la etiqueta.",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "maxLength": 60
+                        }
+                    },
+                    {
+                        "name": "favorite",
+                        "in": "query",
+                        "description": "Con true, solo las favoritas.",
+                        "schema": {
+                            "type": [
+                                "boolean",
+                                "null"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "El next_cursor de la p\u00e1gina anterior.",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Paginated set of `RecipeSummaryResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/RecipeSummaryResource"
+                                            }
+                                        },
+                                        "links": {
+                                            "type": "object",
+                                            "properties": {
+                                                "first": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "last": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "prev": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "next": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "first",
+                                                "last",
+                                                "prev",
+                                                "next"
+                                            ]
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "path": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "description": "Base path for paginator generated URLs."
+                                                },
+                                                "per_page": {
+                                                    "type": "integer",
+                                                    "description": "Number of items shown per page.",
+                                                    "minimum": 0
+                                                },
+                                                "next_cursor": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "description": "The \"cursor\" that points to the next set of items."
+                                                },
+                                                "prev_cursor": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "description": "The \"cursor\" that points to the previous set of items."
+                                                }
+                                            },
+                                            "required": [
+                                                "path",
+                                                "per_page",
+                                                "next_cursor",
+                                                "prev_cursor"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data",
+                                        "links",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "recipes.store",
+                "description": "Responde 422 si la cuenta ya tiene 300 recetas.",
+                "summary": "Crea un borrador vac\u00edo",
+                "tags": [
+                    "Recipes"
+                ],
+                "responses": {
+                    "201": {
+                        "description": "`RecipeResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/RecipeResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/recipes/{recipe}": {
+            "get": {
+                "operationId": "recipes.show",
+                "summary": "Lee una receta completa",
+                "tags": [
+                    "Recipes"
+                ],
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`RecipeResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/RecipeResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "recipes.update",
+                "description": "Los ingredientes, pasos y etiquetas que no llegan se borran. Si `version` ya no es la\nactual, responde 409 y no guarda nada.",
+                "summary": "Guarda la receta completa",
+                "tags": [
+                    "Recipes"
+                ],
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SaveRecipeRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`RecipeResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/RecipeResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                "La receta cambi\u00f3 en otro lugar."
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "recipes.destroy",
+                "summary": "Manda la receta a la papelera",
+                "tags": [
+                    "Recipes"
+                ],
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/recipes/{recipe}/duplicate": {
+            "post": {
+                "operationId": "recipes.duplicate",
+                "description": "La copia empieza sin enlace p\u00fablico y sin marcar como favorita. Responde 422 si la cuenta\nya tiene 300 recetas.",
+                "summary": "Duplica la receta, con sus fotos",
+                "tags": [
+                    "Recipes"
+                ],
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "`RecipeResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/RecipeResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/recipes/{recipe}/favorite": {
+            "put": {
+                "operationId": "recipes.favorite",
+                "description": "No cambia `version`.",
+                "summary": "Marca o desmarca la receta como favorita",
+                "tags": [
+                    "Recipes"
+                ],
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FavoriteRecipeRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`RecipeSummaryResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/RecipeSummaryResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/tags": {
+            "get": {
+                "operationId": "tags.index",
+                "summary": "Las etiquetas de la cuenta, en orden alfab\u00e9tico",
+                "tags": [
+                    "Recipes"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `TagResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/TagResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/shared/{token}": {
+            "get": {
+                "operationId": "shared.show",
+                "description": "Responde 404 si el enlace no existe o est\u00e1 apagado.",
+                "summary": "Lee una receta compartida, sin sesi\u00f3n",
+                "tags": [
+                    "Sharing"
+                ],
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`SharedRecipeResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SharedRecipeResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/recipes/{recipe}/share": {
+            "post": {
+                "operationId": "recipes.share",
+                "description": "Si ya estaba encendido, devuelve el mismo. No cambia `version`.",
+                "summary": "Enciende el enlace p\u00fablico",
+                "tags": [
+                    "Sharing"
+                ],
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`ShareLinkResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ShareLinkResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "recipes.unshare",
+                "description": "El enlace anterior deja de abrir para siempre. No cambia `version`.",
+                "summary": "Apaga el enlace p\u00fablico",
+                "tags": [
+                    "Sharing"
+                ],
+                "parameters": [
+                    {
+                        "name": "recipe",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/sanctum/csrf-cookie": {
             "get": {
                 "operationId": "sanctum.csrf-cookie",
@@ -158,6 +1097,1109 @@
                                     ]
                                 }
                             }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Category": {
+                "type": "string",
+                "enum": [
+                    "desayuno",
+                    "comida",
+                    "cena",
+                    "postre",
+                    "pan",
+                    "bebida",
+                    "salsa",
+                    "botana"
+                ],
+                "title": "Category"
+            },
+            "Difficulty": {
+                "type": "string",
+                "enum": [
+                    "facil",
+                    "media",
+                    "dificil"
+                ],
+                "title": "Difficulty"
+            },
+            "FavoriteRecipeRequest": {
+                "type": "object",
+                "properties": {
+                    "is_favorite": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "is_favorite"
+                ],
+                "title": "FavoriteRecipeRequest"
+            },
+            "FontId": {
+                "type": "string",
+                "enum": [
+                    "redondita",
+                    "cuaderno",
+                    "caricatura",
+                    "pasteleria",
+                    "maquina",
+                    "clarita"
+                ],
+                "title": "FontId"
+            },
+            "ImageResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "examples": [
+                            "01kdjq5v0000000000000000m1"
+                        ]
+                    },
+                    "url_large": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "WebP de hasta 1600 px por lado."
+                    },
+                    "url_small": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "WebP de hasta 480 px por lado, para la alacena."
+                    },
+                    "width": {
+                        "type": "integer",
+                        "examples": [
+                            1600
+                        ]
+                    },
+                    "height": {
+                        "type": "integer",
+                        "examples": [
+                            1200
+                        ]
+                    },
+                    "position": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "url_large",
+                    "url_small",
+                    "width",
+                    "height",
+                    "position"
+                ],
+                "title": "ImageResource"
+            },
+            "IngredientResource": {
+                "type": "object",
+                "properties": {
+                    "group_name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "examples": [
+                            "Para la masa"
+                        ]
+                    },
+                    "name": {
+                        "type": "string",
+                        "examples": [
+                            "Harina de trigo"
+                        ]
+                    },
+                    "quantity": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "examples": [
+                            500
+                        ]
+                    },
+                    "unit": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Unit"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "note": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "examples": [
+                            "Cernida"
+                        ]
+                    }
+                },
+                "required": [
+                    "group_name",
+                    "name",
+                    "quantity",
+                    "unit",
+                    "note"
+                ],
+                "title": "IngredientResource"
+            },
+            "LoginRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "title": "LoginRequest"
+            },
+            "RecipeResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "examples": [
+                            "01kdjq5v0000000000000000r1"
+                        ]
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Vac\u00edo mientras el borrador no tenga t\u00edtulo.",
+                        "examples": [
+                            "Conchas de vainilla"
+                        ]
+                    },
+                    "description": {
+                        "type": "string",
+                        "examples": [
+                            "Pan dulce suave con costra crujiente."
+                        ]
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Category"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "servings": {
+                        "type": "integer",
+                        "examples": [
+                            12
+                        ]
+                    },
+                    "prep_minutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "examples": [
+                            40
+                        ]
+                    },
+                    "cook_minutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "examples": [
+                            20
+                        ]
+                    },
+                    "difficulty": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Difficulty"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "theme_id": {
+                        "anyOf": [
+                            {
+                                "description": "null usa el tema de la cuenta.",
+                                "$ref": "#/components/schemas/ThemeId"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "font_id": {
+                        "anyOf": [
+                            {
+                                "description": "null usa la letra de la cuenta.",
+                                "$ref": "#/components/schemas/FontId"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "cover_image_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Una de las fotos de `images`."
+                    },
+                    "is_favorite": {
+                        "type": "boolean"
+                    },
+                    "share_token": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "null si el enlace est\u00e1 apagado. La p\u00e1gina p\u00fablica es `/r/{share_token}`."
+                    },
+                    "version": {
+                        "type": "integer",
+                        "description": "Se manda de regreso al guardar.",
+                        "examples": [
+                            3
+                        ]
+                    },
+                    "ingredients": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/IngredientResource"
+                        }
+                    },
+                    "steps": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/StepResource"
+                        }
+                    },
+                    "images": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ImageResource"
+                        }
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TagResource"
+                        }
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "id",
+                    "title",
+                    "description",
+                    "category",
+                    "servings",
+                    "prep_minutes",
+                    "cook_minutes",
+                    "difficulty",
+                    "theme_id",
+                    "font_id",
+                    "cover_image_id",
+                    "is_favorite",
+                    "share_token",
+                    "version",
+                    "ingredients",
+                    "steps",
+                    "images",
+                    "tags",
+                    "created_at",
+                    "updated_at"
+                ],
+                "title": "RecipeResource"
+            },
+            "RecipeSummaryResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "examples": [
+                            "01kdjq5v0000000000000000r1"
+                        ]
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "Vac\u00edo mientras el borrador no tenga t\u00edtulo.",
+                        "examples": [
+                            "Conchas de vainilla"
+                        ]
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Category"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "servings": {
+                        "type": "integer",
+                        "examples": [
+                            12
+                        ]
+                    },
+                    "prep_minutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "examples": [
+                            40
+                        ]
+                    },
+                    "cook_minutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "examples": [
+                            20
+                        ]
+                    },
+                    "difficulty": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Difficulty"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "theme_id": {
+                        "anyOf": [
+                            {
+                                "description": "null usa el tema de la cuenta.",
+                                "$ref": "#/components/schemas/ThemeId"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "font_id": {
+                        "anyOf": [
+                            {
+                                "description": "null usa la letra de la cuenta.",
+                                "$ref": "#/components/schemas/FontId"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "cover_image": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ImageResource"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "is_favorite": {
+                        "type": "boolean"
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TagResource"
+                        }
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "id",
+                    "title",
+                    "category",
+                    "servings",
+                    "prep_minutes",
+                    "cook_minutes",
+                    "difficulty",
+                    "theme_id",
+                    "font_id",
+                    "cover_image",
+                    "is_favorite",
+                    "tags",
+                    "updated_at"
+                ],
+                "title": "RecipeSummaryResource"
+            },
+            "RegisterRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 80
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "maxLength": 255
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "Entre 8 y 72 caracteres.",
+                        "minLength": 8,
+                        "maxLength": 72
+                    }
+                },
+                "required": [
+                    "name",
+                    "email",
+                    "password"
+                ],
+                "title": "RegisterRequest"
+            },
+            "SaveRecipeRequest": {
+                "type": "object",
+                "properties": {
+                    "version": {
+                        "type": "integer",
+                        "description": "La versi\u00f3n que se ley\u00f3. Si ya no es la actual, responde 409 y no guarda nada.",
+                        "minimum": 1
+                    },
+                    "title": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 120
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 2000
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Category"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "servings": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                    },
+                    "prep_minutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 10080
+                    },
+                    "cook_minutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 10080
+                    },
+                    "difficulty": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Difficulty"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "theme_id": {
+                        "anyOf": [
+                            {
+                                "description": "null usa el tema de la cuenta.",
+                                "$ref": "#/components/schemas/ThemeId"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "font_id": {
+                        "anyOf": [
+                            {
+                                "description": "null usa la letra de la cuenta.",
+                                "$ref": "#/components/schemas/FontId"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "cover_image_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Una foto de esta misma receta."
+                    },
+                    "ingredients": {
+                        "type": "array",
+                        "description": "En el orden en que se muestran.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "group_name": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "maxLength": 80
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "maxLength": 120
+                                },
+                                "quantity": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ],
+                                    "description": "Se redondea a 3 decimales.",
+                                    "minimum": 0,
+                                    "maximum": 99999
+                                },
+                                "unit": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Unit"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "note": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "maxLength": 200
+                                }
+                            },
+                            "required": [
+                                "group_name",
+                                "name",
+                                "quantity",
+                                "unit",
+                                "note"
+                            ]
+                        },
+                        "maxItems": 60
+                    },
+                    "steps": {
+                        "type": "array",
+                        "description": "En el orden en que se siguen.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "text": {
+                                    "type": "string",
+                                    "maxLength": 2000
+                                },
+                                "timer_seconds": {
+                                    "type": [
+                                        "integer",
+                                        "null"
+                                    ],
+                                    "minimum": 1,
+                                    "maximum": 86400
+                                },
+                                "image_id": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "Una foto de esta misma receta."
+                                }
+                            },
+                            "required": [
+                                "text",
+                                "timer_seconds",
+                                "image_id"
+                            ]
+                        },
+                        "maxItems": 40
+                    },
+                    "tags": {
+                        "type": "array",
+                        "description": "Nombres de etiqueta. Las que no existen se crean.",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 40
+                        },
+                        "maxItems": 20
+                    }
+                },
+                "required": [
+                    "version",
+                    "title",
+                    "description",
+                    "category",
+                    "servings",
+                    "prep_minutes",
+                    "cook_minutes",
+                    "difficulty",
+                    "theme_id",
+                    "font_id",
+                    "cover_image_id",
+                    "ingredients",
+                    "steps",
+                    "tags"
+                ],
+                "title": "SaveRecipeRequest"
+            },
+            "ShareLinkResource": {
+                "type": "object",
+                "properties": {
+                    "share_token": {
+                        "type": "string",
+                        "description": "La p\u00e1gina p\u00fablica es `/r/{share_token}`.",
+                        "examples": [
+                            "ejemplo-conchas-de-vainilla"
+                        ]
+                    }
+                },
+                "required": [
+                    "share_token"
+                ],
+                "title": "ShareLinkResource"
+            },
+            "SharedImageResource": {
+                "type": "object",
+                "properties": {
+                    "url_large": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "url_small": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "width": {
+                        "type": "integer",
+                        "examples": [
+                            1600
+                        ]
+                    },
+                    "height": {
+                        "type": "integer",
+                        "examples": [
+                            1200
+                        ]
+                    }
+                },
+                "required": [
+                    "url_large",
+                    "url_small",
+                    "width",
+                    "height"
+                ],
+                "title": "SharedImageResource"
+            },
+            "SharedRecipeResource": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "examples": [
+                            "Conchas de vainilla"
+                        ]
+                    },
+                    "description": {
+                        "type": "string",
+                        "examples": [
+                            "Pan dulce suave con costra crujiente."
+                        ]
+                    },
+                    "category": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Category"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "servings": {
+                        "type": "integer",
+                        "examples": [
+                            12
+                        ]
+                    },
+                    "prep_minutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "examples": [
+                            40
+                        ]
+                    },
+                    "cook_minutes": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "examples": [
+                            20
+                        ]
+                    },
+                    "difficulty": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Difficulty"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "theme_id": {
+                        "description": "El de la receta o, si no tiene, el de la cuenta.",
+                        "$ref": "#/components/schemas/ThemeId"
+                    },
+                    "font_id": {
+                        "description": "La de la receta o, si no tiene, la de la cuenta.",
+                        "$ref": "#/components/schemas/FontId"
+                    },
+                    "cover_image": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/SharedImageResource"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "ingredients": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/IngredientResource"
+                        }
+                    },
+                    "steps": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "text": {
+                                    "type": "string"
+                                },
+                                "timer_seconds": {
+                                    "type": [
+                                        "integer",
+                                        "null"
+                                    ]
+                                },
+                                "image": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/SharedImageResource"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "text",
+                                "timer_seconds",
+                                "image"
+                            ]
+                        }
+                    },
+                    "images": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SharedImageResource"
+                        }
+                    }
+                },
+                "required": [
+                    "title",
+                    "description",
+                    "category",
+                    "servings",
+                    "prep_minutes",
+                    "cook_minutes",
+                    "difficulty",
+                    "theme_id",
+                    "font_id",
+                    "cover_image",
+                    "ingredients",
+                    "steps",
+                    "images"
+                ],
+                "title": "SharedRecipeResource"
+            },
+            "StepResource": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "examples": [
+                            "Amasa hasta que la masa quede lisa."
+                        ]
+                    },
+                    "timer_seconds": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "examples": [
+                            600
+                        ]
+                    },
+                    "image_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Una de las fotos de `images`."
+                    }
+                },
+                "required": [
+                    "text",
+                    "timer_seconds",
+                    "image_id"
+                ],
+                "title": "StepResource"
+            },
+            "TagResource": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "examples": [
+                            "Pan dulce"
+                        ]
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "El valor para filtrar la alacena con `tag`.",
+                        "examples": [
+                            "pan-dulce"
+                        ]
+                    }
+                },
+                "required": [
+                    "name",
+                    "slug"
+                ],
+                "title": "TagResource"
+            },
+            "ThemeId": {
+                "type": "string",
+                "enum": [
+                    "fresita",
+                    "conchita",
+                    "matcha",
+                    "moras"
+                ],
+                "title": "ThemeId"
+            },
+            "Unit": {
+                "type": "string",
+                "enum": [
+                    "g",
+                    "kg",
+                    "ml",
+                    "l",
+                    "taza",
+                    "cucharada",
+                    "cucharadita",
+                    "pieza",
+                    "pizca",
+                    "al gusto"
+                ],
+                "title": "Unit"
+            },
+            "UpdateMeRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 80
+                    },
+                    "theme_id": {
+                        "$ref": "#/components/schemas/ThemeId"
+                    },
+                    "font_id": {
+                        "$ref": "#/components/schemas/FontId"
+                    }
+                },
+                "title": "UpdateMeRequest"
+            },
+            "UploadImageRequest": {
+                "type": "object",
+                "properties": {
+                    "image": {
+                        "type": "string",
+                        "format": "binary",
+                        "contentMediaType": "application/octet-stream",
+                        "description": "JPEG, PNG o WebP de hasta 4 MB."
+                    }
+                },
+                "required": [
+                    "image"
+                ],
+                "title": "UploadImageRequest"
+            },
+            "UserResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "examples": [
+                            "01kdjq5v0000000000000000a1"
+                        ]
+                    },
+                    "name": {
+                        "type": "string",
+                        "examples": [
+                            "Lupita"
+                        ]
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "examples": [
+                            "lupita@example.com"
+                        ]
+                    },
+                    "theme_id": {
+                        "$ref": "#/components/schemas/ThemeId"
+                    },
+                    "font_id": {
+                        "$ref": "#/components/schemas/FontId"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "email",
+                    "theme_id",
+                    "font_id"
+                ],
+                "title": "UserResource"
+            }
+        },
+        "responses": {
+            "ValidationException": {
+                "description": "Validation error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Errors overview."
+                                },
+                                "errors": {
+                                    "type": "object",
+                                    "description": "A detailed description of each field that failed validation.",
+                                    "additionalProperties": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "required": [
+                                "message",
+                                "errors"
+                            ]
+                        }
+                    }
+                }
+            },
+            "ModelNotFoundException": {
+                "description": "Not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Error overview."
+                                }
+                            },
+                            "required": [
+                                "message"
+                            ]
+                        }
+                    }
+                }
+            },
+            "AuthenticationException": {
+                "description": "Unauthenticated",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Error overview."
+                                }
+                            },
+                            "required": [
+                                "message"
+                            ]
                         }
                     }
                 }

@@ -11,6 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+        // There is no login page here: without a session, the answer is always a 401 in JSON.
+        $middleware->redirectGuestsTo(fn () => null);
         // Vercel's edge is the only way in, and it sets the forwarded headers.
         $middleware->trustProxies(at: '*');
     })

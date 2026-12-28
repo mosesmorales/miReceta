@@ -1,0 +1,43 @@
+<!-- The theme goes here and not on the host, which paints the shelf that all jars share. -->
+<div class="jar" [attr.data-theme]="theme()">
+  <div class="glass">
+    @if (photo(); as src) {
+      <img [src]="src" alt="" loading="lazy" decoding="async" class="size-full object-cover" />
+    } @else {
+      <div class="filling"></div>
+      <app-sticker class="absolute top-[21%] left-1/2 size-[48%]! -translate-x-1/2" />
+    }
+    <div class="shine"></div>
+  </div>
+
+  <div class="lid" aria-hidden="true">
+    <div class="cloth"></div>
+    <div class="ribbon"></div>
+  </div>
+
+  <p class="label font-title">
+    @if (link(); as target) {
+      <a [routerLink]="target" class="link">
+        <span class="line-clamp-2">{{ name() }}</span>
+      </a>
+    } @else {
+      <span class="line-clamp-2">{{ name() }}</span>
+    }
+  </p>
+
+  @if (favorite() !== undefined) {
+    <button
+      type="button"
+      class="heart"
+      [attr.aria-pressed]="favorite()"
+      [attr.aria-label]="'Favorita: ' + name()"
+      (click)="favoriteToggle.emit()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 20.500C5 15.500 2.500 12 2.500 8.500a4.900 4.900 0 0 1 9.500-1.700 4.900 4.900 0 0 1 9.500 1.700c0 3.500-2.500 7-9.500 12Z"
+        />
+      </svg>
+    </button>
+  }
+</div>

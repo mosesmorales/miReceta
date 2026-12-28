@@ -49,7 +49,11 @@ export class Api {
     return this.send('post', path, data);
   }
 
-  private async send(method: 'post' | 'put', path: string, data?: object) {
+  patch(path: string, data: object) {
+    return this.send('patch', path, data);
+  }
+
+  private async send(method: 'post' | 'put' | 'patch', path: string, data?: object) {
     // Laravel answers only to who returns its CSRF cookie in a header, as the site does.
     await this.request.get('/api/sanctum/csrf-cookie', { headers: this.headers() });
     const { cookies } = await this.request.storageState();

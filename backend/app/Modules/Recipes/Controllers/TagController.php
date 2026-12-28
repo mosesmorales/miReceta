@@ -2,20 +2,20 @@
 
 namespace App\Modules\Recipes\Controllers;
 
-use App\Modules\Recipes\Examples\RecipeExamples;
 use App\Modules\Recipes\Resources\TagResource;
+use App\Modules\Recipes\Services\TagService;
 use Dedoc\Scramble\Attributes\Group;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
-/** Sample answers until phase 2. */
 #[Group('Recipes')]
 class TagController
 {
     /**
      * Las etiquetas de la cuenta, en orden alfabético.
      */
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request, TagService $tags): AnonymousResourceCollection
     {
-        return TagResource::collection(RecipeExamples::tags()->sortBy('name')->values());
+        return TagResource::collection($tags->inUse((string) $request->user()?->getAuthIdentifier()));
     }
 }

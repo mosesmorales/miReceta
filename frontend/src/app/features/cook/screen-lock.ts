@@ -1,8 +1,11 @@
 import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Service, inject, signal } from '@angular/core';
 
-/** `unsupported`: the browser can't do it. `refused`: it can, but not now (low battery, no tap yet). */
-export type ScreenLockState = 'pending' | 'on' | 'refused' | 'unsupported';
+/**
+ * `needs-tap`: refused without a tap, which is what Safari asks for. `unavailable`: the browser can't
+ * do it, or refused it even with a tap, as with a low battery.
+ */
+export type ScreenLockState = 'pending' | 'on' | 'needs-tap' | 'unavailable';
 
 /** Keeps the screen on while the page that provides it is open. */
 @Service({ autoProvided: false })
@@ -27,11 +30,11 @@ export class ScreenLock {
     void this.request();
   }
 
-  /** Safari only accepts it during a tap, so the page calls this again with every one. */
-  async request(): Promise<void> {
+  /** The page calls this again with every tap, in case it was refused before. */
+  async request({ byTap = false } = {}): Promise<void> {
     const wakeLock = this.wakeLock();
     if (!wakeLock) {
-      this.current.set('unsupported');
+      this.current.set('unavailable');
       return;
     }
     if (this.sentinel || this.requesting || this.document.visibilityState !== 'visible') {
@@ -49,7 +52,7 @@ export class ScreenLock {
       this.current.set('on');
       sentinel.addEventListener('release', () => this.onRelease());
     } catch {
-      this.current.set('refused');
+      this.current.set(byTap ? 'unavailable' : 'needs-tap');
     } finally {
       this.requesting = false;
     }
@@ -59,7 +62,7 @@ export class ScreenLock {
     this.sentinel = null;
     // While hidden there is nothing to warn about: it is requested again on the way back.
     if (!this.closed && this.document.visibilityState === 'visible') {
-      this.current.set('refused');
+      this.current.set('needs-tap');
     }
   }
 

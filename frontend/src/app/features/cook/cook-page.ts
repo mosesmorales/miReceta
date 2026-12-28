@@ -14,21 +14,22 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { apiResource } from '../../core/api/api-client';
 import { ApiError } from '../../core/api/api-error';
+import { Ingredient, IngredientLine } from '../../shared/recipe/ingredient-line';
+import { readServings } from '../../shared/recipe/servings';
 import { Button, ButtonLink } from '../../shared/ui/button';
 import { EmptyState } from '../../shared/ui/empty-state';
-import { Notice } from '../../shared/ui/notice';
 import { Sheet } from '../../shared/ui/sheet';
 import { Sticker } from '../../shared/ui/sticker';
 import { Alarm } from './alarm';
+import { clockTime } from './clock-time';
 import { CookTimers } from './cook-timers';
-import { clockTime } from './duration';
 import { ScreenLock } from './screen-lock';
 import { StepTimer } from './step-timer';
 
 /** Cooking mode: one step at a time, in large type. At /recetas/:id/cocinar?paso=2&porciones=6. */
 @Component({
   selector: 'app-cook-page',
-  imports: [Button, ButtonLink, EmptyState, Notice, RouterLink, Sheet, StepTimer, Sticker],
+  imports: [Button, ButtonLink, EmptyState, IngredientLine, RouterLink, Sheet, StepTimer, Sticker],
   providers: [Alarm, CookTimers, ScreenLock],
   templateUrl: './cook-page.html',
   styleUrl: './cook-page.css',
@@ -43,6 +44,7 @@ export class CookPage {
   readonly id = input.required<string>();
   /** The step lives in the address, so that a reload does not lose the place. */
   readonly paso = input<string>();
+  readonly porciones = input<string>();
 
   protected readonly timers = inject(CookTimers);
   protected readonly screen = inject(ScreenLock);
@@ -65,10 +67,30 @@ export class CookPage {
     const position = Math.trunc(Number(this.paso() ?? 1)) || 1;
     return Math.min(Math.max(position, 1), this.stepCount() + 1);
   });
+  protected readonly progress = computed(() =>
+    Math.min(100, (this.position() / this.stepCount()) * 100),
+  );
   protected readonly step = computed(() => this.recipe()?.steps[this.position() - 1] ?? null);
   protected readonly photo = computed(() => {
     const id = this.step()?.image_id;
     return (id && this.recipe()?.images.find((image) => image.id === id)) || null;
+  });
+
+  protected readonly servings = computed(() =>
+    readServings(this.porciones(), this.recipe()?.servings ?? 1),
+  );
+  /** Ingredients in a row with the same group name go under one heading. */
+  protected readonly ingredientGroups = computed(() => {
+    const groups: { name: string | null; ingredients: Ingredient[] }[] = [];
+    for (const ingredient of this.recipe()?.ingredients ?? []) {
+      const last = groups.at(-1);
+      if (last && last.name === ingredient.group_name) {
+        last.ingredients.push(ingredient);
+      } else {
+        groups.push({ name: ingredient.group_name, ingredients: [ingredient] });
+      }
+    }
+    return groups;
   });
 
   /** The timer of the step on screen has its own place. */
@@ -86,7 +108,11 @@ export class CookPage {
       .join(' '),
   );
 
+  protected readonly showingIngredients = signal(false);
   protected readonly noticeClosed = signal(false);
+  protected readonly showsScreenNotice = computed(
+    () => !this.noticeClosed() && ['needs-tap', 'unavailable'].includes(this.screen.state()),
+  );
   protected readonly askingToLeave = signal(false);
   private answer?: (leave: boolean) => void;
 
@@ -140,7 +166,7 @@ export class CookPage {
 
   /** Browsers only allow some things during a tap, and any of them will do. */
   protected useTap(): void {
-    void this.screen.request();
+    void this.screen.request({ byTap: true });
     if (this.timers.timers().length) {
       this.alarm.unlock();
     }

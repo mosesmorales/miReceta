@@ -26,6 +26,17 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
     </a>
     <h1 class="min-w-0 flex-1 truncate font-semibold">{{ recipe.title || 'Receta sin título' }}</h1>
+    @if (recipe.ingredients.length) {
+      <button
+        appButton
+        type="button"
+        variant="secondary"
+        class="shrink-0"
+        (click)="showingIngredients.set(true)"
+      >
+        Ingredientes
+      </button>
+    }
   </header>
 
   @if (stepCount() === 0) {
@@ -38,21 +49,27 @@
     </app-empty-state>
   } @else {
     <div class="track" aria-hidden="true">
-      <div [style.inline-size.%]="(position() / stepCount()) * 100"></div>
+      <div [style.inline-size.%]="progress()"></div>
     </div>
 
     <div class="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-5 md:px-8">
-      @if (!noticeClosed()) {
-        @if (screen.state() === 'unsupported') {
-          <app-notice dismissible (dismissed)="noticeClosed.set(true)">
-            Tu navegador no deja mantener la pantalla encendida. Puede apagarse mientras cocinas.
-          </app-notice>
-        } @else if (screen.state() === 'refused') {
-          <app-notice dismissible (dismissed)="noticeClosed.set(true)">
-            La pantalla puede apagarse sola.
-            <button type="button" class="keep-on">Mantener encendida</button>
-          </app-notice>
-        }
+      @if (showsScreenNotice()) {
+        <div class="screen-notice" role="status">
+          @if (screen.state() === 'needs-tap') {
+            <!-- Any tap on the page asks for it; this one says so. -->
+            <button type="button" class="keep-on">Mantener pantalla encendida</button>
+          } @else {
+            <p>Tu pantalla puede apagarse sola.</p>
+          }
+          <button
+            type="button"
+            class="round"
+            aria-label="Cerrar aviso"
+            (click)="noticeClosed.set(true)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
       }
 
       @if (step(); as step) {
@@ -149,6 +166,31 @@
       </nav>
     </div>
   }
+
+  <app-sheet heading="Ingredientes" [(open)]="showingIngredients">
+    <p class="text-muted">
+      Para {{ servings() }} {{ servings() === 1 ? 'porción' : 'porciones' }}.
+      @if (servings() !== recipe.servings) {
+        Las cantidades escritas dentro de los pasos siguen siendo para {{ recipe.servings }}.
+      }
+    </p>
+    @for (group of ingredientGroups(); track $index) {
+      @if (group.name) {
+        <h3 class="mt-5 font-semibold">{{ group.name }}</h3>
+      }
+      <ul class="mt-2 grid gap-2">
+        @for (ingredient of group.ingredients; track $index) {
+          <li class="ingredient">
+            <app-ingredient-line
+              [ingredient]="ingredient"
+              [from]="recipe.servings"
+              [to]="servings()"
+            />
+          </li>
+        }
+      </ul>
+    }
+  </app-sheet>
 } @else {
   <h1 class="sr-only">Modo cocina</h1>
   <p role="status" class="m-auto p-6">Preparando la cocina…</p>

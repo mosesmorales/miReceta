@@ -1,7 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { formatSeconds } from '../../shared/recipe/duration';
 import { Button } from '../../shared/ui/button';
+import { clockTime } from './clock-time';
 import { CookTimers } from './cook-timers';
-import { clockTime, shortDuration } from './duration';
 
 /** The timer of the step on screen, with all its controls. */
 @Component({
@@ -47,7 +48,6 @@ import { clockTime, shortDuration } from './duration';
             d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 9v4l2 2M9 2h6"
             fill="none"
             stroke="currentColor"
-            stroke-width="2.25"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
@@ -68,6 +68,10 @@ import { clockTime, shortDuration } from './duration';
       font-size: 1.375rem;
     }
 
+    path {
+      stroke-width: var(--icon-stroke, 2.25);
+    }
+
     .time {
       font-size: 3.5rem;
       font-weight: 700;
@@ -85,5 +89,5 @@ export class StepTimer {
     this.timers.timers().find(({ step }) => step === this.step()),
   );
   protected readonly clock = computed(() => clockTime(this.timer()?.secondsLeft ?? 0));
-  protected readonly duration = computed(() => shortDuration(this.seconds()));
+  protected readonly duration = computed(() => formatSeconds(this.seconds()));
 }

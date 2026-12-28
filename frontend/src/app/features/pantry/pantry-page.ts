@@ -1,0 +1,148 @@
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { apiResource } from '../../core/api/api-client';
+import { ApiError } from '../../core/api/api-error';
+import { Button, ButtonLink } from '../../shared/ui/button';
+import { EmptyState } from '../../shared/ui/empty-state';
+import { Control } from '../../shared/ui/field';
+import { Jar } from '../../shared/ui/jar';
+import { Notice } from '../../shared/ui/notice';
+import { Shelf } from '../../shared/ui/shelf';
+import { Sticker } from '../../shared/ui/sticker';
+import { CATEGORIES } from './categories';
+import { Filters, PantryFilters, SEARCH_MAX_LENGTH } from './pantry-filters';
+import { PantryRecipes, RecipeSummary } from './pantry-recipes';
+
+const SEARCH_DELAY = 300;
+
+/** The recipes of the account as jars on shelves, with search, filters and favorites. */
+@Component({
+  selector: 'app-pantry-page',
+  imports: [Button, ButtonLink, Control, EmptyState, Jar, Notice, RouterLink, Shelf, Sticker],
+  providers: [PantryFilters, PantryRecipes],
+  templateUrl: './pantry-page.html',
+  styleUrl: './pantry-page.css',
+})
+export class PantryPage {
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly injector = inject(Injector);
+  private readonly pantryFilters = inject(PantryFilters);
+  protected readonly pantry = inject(PantryRecipes);
+
+  protected readonly categories = CATEGORIES;
+  protected readonly searchMaxLength = SEARCH_MAX_LENGTH;
+  protected readonly placeholders = [1, 2, 3, 4];
+
+  protected readonly filters = this.pantryFilters.current;
+  protected readonly isFiltered = this.pantryFilters.isActive;
+  private searchTimer?: ReturnType<typeof setTimeout>;
+  /** What the search box says. It follows the address, except while someone is typing. */
+  protected readonly searchText = linkedSignal<string, string>({
+    source: () => this.filters().search,
+    computation: (search, previous) =>
+      previous && (this.searchTimer !== undefined || previous.value.trim() === search)
+        ? previous.value
+        : search,
+  });
+
+  private readonly tagList = apiResource('/tags', () => ({}));
+  /** Without its list, the tag of the address still shows so that it can be removed. */
+  protected readonly tags = computed(() => {
+    const tags = this.tagList.hasValue() ? this.tagList.value().data : [];
+    const { tag } = this.filters();
+    return tag && !tags.some(({ slug }) => slug === tag)
+      ? [...tags, { slug: tag, name: tag }]
+      : tags;
+  });
+
+  protected readonly summary = computed(() => {
+    const count = this.pantry.recipes()?.length;
+    if (this.pantry.error()) {
+      return '';
+    }
+    if (count === undefined || this.pantry.isLoading()) {
+      return 'Buscando en la alacena…';
+    }
+    if (count === 0) {
+      return '';
+    }
+    if (this.pantry.hasMore()) {
+      return `Las primeras ${count} recetas`;
+    }
+    return count === 1 ? '1 receta' : `${count} recetas`;
+  });
+
+  protected readonly favoriteError = signal('');
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.searchTimer));
+  }
+
+  protected typeSearch(text: string): void {
+    this.searchText.set(text);
+    clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(() => this.applySearch(), SEARCH_DELAY);
+  }
+
+  protected applySearch(): void {
+    this.change({}, { replace: true });
+  }
+
+  /** Whatever is in the search box goes along, even if its delay has not passed. */
+  protected change(changes: Partial<Filters>, options?: { replace: boolean }): void {
+    clearTimeout(this.searchTimer);
+    this.searchTimer = undefined;
+    this.pantryFilters.change({ search: this.searchText().trim(), ...changes }, options);
+  }
+
+  protected clearFilters(): void {
+    clearTimeout(this.searchTimer);
+    this.searchTimer = undefined;
+    this.searchText.set('');
+    this.pantryFilters.clear();
+    this.element.querySelector<HTMLElement>('input[type=search]')?.focus({ preventScroll: true });
+  }
+
+  /** A draft without a title has nothing to read yet, so it opens in the editor. */
+  protected linkTo(recipe: RecipeSummary): string[] {
+    return recipe.title ? ['/recetas', recipe.id] : ['/recetas', recipe.id, 'editar'];
+  }
+
+  protected async toggleFavorite(recipe: RecipeSummary): Promise<void> {
+    this.favoriteError.set('');
+    try {
+      await this.pantry.toggleFavorite(recipe);
+    } catch (error) {
+      if (!(error instanceof ApiError)) {
+        throw error;
+      }
+      this.favoriteError.set(
+        `No pudimos guardar el cambio en “${recipe.title || 'Receta sin título'}”. ${error.message}`,
+      );
+    }
+  }
+
+  /** The button can disappear with the last page, so the focus moves on to the first new jar. */
+  protected async loadMore(): Promise<void> {
+    const firstNew = await this.pantry.loadMore();
+    if (firstNew) {
+      afterNextRender(
+        () =>
+          this.element
+            .querySelector<HTMLElement>(`[data-recipe="${firstNew}"] a`)
+            ?.focus({ preventScroll: true }),
+        { injector: this.injector },
+      );
+    }
+  }
+}

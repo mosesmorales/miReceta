@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { ComingSoonPage } from '../../core/pages/coming-soon-page';
+import { PantryPage } from './pantry-page';
 
 /** Mounted at /. */
-export default [{ path: '', title: 'Mi alacena', component: ComingSoonPage }] satisfies Routes;
+export default [{ path: '', title: 'Mi alacena', component: PantryPage }] satisfies Routes;

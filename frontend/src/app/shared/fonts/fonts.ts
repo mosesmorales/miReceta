@@ -1,5 +1,6 @@
-/** The 6 font pairings of docs/PLAN.md, section 7. Their CSS lives in fonts.css. */
+/** The 6 font pairings of docs/PLAN.md, section 7, and the one of the Aesthetic theme. Their CSS lives in fonts.css. */
 export const FONTS = [
+  { id: 'elegante', name: 'Elegante' },
   { id: 'redondita', name: 'Redondita' },
   { id: 'cuaderno', name: 'Cuaderno' },
   { id: 'caricatura', name: 'Caricatura' },

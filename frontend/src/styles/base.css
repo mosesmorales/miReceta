@@ -17,6 +17,51 @@
 }
 
 @layer base {
+  /* Shapes and motion. These are the values of the playful themes; a theme can change any. */
+  :root,
+  [data-theme] {
+    --line: 2px;
+    --radius-button: 999px;
+    --radius-field: 1rem;
+    --radius-card: 1rem;
+    --radius-sheet: 1.75rem;
+    --icon-stroke: 2.5;
+    --stitches: dashed;
+    --button-weight: 700;
+    --tape: block;
+    /* 1 tilts the stickers, 0 leaves them straight. */
+    --tilt: 1;
+    /* How far stickers move away from the label they are stuck on. */
+    --sticker-gap: 0rem;
+
+    /* Scalloped edge for any piece of cloth: `mask: var(--cloth-edge)`. */
+    --cloth-edge:
+      linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 0.625rem) no-repeat,
+      radial-gradient(circle at 50% 0, #000 0.5625rem, transparent 0.625rem) 50% 100% / 1.25rem
+        0.6875rem repeat-x;
+
+    --jar-radius: 1.75rem 1.75rem 1.25rem 1.25rem;
+    --glass-line: 3px;
+    --glass-shine: 1;
+    --filling-top: 30%;
+    --filling-1: var(--filling);
+    --filling-2: var(--filling);
+    --filling-3: var(--filling);
+    --jar-art-1: var(--sticker-1);
+    --jar-art-2: var(--sticker-1);
+    --jar-art-3: var(--sticker-1);
+    --label-size: 1rem;
+    --label-inset: -5px;
+
+    --ease: cubic-bezier(0.3, 1.6, 0.6, 1);
+    --duration: 0.25s;
+    --lid-open: translateY(-5%) rotate(5deg);
+    --photo-zoom: 1;
+    --jar-enter: none;
+    --sheet-ease: ease-out;
+    --sheet-duration: 0.25s;
+  }
+
   html {
     background: var(--bg);
   }

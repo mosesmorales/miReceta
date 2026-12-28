@@ -8,6 +8,40 @@
   padding: 0 0.5rem 1.75rem;
 }
 
+/* The jars of a shelf arrive one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  :host(.on-shelf) .jar {
+    animation: var(--jar-enter);
+  }
+
+  :host(.on-shelf:nth-child(6n + 2)) .jar {
+    animation-delay: 0.05s;
+  }
+
+  :host(.on-shelf:nth-child(6n + 3)) .jar {
+    animation-delay: 0.1s;
+  }
+
+  :host(.on-shelf:nth-child(6n + 4)) .jar {
+    animation-delay: 0.15s;
+  }
+
+  :host(.on-shelf:nth-child(6n + 5)) .jar {
+    animation-delay: 0.2s;
+  }
+
+  :host(.on-shelf:nth-child(6n)) .jar {
+    animation-delay: 0.25s;
+  }
+}
+
+@keyframes jar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
 /* Every jar paints its own piece of shelf; the last one fills the rest of the row. */
 :host(.on-shelf)::before,
 :host(.on-shelf)::after {
@@ -48,24 +82,32 @@
   position: absolute;
   inset: 15% 3% 0;
   overflow: hidden;
-  border: 3px solid var(--glass-edge);
-  border-radius: 1.75rem 1.75rem 1.25rem 1.25rem;
+  border: var(--glass-line) solid var(--glass-edge);
+  border-radius: var(--jar-radius);
   background: var(--glass);
   box-shadow:
     0 0 0 1.5px var(--border),
     0 6px 10px -2px var(--shadow);
 }
 
+.glass img {
+  transition: transform calc(var(--duration) * 1.5) var(--ease);
+}
+
+.jar:has(.link:hover, .link:focus-visible) img {
+  transform: scale(var(--photo-zoom));
+}
+
 .filling {
   position: absolute;
-  inset: 30% 0 0;
-  background: var(--filling);
+  inset: var(--filling-top) 0 0;
 }
 
 .shine {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  opacity: var(--glass-shine);
   background: linear-gradient(
       100deg,
       transparent 6%,
@@ -84,7 +126,7 @@
   aspect-ratio: 200 / 72;
   filter: drop-shadow(0 2px 2px var(--shadow));
   transform-origin: 90% 80%;
-  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.6, 1);
+  transition: transform var(--duration) var(--ease);
 }
 
 .cloth {
@@ -121,10 +163,10 @@
   padding: 0.25rem 0.5rem;
   border-radius: var(--label-radius);
   outline: var(--label-line);
-  outline-offset: -5px;
+  outline-offset: var(--label-inset);
   background: var(--label);
   box-shadow: 0 1px 3px var(--shadow);
-  font-size: 1rem;
+  font-size: var(--label-size);
   font-weight: 600;
   line-height: 1.35;
   text-align: center;
@@ -155,7 +197,7 @@
 }
 
 .jar:has(.link:hover, .link:focus-visible, .link:active) .lid {
-  transform: translateY(-5%) rotate(5deg);
+  transform: var(--lid-open);
 }
 
 .heart {
@@ -180,9 +222,11 @@
   box-shadow: 0 1px 3px var(--shadow);
   fill: none;
   stroke: var(--primary);
-  stroke-width: 2.5;
+  stroke-width: var(--icon-stroke);
   stroke-linejoin: round;
-  transition: transform 0.15s;
+  transition:
+    transform 0.15s,
+    fill 0.2s;
 }
 
 .heart:active svg {

@@ -5,6 +5,7 @@ import type { FontId } from '../fonts/fonts';
  * the pairing each theme starts with.
  */
 export const THEMES = [
+  { id: 'aesthetic', name: 'Aesthetic', font: 'elegante' },
   { id: 'fresita', name: 'Fresita', font: 'redondita' },
   { id: 'conchita', name: 'Conchita', font: 'pasteleria' },
   { id: 'matcha', name: 'Matcha', font: 'cuaderno' },

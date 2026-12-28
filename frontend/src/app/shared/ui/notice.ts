@@ -8,12 +8,13 @@ export type NoticeKind = 'info' | 'success' | 'error';
   templateUrl: './notice.html',
   host: {
     class:
-      'relative flex items-start gap-3 rounded-2xl border-2 bg-surface p-4 pt-5 text-base text-text',
+      'relative flex items-start gap-3 rounded-(--radius-card) border-(length:--line) bg-surface p-4 pt-5 text-base text-text',
     '[class]': 'kind() === "error" ? "border-danger" : "border-decor"',
     '[attr.role]': 'kind() === "error" ? "alert" : "status"',
   },
   styles: `
     .tape {
+      display: var(--tape);
       background: var(--cloth);
       box-shadow: 0 1px 2px var(--shadow);
     }

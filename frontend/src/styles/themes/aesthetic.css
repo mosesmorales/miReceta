@@ -1,0 +1,88 @@
+/* Aesthetic: a calm kitchen of stone, linen, olive and wood. */
+[data-theme='aesthetic'] {
+  color-scheme: light;
+
+  --bg: #f1f0eb;
+  --surface: #fbfbf8;
+  --text: #2b2d26;
+  --text-muted: #62645a;
+  --primary: #4b5536;
+  --on-primary: #ffffff;
+
+  /* Decoration only: never for text or to convey meaning. */
+  --accent: #b98256;
+  --decor: #d6d5ca;
+
+  --border: #85877a;
+  --danger: #9c2f1f;
+  --on-danger: #ffffff;
+  --focus: #2b2d26;
+  --shadow: rgb(43 45 38 / 0.14);
+
+  /* Finer lines and squarer shapes, without stitches, tape or scallops. */
+  --line: 1px;
+  --radius-button: 0.625rem;
+  --radius-field: 0.625rem;
+  --radius-card: 0.75rem;
+  --radius-sheet: 1.25rem;
+  --icon-stroke: 1.75;
+  --stitches: none;
+  --button-weight: 600;
+  --tape: none;
+  --tilt: 0;
+  --sticker-gap: 1.5rem;
+  --cloth-edge: linear-gradient(#000 0 0);
+
+  /* A linen tea towel with woven stripes. */
+  --cloth:
+    linear-gradient(90deg, transparent 0.5rem, rgb(75 85 54 / 0.28) 0.5rem 0.5625rem, transparent 0)
+      0 0 / 1rem 100%,
+    #e4e2d7;
+
+  /* Lid: turned oak with a small knob. */
+  --lid:
+    linear-gradient(rgb(255 255 255 / 0.28), transparent 45%, rgb(70 45 20 / 0.28) 64%),
+    repeating-linear-gradient(1deg, transparent 0 4px, rgb(110 74 38 / 0.16) 4px 5px), #d2b083;
+  --lid-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath d='M100 3a9 9 0 0 1 6 15.700V22h62q14 0 14 8v8q0 7-10 7H28q-10 0-10-7v-8q0-8 14-8h62v-3.300A9 9 0 0 1 100 3Z'/%3E%3C/svg%3E");
+  --lid-folds: none;
+  --ribbon: transparent;
+
+  /* Jar label. */
+  --label: #fbfaf5;
+  --label-line: 1px solid #cfcdbf;
+  --label-radius: 0.1875rem;
+  --label-size: 1.0625rem;
+  --label-inset: -4px;
+
+  --jar-radius: 1.125rem 1.125rem 0.75rem 0.75rem;
+  --glass: rgb(255 255 255 / 0.5);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --glass-line: 2px;
+  --glass-shine: 0.55;
+
+  /* What fills a jar that has no photo yet: olives, grains or citrus. */
+  --filling: linear-gradient(#8d9670, #6c7650);
+  --filling-2: linear-gradient(#d0ab70, #b48a4c);
+  --filling-3: linear-gradient(#c58360, #a4613f);
+  --filling-top: 22%;
+  --jar-art-1: url('../../assets/stickers/aesthetic/jar-olive.svg');
+  --jar-art-2: url('../../assets/stickers/aesthetic/jar-wheat.svg');
+  --jar-art-3: url('../../assets/stickers/aesthetic/jar-citrus.svg');
+
+  /* Shelf: a thin oak board and its shadow on the wall. */
+  --shelf: linear-gradient(#dcbf97 60%, #b8935f 0);
+  --shelf-trim: linear-gradient(rgb(43 45 38 / 0.16), transparent);
+
+  /* Slow, without bounces. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 0.45s;
+  --lid-open: translateY(-9%);
+  --photo-zoom: 1.04;
+  --jar-enter: jar-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --sheet-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --sheet-duration: 0.4s;
+
+  --sticker-1: url('../../assets/stickers/aesthetic/olive.svg');
+  --sticker-2: url('../../assets/stickers/aesthetic/saucepan.svg');
+  --sticker-3: url('../../assets/stickers/aesthetic/utensils.svg');
+}

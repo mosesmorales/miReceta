@@ -1,8 +1,13 @@
 <div class="min-h-dvh bg-bg pb-16" [attr.data-theme]="theme()" [attr.data-font]="font()">
   <header class="styleguide-cloth px-4 pt-8 pb-14">
-    <div class="relative mx-auto w-fit rounded-3xl bg-(--label) px-10 py-5 text-center">
-      <app-sticker class="absolute -top-5 -left-7 -rotate-12" />
-      <app-sticker [kind]="2" class="absolute -right-6 -bottom-6 rotate-12" />
+    <div
+      class="relative mx-auto w-fit rounded-(--radius-sheet) bg-(--label) px-10 py-5 text-center"
+    >
+      <app-sticker class="absolute -top-5 -left-7 -translate-x-(--sticker-gap) rotate-[calc(var(--tilt)*-12deg)]" />
+      <app-sticker
+        [kind]="2"
+        class="absolute -right-6 -bottom-6 translate-x-(--sticker-gap) rotate-[calc(var(--tilt)*12deg)]"
+      />
       <h1 class="text-4xl leading-tight font-semibold">Estilos</h1>
       <p class="text-muted">Las piezas de miReceta</p>
     </div>

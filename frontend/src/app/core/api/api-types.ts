@@ -23,13 +23,13 @@ export type SuccessBody<Op> = Op extends { responses: infer R }
     }[keyof R]
   : never;
 
-type PathOption<Op> = Op extends { parameters: { path: infer Params } }
+type PathOption<Op> = Op extends { parameters: { path: infer Params extends object } }
   ? { path: Params }
   : { path?: undefined };
 
-type QueryOption<Op> = Op extends { parameters: { query: infer Query } }
+type QueryOption<Op> = Op extends { parameters: { query: infer Query extends object } }
   ? { query: Query }
-  : Op extends { parameters: { query?: infer Query } }
+  : Op extends { parameters: { query?: infer Query extends object } }
     ? { query?: Query }
     : { query?: undefined };
 
@@ -49,4 +49,6 @@ export type ReadOptions<Op> = PathOption<Op> & QueryOption<Op>;
 export type RequestOptions<Op> = ReadOptions<Op> & BodyOption<Op>;
 
 /** Makes the options argument optional only when the contract requires nothing in it. */
-export type OptionsArgs<Options> = object extends Options ? [options?: Options] : [options: Options];
+export type OptionsArgs<Options> = object extends Options
+  ? [options?: Options]
+  : [options: Options];

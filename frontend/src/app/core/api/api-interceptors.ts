@@ -41,8 +41,7 @@ export const csrfInterceptor: HttpInterceptorFn = (request, next) => {
       const token = tokens.getToken();
       return next(token ? request.clone({ setHeaders: { [CSRF_HEADER]: token } }) : request);
     });
-  const refreshAndSend = () =>
-    next(new HttpRequest('GET', CSRF_URL)).pipe(last(), switchMap(send));
+  const refreshAndSend = () => next(new HttpRequest('GET', CSRF_URL)).pipe(last(), switchMap(send));
 
   if (!tokens.getToken()) {
     return refreshAndSend();

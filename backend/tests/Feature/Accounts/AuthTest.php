@@ -140,6 +140,18 @@ it('limits the guesses from one address across accounts', function () {
         ->postJson('/api/auth/login', ['email' => 'otra@example.com'])->assertUnprocessable();
 });
 
+it('limits the guesses for one account from many addresses', function () {
+    $guessFrom = fn (string $ip, string $email) => $this->withServerVariables(['REMOTE_ADDR' => $ip])
+        ->postJson('/api/auth/login', ['email' => $email]);
+
+    foreach (range(1, 20) as $i) {
+        $guessFrom("203.0.113.{$i}", 'ana@example.com')->assertUnprocessable();
+    }
+
+    $guessFrom('203.0.113.21', 'ana@example.com')->assertTooManyRequests();
+    $guessFrom('203.0.113.21', 'beto@example.com')->assertUnprocessable();
+});
+
 it('limits registrations from one address', function () {
     foreach (range(1, 10) as $_) {
         $this->postJson('/api/auth/register')->assertUnprocessable();

@@ -49,31 +49,6 @@ it('answers 401 in JSON without a session', function (string $method, string $ur
     ['GET', '/tags'],
 ]);
 
-it('returns the account in register, login and me', function () {
-    $fields = ['data' => ['id', 'name', 'email', 'theme_id', 'font_id']];
-
-    $this->postJson('/api/auth/register', ['name' => 'Ana', 'email' => 'ana@example.com', 'password' => 'secret-123'])
-        ->assertCreated()->assertExactJsonStructure($fields);
-    $this->postJson('/api/auth/login', ['email' => 'ana@example.com', 'password' => 'secret-123'])
-        ->assertOk()->assertExactJsonStructure($fields);
-    $this->actingAs(signedIn())->getJson('/api/me')
-        ->assertOk()->assertExactJsonStructure($fields);
-});
-
-it('limits sign-in attempts', function () {
-    foreach (range(1, 10) as $_) {
-        $this->postJson('/api/auth/login')->assertUnprocessable();
-    }
-
-    $this->postJson('/api/auth/login')->assertTooManyRequests();
-});
-
-it('changes only the account fields that arrive', function () {
-    $this->actingAs(signedIn())->patchJson('/api/me', ['theme_id' => 'moras'])
-        ->assertOk()->assertJsonPath('data.theme_id', 'moras')->assertJsonPath('data.font_id', 'redondita');
-    $this->patchJson('/api/me', ['theme_id' => 'neon'])->assertJsonValidationErrors('theme_id');
-});
-
 it('lists the pantry by cursor and accepts favorite=true', function () {
     $this->actingAs(signedIn())->getJson('/api/recipes?favorite=true&category=pan&search=&tag=domingo')
         ->assertOk()

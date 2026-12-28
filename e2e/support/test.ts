@@ -38,6 +38,8 @@ export const test = base.extend<Fixtures>({
   account: async ({ api }, use) => {
     const account = newAccount();
     await api.post('/auth/register', account);
+    // Otherwise the first page would be the one that asks for a theme.
+    await api.patch('/me', { theme_chosen: true });
     await use(account);
   },
 });

@@ -47,6 +47,15 @@ export class Session {
     this.account.set((await this.api.patch('/me', { body: changes })).data);
   }
 
+  /**
+   * Stops asking for a theme. It does not wait for the API: if that fails, the person can go on and
+   * the question comes back another day.
+   */
+  skipThemeChoice(): void {
+    this.account.update((user) => user && { ...user, theme_chosen: true });
+    this.api.patch('/me', { body: { theme_chosen: true } }).catch(() => undefined);
+  }
+
   /** Forgets the account without calling the API, for when the server already ended the session. */
   end(): void {
     this.start(null);

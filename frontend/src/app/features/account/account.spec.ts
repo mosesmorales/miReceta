@@ -5,10 +5,12 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { apiErrorInterceptor } from '../../core/api/api-interceptors';
+import { THEMES } from '../../shared/ui/themes';
 import { Session, User } from '../../core/session/session';
 import settingsRoutes from './settings.routes';
 import signInRoutes from './sign-in.routes';
 import signUpRoutes from './sign-up.routes';
+import welcomeRoutes from './welcome.routes';
 
 @Component({ template: '' })
 class OtherPage {}
@@ -19,7 +21,7 @@ const USER: User = {
   email: 'lupita@example.com',
   theme_id: 'fresita',
   font_id: 'redondita',
-  theme_chosen: false,
+  theme_chosen: true,
 };
 
 let server: HttpTestingController;
@@ -49,6 +51,7 @@ beforeEach(async () => {
       provideRouter([
         { path: 'entrar', children: signInRoutes },
         { path: 'registro', children: signUpRoutes },
+        { path: 'bienvenida', children: welcomeRoutes },
         { path: 'ajustes', children: settingsRoutes },
         { path: '**', component: OtherPage },
       ]),
@@ -226,5 +229,68 @@ describe('SettingsPage', () => {
     server.expectOne('/api/auth/logout').flush(null, { status: 204, statusText: 'No Content' });
     await vi.waitFor(() => expect(router.url).toBe('/entrar'));
     expect(TestBed.inject(Session).isSignedIn()).toBe(false);
+  });
+});
+
+describe('WelcomePage', () => {
+  const SUGGESTED = THEMES[0];
+  const preview = () => page().querySelector<HTMLElement>('[data-theme]')!.dataset;
+  const press = async (label: string) => {
+    Array.from(page().querySelectorAll('button'))
+      .find((button) => button.textContent?.includes(label))!
+      .click();
+    await harness.fixture.whenStable();
+  };
+  const update = () => server.expectOne({ method: 'PATCH', url: '/api/me' });
+
+  async function open(user: Partial<User> = {}): Promise<void> {
+    const signIn = TestBed.inject(Session).signIn({ email: USER.email, password: 'secreta123' });
+    server.expectOne('/api/auth/login').flush({ data: { ...USER, theme_chosen: false, ...user } });
+    await signIn;
+    await harness.navigateByUrl('/bienvenida?volver=%2Frecetas%2F1');
+  }
+
+  it('wears the selected theme without saving it, and saves it when accepted', async () => {
+    await open();
+    expect(preview()['theme']).toBe(SUGGESTED.id);
+
+    input('[value=matcha]').click();
+    await harness.fixture.whenStable();
+    expect({ ...preview() }).toEqual({ theme: 'matcha', font: 'cuaderno' });
+    server.expectNone('/api/me');
+
+    await press('Usar este tema');
+    const request = update();
+    expect(request.request.body).toEqual({
+      theme_id: 'matcha',
+      font_id: 'cuaderno',
+      theme_chosen: true,
+    });
+    request.flush({ data: { ...USER, theme_id: 'matcha', font_id: 'cuaderno' } });
+    await vi.waitFor(() => expect(router.url).toBe('/recetas/1'));
+  });
+
+  it('starts from the theme and font the person had already picked', async () => {
+    await open({ theme_id: 'moras', font_id: 'clarita' });
+    expect({ ...preview() }).toEqual({ theme: 'moras', font: 'clarita' });
+  });
+
+  it('lets the person go on without choosing, even if the API fails', async () => {
+    await open();
+    await press('Ahora no');
+    const request = update();
+    expect(request.request.body).toEqual({ theme_chosen: true });
+    request.flush(null, { status: 503, statusText: 'Unavailable' });
+
+    await vi.waitFor(() => expect(router.url).toBe('/recetas/1'));
+    expect(TestBed.inject(Session).user()?.theme_id).toBe('fresita');
+  });
+
+  it('explains when the theme could not be saved', async () => {
+    await open();
+    await press('Usar este tema');
+    update().flush(null, { status: 503, statusText: 'Unavailable' });
+    await vi.waitFor(() => expect(page().querySelector('[role=alert]')).not.toBeNull());
+    expect(router.url).toContain('/bienvenida');
   });
 });

@@ -23,6 +23,10 @@ test('signs up, creates a recipe with a photo and finds it complete after reload
   await expectNoSidewaysScroll(page);
   await page.getByRole('button', { name: 'Crear cuenta' }).click();
 
+  await expect(page.getByRole('heading', { name: '¿Cómo quieres tu cocina?' })).toBeVisible();
+  await expectNoSidewaysScroll(page);
+  await page.getByRole('button', { name: 'Usar este tema' }).click();
+
   await expect(page.getByText('Tu alacena está esperando su primera receta')).toBeVisible();
   await expectNoSidewaysScroll(page);
   await page.getByRole('link', { name: 'Crear receta' }).click();

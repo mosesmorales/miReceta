@@ -39,3 +39,33 @@ export const guestGuard: CanActivateFn = async (route, state) => {
   }
   return !session.isSignedIn() || router.parseUrl(safeReturnUrl(route.queryParams[RETURN_PARAM]));
 };
+
+/** Only a clear "no" counts: an account without the field was never prepared to be asked. */
+const mustChooseTheme = (session: Session) => session.user()?.theme_chosen === false;
+
+/** Asks once for a theme before the first page. Without a session, `signedInGuard` decides. */
+export const themeChosenGuard: CanActivateFn = async (_route, state) => {
+  const session = inject(Session);
+  const router = inject(Router);
+  await session.load();
+
+  return (
+    !mustChooseTheme(session) ||
+    router.createUrlTree(['/bienvenida'], {
+      queryParams: state.url === '/' ? {} : { [RETURN_PARAM]: state.url },
+    })
+  );
+};
+
+/** Skips the question for people who already answered it. */
+export const themePendingGuard: CanActivateFn = async (route) => {
+  const session = inject(Session);
+  const router = inject(Router);
+  await session.load();
+
+  return (
+    !session.isSignedIn() ||
+    mustChooseTheme(session) ||
+    router.parseUrl(safeReturnUrl(route.queryParams[RETURN_PARAM]))
+  );
+};

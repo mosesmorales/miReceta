@@ -1,4 +1,4 @@
-<div class="styleguide min-h-dvh bg-bg pb-16" [attr.data-theme]="theme()">
+<div class="min-h-dvh bg-bg pb-16" [attr.data-theme]="theme()" [attr.data-font]="font()">
   <header class="styleguide-cloth px-4 pt-8 pb-14">
     <div class="relative mx-auto w-fit rounded-3xl bg-(--label) px-10 py-5 text-center">
       <app-sticker class="absolute -top-5 -left-7 -rotate-12" />
@@ -136,6 +136,7 @@
           </li>
         }
       </ul>
+      <app-font-picker class="mt-8 block" [value]="font()" (valueChange)="font.set($event)" />
       <p class="mt-8 font-title text-3xl leading-tight font-semibold">
         Piñón, jícama y ½ taza de azúcar
       </p>

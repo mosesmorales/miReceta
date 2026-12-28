@@ -1,4 +1,6 @@
-import { Component, signal, ViewEncapsulation } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FontPicker } from '../../shared/fonts/font-picker';
+import { FontId } from '../../shared/fonts/fonts';
 import { Button } from '../../shared/ui/button';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { Control, Field } from '../../shared/ui/field';
@@ -13,15 +15,14 @@ import { PANCAKES, SOUP } from './sample-photos';
 /** Internal page: every base component in every theme. */
 @Component({
   selector: 'app-styleguide-page',
-  imports: [Button, Control, EmptyState, Field, Jar, Notice, Sheet, Shelf, Sticker],
+  imports: [Button, Control, EmptyState, Field, FontPicker, Jar, Notice, Sheet, Shelf, Sticker],
   templateUrl: './styleguide-page.html',
   styleUrl: './styleguide-page.css',
-  // The font files declare @font-face, which has to be global.
-  encapsulation: ViewEncapsulation.None,
 })
 export class StyleguidePage {
   protected readonly themes = THEMES;
   protected readonly theme = signal<ThemeId>('fresita');
+  protected readonly font = signal<FontId | null>('redondita');
   protected readonly sheetOpen = signal(false);
   protected readonly noticeVisible = signal(true);
 

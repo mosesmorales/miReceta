@@ -27,7 +27,7 @@
         <a
           appButton
           variant="secondary"
-          class="flex-1 px-4! sm:flex-none"
+          class="flex-1 px-2! sm:flex-none sm:px-5!"
           [routerLink]="['/recetas', recipe.id, 'editar']"
         >
           <app-recipe-icon name="pencil" /> Editar
@@ -36,7 +36,7 @@
           appButton
           type="button"
           variant="secondary"
-          class="flex-1 px-4! sm:flex-none"
+          class="flex-1 px-2! sm:flex-none sm:px-5!"
           (click)="sharing.set(true)"
         >
           <app-recipe-icon name="link" /> Compartir

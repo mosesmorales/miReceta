@@ -263,6 +263,7 @@
   }
 
   .number {
+    display: block;
     width: auto;
     height: auto;
     margin: 0;

@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
-const ACCOUNT_FIELDS = ['data' => ['id', 'name', 'email', 'theme_id', 'font_id']];
+const ACCOUNT_FIELDS = ['data' => ['id', 'name', 'email', 'theme_id', 'font_id', 'theme_chosen']];
 
 // Sanctum only opens a session for requests that come from the site.
 beforeEach(fn () => $this->withHeader('Origin', 'http://localhost'));
@@ -28,7 +28,8 @@ it('registers an account and leaves it signed in', function () {
         ->assertExactJsonStructure(ACCOUNT_FIELDS)
         ->assertJsonPath('data.email', 'ana@example.com')
         ->assertJsonPath('data.theme_id', 'fresita')
-        ->assertJsonPath('data.font_id', 'redondita');
+        ->assertJsonPath('data.font_id', 'redondita')
+        ->assertJsonPath('data.theme_chosen', false);
 
     expect(Hash::check('secret-123', User::sole()->password))->toBeTrue();
 

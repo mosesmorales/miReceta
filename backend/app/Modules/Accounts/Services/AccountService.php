@@ -4,6 +4,7 @@ namespace App\Modules\Accounts\Services;
 
 use App\Modules\Accounts\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
 
 class AccountService
@@ -19,10 +20,16 @@ class AccountService
         }
     }
 
-    /** @param array{name?: string, theme_id?: string, font_id?: string} $changes */
+    /** @param array{name?: string, theme_id?: string, font_id?: string, theme_chosen?: bool} $changes */
     public function update(User $user, array $changes): User
     {
-        $user->update($changes);
+        $user->fill(Arr::except($changes, 'theme_chosen'));
+
+        if (isset($changes['theme_chosen'])) {
+            $user->theme_chosen_at ??= now();
+        }
+
+        $user->save();
 
         return $user;
     }

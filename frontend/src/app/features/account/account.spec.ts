@@ -19,6 +19,7 @@ const USER: User = {
   email: 'lupita@example.com',
   theme_id: 'fresita',
   font_id: 'redondita',
+  theme_chosen: false,
 };
 
 let server: HttpTestingController;

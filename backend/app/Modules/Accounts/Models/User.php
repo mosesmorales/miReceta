@@ -6,6 +6,7 @@ use App\Shared\Enums\FontId;
 use App\Shared\Enums\ThemeId;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Carbon;
 
 /**
  * @property string $id
@@ -14,6 +15,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property string $password
  * @property ThemeId $theme_id
  * @property FontId $font_id
+ * @property Carbon|null $theme_chosen_at
  */
 class User extends Authenticatable
 {
@@ -31,6 +33,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'theme_id' => ThemeId::class,
             'font_id' => FontId::class,
+            'theme_chosen_at' => 'datetime',
         ];
     }
 }

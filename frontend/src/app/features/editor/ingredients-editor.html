@@ -1,0 +1,116 @@
+<ul appSortable class="grid gap-3" (moved)="list.move($event)">
+  @for (row of list.rows(); track row.key; let i = $index) {
+    @let field = fields[i];
+    <li
+      appSortableItem
+      class="row"
+      [class.group]="row.kind === 'group'"
+      [id]="'ingredient-' + row.key"
+    >
+      <button
+        appSortableHandle
+        class="tool"
+        [attr.aria-label]="'Mover con las flechas: ' + list.name(i)"
+      >
+        <app-editor-icon name="grip" />
+      </button>
+      @if (row.kind === 'group') {
+        <input
+          appControl
+          data-first
+          class="name font-title font-semibold"
+          type="text"
+          aria-label="Nombre del grupo"
+          placeholder="Para la masa"
+          [formField]="field.name"
+          (keydown.enter)="addBelow($event, i)"
+        />
+      } @else {
+        @let quantityError =
+          field.quantity().touched() ? (field.quantity().errors()[0]?.message ?? '') : '';
+        <input
+          appControl
+          data-first
+          class="quantity"
+          type="text"
+          autocomplete="off"
+          aria-label="Cantidad"
+          placeholder="Cant."
+          [class.wrong]="quantityError"
+          [attr.aria-describedby]="quantityError ? 'ingredient-error-' + row.key : null"
+          [formField]="field.quantity"
+        />
+        <span class="unit">
+          <select appControl aria-label="Unidad" [formField]="field.unit">
+            <option value="">Unidad</option>
+            @for (unit of units; track unit[0]) {
+              <option [value]="unit[0]">{{ unit[1] }}</option>
+            }
+          </select>
+        </span>
+        <input
+          appControl
+          class="name"
+          type="text"
+          enterkeyhint="next"
+          aria-label="Ingrediente"
+          placeholder="Harina de trigo"
+          [class.wrong]="lacksName(row)"
+          [attr.aria-describedby]="lacksName(row) ? 'ingredient-error-' + row.key : null"
+          [formField]="field.name"
+          (keydown.enter)="addBelow($event, i)"
+        />
+        @if (row.hasNote) {
+          <input
+            appControl
+            data-note
+            class="extra"
+            type="text"
+            aria-label="Nota"
+            placeholder="Nota, como: a temperatura ambiente"
+            [formField]="field.note"
+          />
+        }
+        @if (quantityError || lacksName(row)) {
+          <p class="extra font-bold text-danger" [id]="'ingredient-error-' + row.key">
+            {{ quantityError || 'Escribe el ingrediente para que esta línea se guarde.' }}
+          </p>
+        }
+      }
+      <button
+        type="button"
+        class="tool more"
+        [attr.aria-label]="'Opciones: ' + list.name(i)"
+        (click)="list.openOptions(row)"
+      >
+        <app-editor-icon name="more" />
+      </button>
+    </li>
+  } @empty {
+    <li class="text-muted">Agrega el primer ingrediente.</li>
+  }
+</ul>
+
+<app-row-feedback [list]="list" />
+
+<div class="mt-4 flex flex-wrap gap-3">
+  <button appButton type="button" variant="secondary" [disabled]="isFull()" (click)="add()">
+    <app-editor-icon name="plus" />Ingrediente
+  </button>
+  <button appButton type="button" variant="ghost" (click)="addGroup()">Agregar grupo</button>
+</div>
+@if (isFull()) {
+  <p class="mt-2 text-muted">Llegaste al tope de {{ max }} ingredientes.</p>
+}
+
+<app-row-options
+  [list]="list"
+  [heading]="list.selected()?.kind === 'group' ? 'Opciones del grupo' : 'Opciones del ingrediente'"
+>
+  @if (list.selected()?.kind === 'ingredient') {
+    <button appButton type="button" variant="secondary" (click)="toggleNote()">
+      <app-editor-icon name="note" />
+      {{ list.selected()?.hasNote ? 'Quitar la nota' : 'Agregar una nota' }}
+    </button>
+  }
+</app-row-options>

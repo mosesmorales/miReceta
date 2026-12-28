@@ -1,0 +1,197 @@
+@switch (editor.loadState()) {
+  @case ('loading') {
+    <h1 class="sr-only">{{ heading() }}</h1>
+    <p role="status" class="grid min-h-[60dvh] place-items-center p-6">Abriendo la receta…</p>
+  }
+  @case ('failed') {
+    <h1 class="sr-only">{{ heading() }}</h1>
+    <div class="mx-auto max-w-md pt-8">
+      @if (editor.loadError()?.status === 404) {
+        <app-empty-state
+          heading="No encontramos esta receta"
+          text="Quizá la borraste o la dirección está incompleta."
+        >
+          <a appButton routerLink="/">Ir a mi alacena</a>
+        </app-empty-state>
+      } @else {
+        <app-empty-state
+          heading="No pudimos abrir la receta"
+          [text]="editor.loadError()?.message ?? ''"
+        >
+          <button appButton type="button" (click)="reload()">Intentar otra vez</button>
+        </app-empty-state>
+      }
+    </div>
+  }
+  @case ('ready') {
+    <header class="bar">
+      <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2 md:px-8">
+        <div class="min-w-0">
+          <h1 class="text-xl leading-tight font-semibold">{{ heading() }}</h1>
+          <p class="text-muted" data-testid="save-status">{{ status() }}</p>
+        </div>
+        <a
+          appButton
+          class="shrink-0"
+          [routerLink]="isNew() ? '/' : ['/recetas', editor.recipeId()]"
+        >
+          Listo
+        </a>
+      </div>
+    </header>
+
+    <div class="mx-auto grid max-w-3xl gap-10 px-4 pt-6 pb-12 md:px-8">
+      @if (editor.conflict()) {
+        <app-notice kind="error" class="alert">
+          <p class="font-bold">Esta receta cambió en otro lugar</p>
+          <p class="mt-1">
+            Dejamos de guardar para no borrar nada. ¿Con cuál versión quieres seguir? La otra se
+            pierde.
+          </p>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <button appButton type="button" (click)="editor.useTheirs()">
+              Usar la otra versión
+            </button>
+            <button appButton type="button" variant="secondary" (click)="editor.useMine()">
+              Quedarme con esta
+            </button>
+          </div>
+        </app-notice>
+      } @else if (saveProblem()) {
+        <app-notice kind="error" class="alert">
+          <p class="font-bold">Tus últimos cambios no se han guardado</p>
+          <p class="mt-1">{{ saveProblem() }}</p>
+          <button
+            appButton
+            type="button"
+            variant="secondary"
+            class="mt-3"
+            [loading]="editor.saving()"
+            (click)="editor.flush()"
+          >
+            Guardar ahora
+          </button>
+        </app-notice>
+      }
+
+      @for (time of [editor.opened()]; track 'opened ' + time) {
+        <section class="grid gap-5" aria-label="Datos de la receta">
+          <app-field label="Título">
+            <input
+              appControl
+              type="text"
+              placeholder="Conchas de vainilla"
+              [formField]="editor.fields.title"
+            />
+          </app-field>
+          <app-field label="Descripción" optional>
+            <textarea
+              appControl
+              rows="3"
+              class="field-sizing-content"
+              placeholder="De dónde viene, a qué sabe, con qué se acompaña…"
+              [formField]="editor.fields.description"
+            ></textarea>
+          </app-field>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <app-field label="Categoría" optional>
+              <select appControl [formField]="editor.fields.category">
+                <option value="">Sin categoría</option>
+                @for (category of categories; track category[0]) {
+                  <option [value]="category[0]">{{ category[1] }}</option>
+                }
+              </select>
+            </app-field>
+            <app-field label="Dificultad" optional>
+              <select appControl [formField]="editor.fields.difficulty">
+                <option value="">Sin indicar</option>
+                @for (difficulty of difficulties; track difficulty[0]) {
+                  <option [value]="difficulty[0]">{{ difficulty[1] }}</option>
+                }
+              </select>
+            </app-field>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-3">
+            <app-field label="Porciones" [error]="numberError('servings')">
+              <input
+                appControl
+                type="number"
+                inputmode="numeric"
+                [formField]="editor.fields.servings"
+              />
+            </app-field>
+            <app-field label="Minutos de preparación" [error]="numberError('prepMinutes')">
+              <input
+                appControl
+                type="number"
+                inputmode="numeric"
+                [formField]="editor.fields.prepMinutes"
+              />
+            </app-field>
+            <app-field label="Minutos de cocción" [error]="numberError('cookMinutes')">
+              <input
+                appControl
+                type="number"
+                inputmode="numeric"
+                [formField]="editor.fields.cookMinutes"
+              />
+            </app-field>
+          </div>
+        </section>
+
+        <section aria-labelledby="photos">
+          <h2 id="photos" class="mb-4 text-2xl leading-tight font-semibold">Fotos</h2>
+          <app-photos-editor />
+        </section>
+
+        <section aria-labelledby="ingredients">
+          <h2 id="ingredients" class="mb-4 text-2xl leading-tight font-semibold">Ingredientes</h2>
+          <app-ingredients-editor />
+        </section>
+
+        <section aria-labelledby="steps">
+          <h2 id="steps" class="mb-4 text-2xl leading-tight font-semibold">Pasos</h2>
+          <app-steps-editor />
+        </section>
+
+        <app-tags-editor />
+
+        <section aria-labelledby="look" class="grid gap-4">
+          <h2 id="look" class="text-2xl leading-tight font-semibold">Estilo de la receta</h2>
+          <label class="check">
+            <input
+              type="checkbox"
+              [checked]="themeId() === null"
+              (change)="useAccountTheme($any($event.target).checked)"
+            />
+            Usar el tema de mi cuenta
+          </label>
+          @if (themeId() !== null) {
+            <app-theme-picker [value]="themeId()" (valueChange)="setTheme($event)" />
+          }
+          <label class="check">
+            <input
+              type="checkbox"
+              [checked]="fontId() === null"
+              (change)="useAccountFont($any($event.target).checked)"
+            />
+            Usar la letra de mi cuenta
+          </label>
+          @if (fontId() !== null) {
+            <app-font-picker [value]="fontId()" (valueChange)="setFont($event)" />
+          }
+        </section>
+      }
+    </div>
+  }
+}
+
+<app-sheet heading="Falta guardar algo" [(open)]="askingToLeave">
+  <p>Si sales ahora, se pierden tus últimos cambios o las fotos que se están subiendo.</p>
+  <div class="mt-5 grid gap-3">
+    <button appButton type="button" (click)="answerLeaving(false)">Quedarme</button>
+    <button appButton type="button" variant="danger" (click)="answerLeaving(true)">
+      Salir sin guardar
+    </button>
+  </div>
+</app-sheet>

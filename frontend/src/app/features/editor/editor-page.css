@@ -1,0 +1,29 @@
+.bar {
+  position: sticky;
+  z-index: 6;
+  top: 0;
+  border-bottom: 1px solid var(--decor);
+  background: var(--bg);
+}
+
+/* It stays in sight below the bar, because the change that failed can be far down the page. */
+.alert {
+  position: sticky;
+  z-index: 6;
+  top: 5.5rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--primary);
+}

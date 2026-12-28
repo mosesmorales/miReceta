@@ -9,6 +9,7 @@ import {
 import { routes } from './app.routes';
 import { apiErrorInterceptor, csrfInterceptor } from './core/api/api-interceptors';
 import { PageTitle } from './core/navigation/page-title';
+import { pageTransitions } from './core/navigation/page-transitions';
 import { sessionInterceptor } from './core/session/session-interceptor';
 
 export const appConfig: ApplicationConfig = {
@@ -19,6 +20,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
+      pageTransitions(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
     ),
     { provide: TitleStrategy, useExisting: PageTitle },

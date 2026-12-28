@@ -15,7 +15,8 @@ const DRAWINGS: Record<Category, { fill: string; lines: string }> = {
   },
   cena: {
     fill: 'M5 22a11 11 0 0 1 22 0Z',
-    lines: 'M3 22h26M5 22a11 11 0 0 1 22 0M16 11V8.500M14 8.500h4M6 26h20M10 18.500a7 7 0 0 1 4-3.700',
+    lines:
+      'M3 22h26M5 22a11 11 0 0 1 22 0M16 11V8.500M14 8.500h4M6 26h20M10 18.500a7 7 0 0 1 4-3.700',
   },
   postre: {
     fill: 'M5 17h22v4H5z',
@@ -37,7 +38,8 @@ const DRAWINGS: Record<Category, { fill: string; lines: string }> = {
   },
   botana: {
     fill: 'M16 6 27 23c-6 3-16 3-22 0Z',
-    lines: 'M16 6 27 23c-6 3-16 3-22 0ZM15 12v.1M12.500 18v.1M18.500 16.500v.1M17 21v.1M21.500 21v.1',
+    lines:
+      'M16 6 27 23c-6 3-16 3-22 0ZM15 12v.1M12.500 18v.1M18.500 16.500v.1M17 21v.1M21.500 21v.1',
   },
 };
 

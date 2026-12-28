@@ -28,9 +28,13 @@ describe('routes', () => {
       request.flush({ data: { id: '01', name: 'Ana' } as User });
     }
     await visit;
-    await harness.fixture.whenStable();
 
     const page = harness.fixture.nativeElement as HTMLElement;
+    // Not whenStable: a page can still be waiting for its own data.
+    await vi.waitFor(() => {
+      harness.detectChanges();
+      expect(page.querySelector('h1')).not.toBeNull();
+    });
     return {
       url: TestBed.inject(Router).url,
       heading: page.querySelector('h1')?.textContent,

@@ -19,7 +19,7 @@ let nextId = 0;
   selector: 'input[appControl], textarea[appControl], select[appControl]',
   host: {
     class:
-      'block min-h-12 w-full rounded-2xl border-2 bg-surface px-4 py-2.5 font-body text-base text-text ' +
+      'block min-h-12 w-full rounded-(--radius-field) border-(length:--line) bg-surface px-4 py-2.5 font-body text-base text-text transition-colors duration-200 ' +
       'placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-60',
     '[class]':
       '(field?.error() ? "border-danger" : "border-border") + (isSelect ? " appearance-none pr-12" : "")',
@@ -50,7 +50,7 @@ export class Control {
       @if (control()?.isSelect) {
         <svg
           viewBox="0 0 24 24"
-          class="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 fill-none stroke-primary stroke-3"
+          class="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 fill-none stroke-primary stroke-(length:--icon-stroke)"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"

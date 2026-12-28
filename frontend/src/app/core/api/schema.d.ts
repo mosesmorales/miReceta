@@ -324,7 +324,7 @@ export interface components {
          * FontId
          * @enum {string}
          */
-        FontId: "redondita" | "cuaderno" | "caricatura" | "pasteleria" | "maquina" | "clarita";
+        FontId: "redondita" | "cuaderno" | "caricatura" | "pasteleria" | "maquina" | "clarita" | "elegante";
         /** ImageResource */
         ImageResource: {
             /** @example 01kdjq5v0000000000000000m1 */
@@ -539,7 +539,7 @@ export interface components {
          * ThemeId
          * @enum {string}
          */
-        ThemeId: "fresita" | "conchita" | "matcha" | "moras";
+        ThemeId: "fresita" | "conchita" | "matcha" | "moras" | "aesthetic";
         /**
          * Unit
          * @enum {string}

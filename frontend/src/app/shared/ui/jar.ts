@@ -1,7 +1,7 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Shelf } from './shelf';
-import { Sticker } from './sticker';
+import { Sticker, StickerKind } from './sticker';
 
 /** A recipe as a preserve jar: photo behind the glass, title on the label, cloth over the lid. */
 @Component({
@@ -24,5 +24,10 @@ export class Jar {
   readonly theme = input<string | null>(null);
   /** Leave it out to hide the heart. */
   readonly favorite = input<boolean>();
+  /** Jars without a photo take turns with the fillings of the theme, always the same for a name. */
+  protected readonly kind = computed(() => {
+    const sum = [...this.name()].reduce((total, letter) => total + letter.codePointAt(0)!, 0);
+    return ((sum % 3) + 1) as StickerKind;
+  });
   readonly favoriteToggle = output();
 }

@@ -1151,7 +1151,8 @@
                     "caricatura",
                     "pasteleria",
                     "maquina",
-                    "clarita"
+                    "clarita",
+                    "elegante"
                 ],
                 "title": "FontId"
             },
@@ -2048,7 +2049,8 @@
                     "fresita",
                     "conchita",
                     "matcha",
-                    "moras"
+                    "moras",
+                    "aesthetic"
                 ],
                 "title": "ThemeId"
             },

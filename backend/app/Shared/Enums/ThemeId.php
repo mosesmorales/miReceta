@@ -8,4 +8,5 @@ enum ThemeId: string
     case Conchita = 'conchita';
     case Matcha = 'matcha';
     case Moras = 'moras';
+    case Aesthetic = 'aesthetic';
 }

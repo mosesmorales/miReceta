@@ -1,0 +1,41 @@
+import { booleanAttribute, computed, Directive, input } from '@angular/core';
+
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+
+const BASE =
+  'relative inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2 ' +
+  'font-body text-base font-bold no-underline transition-transform duration-150 select-none ' +
+  'active:translate-y-0.5 disabled:cursor-not-allowed disabled:active:translate-y-0';
+
+// The dashed line imitates the stitching of a cloth patch.
+const STITCHES =
+  'after:pointer-events-none after:absolute after:inset-1 after:rounded-full after:border-2 after:border-dashed after:opacity-50';
+
+const VARIANTS: Record<ButtonVariant, string> = {
+  primary: `bg-primary text-on-primary hover:brightness-95 ${STITCHES} after:border-on-primary`,
+  secondary: 'border-2 border-border bg-surface text-text hover:border-primary',
+  ghost: 'text-text underline decoration-2 underline-offset-4 hover:decoration-primary',
+  danger: `bg-danger text-on-danger hover:brightness-95 ${STITCHES} after:border-on-danger`,
+};
+
+const SPINNER =
+  'before:size-5 before:animate-spin before:rounded-full before:border-3 before:border-current before:border-t-transparent';
+
+/** Look and loading state for a native button or link: `<button appButton variant="secondary">`. */
+@Directive({
+  selector: 'button[appButton], a[appButton]',
+  host: {
+    '[class]': 'classes()',
+    '[attr.disabled]': 'disabled() || loading() ? "" : null',
+    '[attr.aria-busy]': 'loading() || null',
+  },
+})
+export class Button {
+  readonly variant = input<ButtonVariant>('primary');
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  protected readonly classes = computed(
+    () => `${BASE} ${VARIANTS[this.variant()]} ${this.loading() ? SPINNER : 'disabled:opacity-60'}`,
+  );
+}

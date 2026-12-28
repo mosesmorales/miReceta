@@ -1,0 +1,149 @@
+<div class="styleguide min-h-dvh bg-bg pb-16" [attr.data-theme]="theme()">
+  <header class="styleguide-cloth px-4 pt-8 pb-14">
+    <div class="relative mx-auto w-fit rounded-3xl bg-(--label) px-10 py-5 text-center">
+      <app-sticker class="absolute -top-5 -left-7 -rotate-12" />
+      <app-sticker [kind]="2" class="absolute -right-6 -bottom-6 rotate-12" />
+      <h1 class="text-4xl leading-tight font-semibold">Estilos</h1>
+      <p class="text-muted">Las piezas de miReceta</p>
+    </div>
+  </header>
+
+  <main class="mx-auto grid max-w-5xl gap-12 px-4 pt-8">
+    <div role="group" aria-label="Tema" class="flex flex-wrap justify-center gap-3">
+      @for (option of themes; track option.id) {
+        <button
+          type="button"
+          appButton
+          [variant]="theme() === option.id ? 'primary' : 'secondary'"
+          [attr.aria-pressed]="theme() === option.id"
+          (click)="theme.set(option.id)"
+        >
+          {{ option.name }}
+        </button>
+      }
+    </div>
+
+    <section aria-labelledby="jars">
+      <h2 id="jars" class="mb-5 text-2xl font-semibold">Frascos en su repisa</h2>
+      <app-shelf>
+        @for (jar of jars(); track jar.name) {
+          <app-jar
+            [name]="jar.name"
+            [photo]="jar.photo"
+            link="/estilos"
+            [favorite]="jar.favorite"
+            (favoriteToggle)="toggleFavorite(jar.name)"
+          />
+        }
+      </app-shelf>
+    </section>
+
+    <section aria-labelledby="buttons">
+      <h2 id="buttons" class="mb-5 text-2xl font-semibold">Botones</h2>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" appButton>Guardar receta</button>
+        <button type="button" appButton variant="secondary">Duplicar</button>
+        <button type="button" appButton variant="ghost">Cancelar</button>
+        <button type="button" appButton variant="danger">Borrar receta</button>
+        <button type="button" appButton loading>Guardando</button>
+        <button type="button" appButton disabled>Sin cambios</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="fields">
+      <h2 id="fields" class="mb-5 text-2xl font-semibold">Campos y selector</h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        <app-field label="Nombre de la receta" hint="Así aparecerá en la etiqueta del frasco">
+          <input appControl type="text" placeholder="Pay de fresa" />
+        </app-field>
+        <app-field label="Categoría">
+          <select appControl>
+            <option>Desayuno</option>
+            <option selected>Postre</option>
+            <option>Pan</option>
+            <option>Bebida</option>
+          </select>
+        </app-field>
+        <app-field label="Porciones" error="Escribe un número del 1 al 100">
+          <input appControl type="text" inputmode="numeric" value="0" />
+        </app-field>
+        <app-field label="Nota" optional>
+          <textarea appControl rows="3" placeholder="Queda mejor de un día para otro"></textarea>
+        </app-field>
+      </div>
+    </section>
+
+    <section aria-labelledby="notices">
+      <h2 id="notices" class="mb-6 text-2xl font-semibold">Avisos</h2>
+      <div class="grid gap-6 md:grid-cols-3 md:items-start">
+        @if (noticeVisible()) {
+          <app-notice dismissible (dismissed)="noticeVisible.set(false)">
+            Guardamos tus cambios mientras escribes.
+          </app-notice>
+        }
+        <app-notice kind="success">Tu receta ya está en la alacena.</app-notice>
+        <app-notice kind="error">No pudimos subir la foto. Inténtalo otra vez.</app-notice>
+      </div>
+    </section>
+
+    <section aria-labelledby="sheets">
+      <h2 id="sheets" class="mb-5 text-2xl font-semibold">Hoja</h2>
+      <button type="button" appButton variant="secondary" (click)="sheetOpen.set(true)">
+        Abrir la hoja
+      </button>
+      <app-sheet heading="¿Compartir esta receta?" [(open)]="sheetOpen">
+        <p>
+          Quien tenga el enlace podrá verla sin entrar a una cuenta. Puedes apagarlo cuando quieras.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" appButton (click)="sheetOpen.set(false)">Crear enlace</button>
+          <button type="button" appButton variant="ghost" (click)="sheetOpen.set(false)">
+            Ahora no
+          </button>
+        </div>
+      </app-sheet>
+    </section>
+
+    <section aria-labelledby="empty">
+      <h2 id="empty" class="mb-5 text-2xl font-semibold">Estado vacío</h2>
+      <app-empty-state
+        heading="Tu alacena está esperando su primera receta"
+        text="Empieza con esa que ya te sabes de memoria."
+      >
+        <button type="button" appButton>Crear receta</button>
+      </app-empty-state>
+    </section>
+
+    <section aria-labelledby="stickers">
+      <h2 id="stickers" class="mb-5 text-2xl font-semibold">Estampas</h2>
+      <div class="flex flex-wrap gap-6">
+        <app-sticker class="size-24!" />
+        <app-sticker [kind]="2" class="size-24!" />
+        <app-sticker [kind]="3" class="size-24!" />
+      </div>
+    </section>
+
+    <section aria-labelledby="colors">
+      <h2 id="colors" class="mb-5 text-2xl font-semibold">Colores y letra</h2>
+      <ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
+        @for (color of colors; track color.variable) {
+          <li class="flex items-center gap-3">
+            <span
+              class="size-12 shrink-0 rounded-full border-2 border-border"
+              [style.background]="'var(' + color.variable + ')'"
+            ></span>
+            {{ color.name }}
+          </li>
+        }
+      </ul>
+      <p class="mt-8 font-title text-3xl leading-tight font-semibold">
+        Piñón, jícama y ½ taza de azúcar
+      </p>
+      <p class="mt-2 max-w-prose">
+        Precalienta el horno a 180 °C. ¿Ya mediste la harina? Bate la mantequilla con el azúcar
+        hasta que quede pálida y esponjosa.
+      </p>
+      <p class="mt-2 text-muted">Texto tenue: 45 minutos, 6 porciones</p>
+    </section>
+  </main>
+</div>

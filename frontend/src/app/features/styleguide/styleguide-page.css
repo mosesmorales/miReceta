@@ -1,0 +1,16 @@
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/nunito';
+
+/* Until shared/fonts sets the pair of each theme. */
+.styleguide {
+  --font-title: 'Fredoka Variable', ui-rounded, sans-serif;
+  --font-body: 'Nunito Variable', system-ui, sans-serif;
+}
+
+.styleguide-cloth {
+  background: var(--cloth);
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 1rem) no-repeat,
+    radial-gradient(circle at 50% 0, #000 0.9rem, transparent 0.95rem) 50% 100% / 1.9rem 1.05rem
+      round no-repeat;
+}

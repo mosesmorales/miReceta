@@ -1,0 +1,52 @@
+/* Tailwind only names the variables. Each file in themes/ gives them a value. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-decor: var(--decor);
+  --color-border: var(--border);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-focus: var(--focus);
+  --font-title: var(--font-title);
+  --font-body: var(--font-body);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+  }
+
+  body,
+  [data-theme] {
+    color: var(--text);
+    font-family: var(--font-body, system-ui, sans-serif);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-title, var(--font-body, system-ui, sans-serif));
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

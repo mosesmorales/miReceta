@@ -74,6 +74,7 @@ Laravel → `contracts/openapi.json` → `frontend/src/app/core/api/schema.d.ts`
 - Al activar `Sanctum::currentRequestHost()` en `config/sanctum.php`, el `sprintf` necesita un tercer `%s`. Sin él, las vistas previas pierden la sesión sin avisar.
 - Las variables del bucket se llaman `S3_*` y no `AWS_*` como en el plan: el contenedor de Vercel no le pasa a la app `AWS_ACCESS_KEY_ID` ni `AWS_SECRET_ACCESS_KEY`.
 - `/api/health` prueba el bucket de verdad, pero cada contenedor guarda el resultado bueno 10 minutos.
+- `vercel.json` manda una Content-Security-Policy, y en local no se aplica: un script en línea, o una imagen, letra o petición a otro dominio, se bloquea solo en Vercel. Por eso `inlineCritical` está apagado en `angular.json`. Si cambia `S3_ENDPOINT` de región, cambia también `img-src`.
 
 ## Variables
 

@@ -138,6 +138,35 @@ it('accepts 8 photos per recipe and no more', function () {
     expect($this->disk->allFiles())->toHaveCount(16);
 });
 
+it('limits the photos per minute of one account', function () {
+    // Without a photo each answer is quick, and it counts the same.
+    foreach (range(1, 30) as $_) {
+        $this->postJson($this->uri)->assertUnprocessable();
+    }
+
+    $this->postJson($this->uri)->assertTooManyRequests()->assertHeader('Retry-After');
+    // Duplicating copies photos, so it shares the limit.
+    $this->postJson("/api/recipes/{$this->recipe->id}/duplicate")->assertTooManyRequests();
+    $this->getJson('/api/recipes')->assertOk();
+
+    $other = photoUser('eva@example.com');
+    $this->actingAs($other)->postJson('/api/recipes/'.photoRecipe($other)->id.'/images')->assertUnprocessable();
+});
+
+it('limits the photos per day of one account', function () {
+    foreach (range(1, 17) as $_) {
+        foreach (range(1, 30) as $_) {
+            $last = $this->postJson($this->uri);
+        }
+        $this->travel(61)->seconds();
+    }
+
+    $last->assertTooManyRequests();
+    $this->postJson($this->uri)->assertTooManyRequests();
+    $this->travel(1)->days();
+    $this->postJson($this->uri)->assertUnprocessable();
+});
+
 it('puts a new photo last after deleting one in the middle', function () {
     foreach (range(1, 3) as $_) {
         $this->postJson($this->uri, ['image' => photoFile(photoContents(20, 20))])->assertCreated();

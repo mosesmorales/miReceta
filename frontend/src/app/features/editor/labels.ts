@@ -1,21 +1,4 @@
-import type { Category, Difficulty, Unit } from './recipe-form';
-
-export const CATEGORIES: Record<Category, string> = {
-  desayuno: 'Desayuno',
-  comida: 'Comida',
-  cena: 'Cena',
-  postre: 'Postre',
-  pan: 'Pan',
-  bebida: 'Bebida',
-  salsa: 'Salsa',
-  botana: 'Botana',
-};
-
-export const DIFFICULTIES: Record<Difficulty, string> = {
-  facil: 'Fácil',
-  media: 'Media',
-  dificil: 'Difícil',
-};
+import type { Unit } from './recipe-form';
 
 export const UNITS: Record<Unit, string> = {
   g: 'g',

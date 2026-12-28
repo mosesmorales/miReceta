@@ -1,0 +1,154 @@
+/*
+ * The 6 font pairings of docs/PLAN.md, section 7. Import this file once from src/styles.css.
+ *
+ * The browser downloads a face only when some text uses it, so declaring all of them here costs
+ * nothing until a pairing is applied.
+ *
+ * Each title font ships a single weight that covers the whole range. Without that, a bold heading
+ * would get a fake bold drawn by the browser. Quicksand is so thin that its normal text uses 500.
+ */
+
+@font-face {
+  font-family: 'Fredoka';
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url('@fontsource/fredoka/files/fredoka-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Patrick Hand';
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url('@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Grandstander';
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url('@fontsource/grandstander/files/grandstander-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Pacifico';
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url('@fontsource/pacifico/files/pacifico-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Special Elite';
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url('@fontsource/special-elite/files/special-elite-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 1 599;
+  font-display: swap;
+  src: url('@fontsource/nunito/files/nunito-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 600 1000;
+  font-display: swap;
+  src: url('@fontsource/nunito/files/nunito-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Quicksand';
+  font-weight: 1 599;
+  font-display: swap;
+  src: url('@fontsource/quicksand/files/quicksand-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Quicksand';
+  font-weight: 600 1000;
+  font-display: swap;
+  src: url('@fontsource/quicksand/files/quicksand-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-weight: 1 599;
+  font-display: swap;
+  src: url('@fontsource/lora/files/lora-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-weight: 600 1000;
+  font-display: swap;
+  src: url('@fontsource/lora/files/lora-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bitter';
+  font-weight: 1 599;
+  font-display: swap;
+  src: url('@fontsource/bitter/files/bitter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bitter';
+  font-weight: 600 1000;
+  font-display: swap;
+  src: url('@fontsource/bitter/files/bitter-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-weight: 1 599;
+  font-display: swap;
+  src: url('@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-weight: 600 1000;
+  font-display: swap;
+  src: url('@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2')
+    format('woff2');
+}
+
+/*
+ * font-family is set here too: text inherits the family already resolved by its ancestor, so
+ * changing only the variables would not reach the body text of a recipe with its own pairing.
+ */
+[data-font] {
+  font-family: var(--font-body);
+}
+
+[data-font='redondita'] {
+  --font-title: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+[data-font='cuaderno'] {
+  --font-title: 'Patrick Hand', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+[data-font='caricatura'] {
+  --font-title: 'Grandstander', system-ui, sans-serif;
+  --font-body: 'Quicksand', system-ui, sans-serif;
+}
+
+[data-font='pasteleria'] {
+  --font-title: 'Pacifico', cursive;
+  --font-body: 'Lora', serif;
+}
+
+[data-font='maquina'] {
+  --font-title: 'Special Elite', monospace;
+  --font-body: 'Bitter', serif;
+}
+
+[data-font='clarita'] {
+  --font-title: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}

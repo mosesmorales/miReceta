@@ -141,13 +141,24 @@ import { Shelf } from '../../shared/ui/shelf';
     }
 
     .shelf {
-      --label-size: clamp(0.625rem, 2.8cqi, 1.0625rem);
+      --label-size: clamp(0.75rem, 2.6cqi, 1.0625rem);
 
       position: relative;
       grid-template-columns: repeat(4, 1fr);
       width: min(46rem, 100%);
       margin: 0 auto 2.75rem;
       overflow: visible;
+    }
+
+    /* On a phone, fewer jars with labels that fit. */
+    @media (width < 40rem) {
+      .shelf {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .shelf > :last-child {
+        display: none;
+      }
     }
 
     @media (width >= 64rem) {

@@ -2,19 +2,16 @@ import { Component, computed, inject, linkedSignal, signal } from '@angular/core
 import { FormField } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { ApiError } from '../../core/api/api-error';
-import { AccountChanges, Session } from '../../core/session/session';
+import { Session } from '../../core/session/session';
 import { FontPicker } from '../../shared/fonts/font-picker';
 import type { FontId } from '../../shared/fonts/fonts';
 import { Button } from '../../shared/ui/button';
 import { Control, Field } from '../../shared/ui/field';
 import { Notice } from '../../shared/ui/notice';
 import { ThemePicker } from '../../shared/ui/theme-picker';
-import { THEMES, ThemeId } from '../../shared/ui/themes';
+import type { ThemeId } from '../../shared/ui/themes';
 import { AccountForm, nameRules } from './account-form';
-
-type Look = Pick<AccountChanges, 'theme_id' | 'font_id'>;
-
-const initialFont = (theme: ThemeId | null) => THEMES.find(({ id }) => id === theme)?.font;
+import { Look, changeTheme } from './look';
 
 @Component({
   selector: 'app-settings-page',
@@ -44,12 +41,9 @@ export class SettingsPage {
   protected readonly signingOut = signal(false);
   protected readonly signOutError = signal('');
 
-  /** The font follows the theme until the person picks one of their own. */
   protected chooseTheme(theme: ThemeId | null): void {
     if (theme) {
-      const keepsInitialFont = this.font() === initialFont(this.theme());
-      const font = keepsInitialFont ? initialFont(theme) : undefined;
-      void this.saveLook({ theme_id: theme, ...(font && { font_id: font }) });
+      void this.saveLook(changeTheme(theme, { theme_id: this.theme(), font_id: this.font() }));
     }
   }
 

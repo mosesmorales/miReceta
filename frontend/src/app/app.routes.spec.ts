@@ -9,7 +9,7 @@ import { User } from './core/session/session';
 
 describe('routes', () => {
   /** Opens an address of the real site and returns the page's frame and heading. */
-  async function open(url: string, account: 'guest' | 'signed in') {
+  async function open(url: string, account: 'guest' | 'signed in' | 'unasked') {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(withInterceptors([apiErrorInterceptor])),
@@ -25,7 +25,9 @@ describe('routes', () => {
     if (account === 'guest') {
       request.flush(null, { status: 401, statusText: 'Unauthorized' });
     } else {
-      request.flush({ data: { id: '01', name: 'Ana' } as User });
+      request.flush({
+        data: { id: '01', name: 'Ana', theme_chosen: account === 'signed in' } as User,
+      });
     }
     await visit;
 
@@ -61,6 +63,23 @@ describe('routes', () => {
       url: destination,
       heading,
       hasNavigation: false,
+    });
+  });
+
+  it.each([
+    ['/', '/bienvenida'],
+    ['/recetas/nueva', '/bienvenida?volver=%2Frecetas%2Fnueva'],
+  ])('asks for a theme before opening %s for the first time', async (url, destination) => {
+    expect(await open(url, 'unasked')).toMatchObject({
+      url: destination,
+      heading: '¿Cómo quieres tu cocina?',
+      hasNavigation: false,
+    });
+  });
+
+  it('does not ask again', async () => {
+    expect(await open('/bienvenida?volver=%2Fajustes', 'signed in')).toMatchObject({
+      url: '/ajustes',
     });
   });
 });

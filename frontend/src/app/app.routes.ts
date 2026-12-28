@@ -3,7 +3,12 @@ import { PlainLayout } from './core/layout/plain-layout';
 import { Shell } from './core/layout/shell';
 import { ConnectionErrorPage } from './core/pages/connection-error-page';
 import { NotFoundPage } from './core/pages/not-found-page';
-import { guestGuard, signedInGuard } from './core/session/session-guards';
+import {
+  guestGuard,
+  signedInGuard,
+  themeChosenGuard,
+  themePendingGuard,
+} from './core/session/session-guards';
 
 /**
  * Every address of the site. Each feature defines its pages in its own *.routes.ts.
@@ -25,7 +30,7 @@ export const routes: Routes = [
   {
     path: '',
     component: Shell,
-    canActivate: [signedInGuard],
+    canActivate: [signedInGuard, themeChosenGuard],
     children: [
       {
         path: '',
@@ -52,6 +57,11 @@ export const routes: Routes = [
         path: 'registro',
         canActivate: [guestGuard],
         loadChildren: () => import('./features/account/sign-up.routes'),
+      },
+      {
+        path: 'bienvenida',
+        canActivate: [signedInGuard, themePendingGuard],
+        loadChildren: () => import('./features/account/welcome.routes'),
       },
       {
         path: 'recetas/:id/cocinar',

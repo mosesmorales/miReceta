@@ -50,6 +50,7 @@
 
 /* On a phone the categories slide sideways, from edge to edge. */
 .categories {
+  position: relative;
   display: flex;
   gap: 0.5rem;
   margin-inline: -1rem;

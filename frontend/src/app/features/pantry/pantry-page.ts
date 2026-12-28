@@ -86,6 +86,16 @@ export class PantryPage {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.searchTimer));
+    afterNextRender(() => this.revealCategory());
+  }
+
+  /** On a phone, the category that comes in the address can start outside of the row. */
+  private revealCategory(): void {
+    const row = this.element.querySelector<HTMLElement>('.categories');
+    const chosen = row?.querySelector<HTMLElement>('[aria-pressed=true]');
+    if (row && chosen) {
+      row.scrollLeft = chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2;
+    }
   }
 
   protected typeSearch(text: string): void {

@@ -7,7 +7,7 @@
 </header>
 
 <div class="mx-auto max-w-6xl px-4 pt-4 pb-10">
-  <search class="grid gap-3 md:grid-cols-[1fr_auto]">
+  <search class="grid gap-3 lg:grid-cols-[1fr_auto]">
     <form class="relative" (submit)="$event.preventDefault(); applySearch()">
       <svg viewBox="0 0 24 24" class="icon absolute top-1/2 left-4 -translate-y-1/2 text-muted">
         <circle cx="10.5" cy="10.5" r="6.500" />
@@ -44,7 +44,7 @@
       </button>
 
       @if (tags().length) {
-        <div class="relative min-w-0 flex-1 md:w-56">
+        <div class="relative min-w-0 flex-1 lg:w-56">
           <select
             appControl
             #tag
@@ -69,7 +69,7 @@
       }
     </div>
 
-    <div role="group" aria-label="Categoría" class="categories md:col-span-2">
+    <div role="group" aria-label="Categoría" class="categories lg:col-span-2">
       @for (category of categories; track category.id) {
         <button
           type="button"

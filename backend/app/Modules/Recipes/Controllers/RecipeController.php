@@ -69,6 +69,8 @@ class RecipeController
 
     /**
      * Manda la receta a la papelera.
+     *
+     * Sus fotos se borran para siempre.
      */
     public function destroy(Recipe $recipe): Response
     {

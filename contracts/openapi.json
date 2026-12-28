@@ -677,6 +677,7 @@
             },
             "delete": {
                 "operationId": "recipes.destroy",
+                "description": "Sus fotos se borran para siempre.",
                 "summary": "Manda la receta a la papelera",
                 "tags": [
                     "Recipes"

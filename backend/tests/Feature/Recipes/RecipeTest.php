@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Recipes\Models\Recipe;
+use App\Modules\Recipes\Services\RecipeService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
@@ -130,6 +131,35 @@ it('sends the recipe to the trash', function () {
     $this->getJson('/api/recipes')->assertJsonCount(0, 'data');
     $this->getJson('/api/shared/abc')->assertNotFound();
     expect(Recipe::withTrashed()->count())->toBe(1);
+});
+
+it('deletes the photos of a deleted recipe and no others', function () {
+    $user = cook();
+    $recipe = recipeOf($user);
+    $photos = [photoOf($recipe), photoOf($recipe, 2)];
+    $recipe->update(['cover_image_id' => $photos[0]->id]);
+    $kept = photoOf(recipeOf($user));
+
+    $this->actingAs($user)->deleteJson("/api/recipes/{$recipe->id}")->assertNoContent();
+
+    expect(DB::table('images')->pluck('id')->all())->toBe([$kept->id])
+        ->and(Storage::disk('s3')->allFiles())->toEqualCanonicalizing([$kept->key_large, $kept->key_small]);
+});
+
+it('keeps the recipe and its photos when deleting fails', function () {
+    $user = cook();
+    $recipe = recipeOf($user);
+    photoOf($recipe);
+
+    expect(fn () => DB::transaction(function () use ($recipe): void {
+        app(RecipeService::class)->delete($recipe);
+
+        throw new RuntimeException('commit failed');
+    }))->toThrow(RuntimeException::class, 'commit failed');
+
+    expect(Recipe::count())->toBe(1)
+        ->and(DB::table('images')->count())->toBe(1)
+        ->and(Storage::disk('s3')->allFiles())->toHaveCount(2);
 });
 
 it('duplicates everything except the link, the favorite and the version', function () {

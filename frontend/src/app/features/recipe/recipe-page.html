@@ -95,7 +95,7 @@
 
     <app-sheet heading="¿Borrar esta receta?" [(open)]="confirmingDelete">
       <p class="wrap-anywhere">
-        “{{ name() }}” saldrá de tu alacena y no podrás recuperarla desde aquí.
+        “{{ name() }}” se borrará de tu alacena, junto con sus fotos. No podrás recuperarla.
         @if (recipe.share_token) {
           Su enlace público también dejará de abrir.
         }

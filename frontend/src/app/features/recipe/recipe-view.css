@@ -169,6 +169,17 @@
     padding-inline: 2rem;
   }
 
+  .cover img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .gallery ul {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+}
+
+/* The side navigation takes its own column, so two more only fit from here on. */
+@media (width >= 64rem) {
   .with-photo {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -181,12 +192,12 @@
     margin-bottom: 0;
   }
 
-  .body {
-    grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+  .cover img {
+    aspect-ratio: 4 / 3;
   }
 
-  .gallery ul {
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  .body {
+    grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
   }
 }
 

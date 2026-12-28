@@ -60,6 +60,13 @@ let nextId = 0;
       box-shadow: var(--elevation-2);
     }
 
+    /* The card goes up under the pointer. Without this its lower edge would flicker. */
+    .option:hover::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 -0.375rem;
+    }
+
     .option:has(:checked) {
       border-color: var(--primary);
       box-shadow:

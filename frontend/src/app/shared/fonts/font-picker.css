@@ -37,9 +37,7 @@ label {
   font-size: 1.25rem;
   line-height: 1.4;
   cursor: pointer;
-  transition:
-    translate 0.4s var(--ease-soft),
-    box-shadow 0.3s;
+  transition: box-shadow 0.3s;
 }
 
 /* A sample of the letters, which screen readers skip. */
@@ -60,7 +58,6 @@ label::before {
 }
 
 fieldset:enabled label:hover {
-  translate: 0 -0.1875rem;
   box-shadow: var(--elevation-2);
 }
 

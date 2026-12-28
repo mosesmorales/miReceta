@@ -371,7 +371,6 @@
     }
 
     &:hover:not(:disabled) {
-      translate: 0 -2px;
       background-position:
         0% 0,
         0 0;
@@ -406,7 +405,6 @@
     color: var(--text);
 
     &:hover:not(:disabled) {
-      translate: 0 -2px;
       border-color: var(--primary);
       box-shadow: var(--elevation-2);
     }

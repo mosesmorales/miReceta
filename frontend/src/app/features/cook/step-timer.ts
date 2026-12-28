@@ -87,7 +87,7 @@ import { CookTimers } from './cook-timers';
 
     .dial {
       display: grid;
-      width: min(15rem, 60vw);
+      width: 11.5rem;
       aspect-ratio: 1;
       place-items: center;
       border-radius: 999px;

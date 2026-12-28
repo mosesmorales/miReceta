@@ -163,6 +163,11 @@
   inset: 0;
 }
 
+/* The jar goes up under the pointer. Without this its lower edge would flicker. */
+.link:hover::after {
+  bottom: -0.375rem;
+}
+
 .link:focus-visible {
   outline: none;
 }

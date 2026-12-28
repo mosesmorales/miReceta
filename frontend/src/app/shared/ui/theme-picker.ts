@@ -1,0 +1,72 @@
+import { Component, input, model } from '@angular/core';
+import { Jar } from './jar';
+import { THEMES, ThemeId } from './themes';
+
+let nextId = 0;
+
+/** Lets the person choose a theme. Each option is a jar dressed in its own theme and font. */
+@Component({
+  selector: 'app-theme-picker',
+  imports: [Jar],
+  template: `
+    <fieldset>
+      <legend class="mb-2 font-bold">{{ legend() }}</legend>
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+        @for (theme of themes; track theme.id) {
+          <label
+            class="option relative cursor-pointer rounded-3xl border-3 bg-bg p-3 pt-4"
+            [attr.data-theme]="theme.id"
+            [attr.data-font]="theme.font"
+          >
+            <input
+              type="radio"
+              class="sr-only"
+              [name]="groupName"
+              [value]="theme.id"
+              [checked]="value() === theme.id"
+              (change)="value.set(theme.id)"
+            />
+            <app-jar [name]="theme.name" />
+            <svg viewBox="0 0 24 24" class="check absolute top-2 right-2 size-8" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="var(--primary)" />
+              <path
+                d="m7 12.500 3.500 3.500L17 9"
+                fill="none"
+                stroke="var(--on-primary)"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </label>
+        }
+      </div>
+    </fieldset>
+  `,
+  styles: `
+    .option {
+      border-color: var(--decor);
+    }
+
+    .option:has(:checked) {
+      border-color: var(--primary);
+    }
+
+    .option:has(:focus-visible) {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .option:not(:has(:checked)) .check {
+      display: none;
+    }
+  `,
+})
+export class ThemePicker {
+  readonly value = model<ThemeId | null>(null);
+  readonly legend = input('Tema');
+
+  protected readonly themes = THEMES;
+  /** Radios with the same name are one group, so two pickers on a page need different names. */
+  protected readonly groupName = `theme-picker-${nextId++}`;
+}

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { ComingSoonPage } from '../../core/pages/coming-soon-page';
+import { SettingsPage } from './settings-page';
 
 /** Mounted at /ajustes. */
-export default [{ path: '', title: 'Ajustes', component: ComingSoonPage }] satisfies Routes;
+export default [{ path: '', title: 'Ajustes', component: SettingsPage }] satisfies Routes;

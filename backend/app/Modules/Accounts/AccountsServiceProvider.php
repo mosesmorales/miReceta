@@ -14,14 +14,17 @@ class AccountsServiceProvider extends ServiceProvider
     {
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 
-        // Five guesses per account, without locking its owner out from another network,
-        // and a wider limit for someone who tries many accounts.
         RateLimiter::for('login', function (Request $request) {
             $email = $request->input('email');
+            $email = is_string($email) ? Str::lower($email) : '';
 
             return [
-                Limit::perMinute(5)->by((is_string($email) ? Str::lower($email) : '').'|'.$request->ip()),
-                Limit::perMinute(20)->by($request->ip()),
+                Limit::perMinute(5)->by("email-ip:{$email}|{$request->ip()}"),
+                // Someone who tries many accounts.
+                Limit::perMinute(20)->by("ip:{$request->ip()}"),
+                // Someone who changes address on every guess. It also holds back the owner,
+                // so it is wider and short.
+                Limit::perMinutes(15, 20)->by("email:{$email}"),
             ];
         });
     }

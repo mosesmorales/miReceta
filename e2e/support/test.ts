@@ -1,4 +1,10 @@
-import { type BrowserContext, type Page, expect, test as base } from '@playwright/test';
+import {
+  type BrowserContext,
+  type Locator,
+  type Page,
+  expect,
+  test as base,
+} from '@playwright/test';
 import { randomInt, randomUUID } from 'node:crypto';
 import { type Account, Api } from './api';
 
@@ -56,6 +62,15 @@ export function watchProblems(context: BrowserContext): string[] {
     }
   });
   return problems;
+}
+
+/** For images: one that did not arrive has no size. */
+export async function expectPhotoLoaded(photo: Locator): Promise<void> {
+  // Some wait until they are on screen to download.
+  await photo.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
 }
 
 export async function expectNoSidewaysScroll(page: Page): Promise<void> {

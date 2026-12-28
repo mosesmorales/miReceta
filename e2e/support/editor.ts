@@ -18,18 +18,24 @@ export class EditorPage {
   }
 
   async addIngredient(quantity: string, unit: string, name: string): Promise<void> {
-    await this.page.getByRole('button', { name: 'Ingrediente', exact: true }).click();
+    const names = this.page.getByLabel('Ingrediente', { exact: true });
+    await this.addRow(names, 'Ingrediente');
     await this.page.getByLabel('Cantidad').last().fill(quantity);
     await this.page.getByLabel('Unidad').last().selectOption(unit);
-    await this.page.getByLabel('Ingrediente', { exact: true }).last().fill(name);
+    await names.last().fill(name);
   }
 
   async addStep(text: string): Promise<void> {
-    await this.page.getByRole('button', { name: 'Paso', exact: true }).click();
-    await this.page
-      .getByRole('textbox', { name: /^Paso \d+$/ })
-      .last()
-      .fill(text);
+    const steps = this.page.getByRole('textbox', { name: /^Paso \d+$/ });
+    await this.addRow(steps, 'Paso');
+    await steps.last().fill(text);
+  }
+
+  /** A new recipe already comes with an empty row, and that one is used first. */
+  private async addRow(rows: Locator, button: string): Promise<void> {
+    if ((await rows.last().inputValue()) !== '') {
+      await this.page.getByRole('button', { name: button, exact: true }).click();
+    }
   }
 
   async expectSaved(): Promise<void> {

@@ -1,6 +1,12 @@
 import { fileURLToPath } from 'node:url';
 import { EditorPage } from '../support/editor';
-import { expect, expectNoSidewaysScroll, newAccount, test } from '../support/test';
+import {
+  expect,
+  expectNoSidewaysScroll,
+  expectPhotoLoaded,
+  newAccount,
+  test,
+} from '../support/test';
 
 const PHOTO = fileURLToPath(new URL('../fixtures/concha.jpg', import.meta.url));
 
@@ -57,11 +63,27 @@ test('signs up, creates a recipe with a photo and finds it complete after reload
   await expect(page.getByRole('group', { name: 'Temporizador' }).getByLabel('min')).toHaveValue(
     '20',
   );
-  // A broken address would leave the image without a size.
-  await expect(page.getByAltText('Opciones de la foto 1')).toHaveJSProperty('naturalWidth', 480);
+  await expectPhotoLoaded(page.getByAltText('Opciones de la foto 1'));
   await expectNoSidewaysScroll(page);
 
   await page.getByRole('link', { name: 'Alacena' }).click();
-  await expect(page.getByRole('link', { name: 'Conchas de vainilla' })).toBeVisible();
+  await expectNoSidewaysScroll(page);
+  await page.getByRole('link', { name: 'Conchas de vainilla' }).click();
+  await expect(page.getByRole('heading', { name: 'Conchas de vainilla' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Conchas de vainilla' })).toBeVisible();
+  await expect(page.getByText('Las del domingo.')).toBeVisible();
+  await expectPhotoLoaded(page.getByAltText('Foto de Conchas de vainilla'));
+  const ingredients = page.getByRole('region', { name: 'Ingredientes' });
+  await expect(ingredients).toContainText('Para 12 porciones');
+  await expect(ingredients.getByRole('listitem')).toHaveText([
+    /1 y medio.*\s+tazas Harina de trigo/,
+    /2\s+piezas Huevo/,
+  ]);
+  const steps = page.getByRole('region', { name: 'Pasos' }).getByRole('listitem');
+  await expect(steps).toHaveText([
+    /Mezcla la harina con los huevos\./,
+    /Hornea hasta que doren\..*20\smin/,
+  ]);
   await expectNoSidewaysScroll(page);
 });

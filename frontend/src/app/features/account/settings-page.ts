@@ -8,9 +8,9 @@ import type { FontId } from '../../shared/fonts/fonts';
 import { Button } from '../../shared/ui/button';
 import { Control, Field } from '../../shared/ui/field';
 import { Notice } from '../../shared/ui/notice';
+import { ThemePicker } from '../../shared/ui/theme-picker';
 import { THEMES, ThemeId } from '../../shared/ui/themes';
 import { AccountForm, nameRules } from './account-form';
-import { ThemePicker } from './theme-picker';
 
 type Look = Pick<AccountChanges, 'theme_id' | 'font_id'>;
 

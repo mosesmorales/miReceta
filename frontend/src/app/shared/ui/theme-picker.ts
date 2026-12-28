@@ -1,6 +1,6 @@
 import { Component, input, model } from '@angular/core';
-import { Jar } from '../../shared/ui/jar';
-import { THEMES, ThemeId } from '../../shared/ui/themes';
+import { Jar } from './jar';
+import { THEMES, ThemeId } from './themes';
 
 let nextId = 0;
 

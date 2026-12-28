@@ -1,0 +1,60 @@
+/* Moras de noche: the kitchen after midnight. The only dark theme. */
+[data-theme='moras'] {
+  color-scheme: dark;
+
+  --bg: #1f1738;
+  --surface: #2c2150;
+  --text: #f6eeff;
+  --text-muted: #c3b3e3;
+  --primary: #ffd36e;
+  --on-primary: #1f1738;
+
+  /* Decoration only: never for text or to convey meaning. */
+  --accent: #9b7bea;
+  --decor: #463574;
+
+  --border: #8f7cc4;
+  --danger: #ff9d94;
+  --on-danger: #1f1738;
+  --focus: #f6eeff;
+  --shadow: rgb(0 0 0 / 0.4);
+
+  /* Lid cloth: a sky full of stars. */
+  --cloth: url('./patterns/stars.svg') 0 0 / 44px 36px, #5a45a0;
+  --lid: var(--cloth);
+  --lid-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath d='M28 34C24 14 44 3 100 3s76 11 72 31c8 8 18 16 22 26q-12 10-24 2-13 8-26 1-13 8-26 1-9 7-18 1-9 6-18-1-13 7-26-1-13 7-26-1-12 8-24-2c4-10 14-18 22-26Z'/%3E%3C/svg%3E");
+  --lid-folds: repeating-linear-gradient(
+    90deg,
+    transparent 0 5%,
+    rgb(0 0 0 / 0.28) 9%,
+    transparent 13%
+  );
+  --ribbon: #ffd36e;
+
+  /* Jar label. */
+  --label: #2c2150;
+  --label-line: 2px dotted #9b7bea;
+  --label-radius: 0.75rem;
+
+  --glass: rgb(195 179 227 / 0.22);
+  --glass-edge: rgb(225 214 250 / 0.55);
+
+  /* What fills a jar that has no photo yet: blackberry jam. */
+  --filling: linear-gradient(#8a4fb8, #4d2583);
+
+  /* Shelf: dark wood with a string of lights. */
+  --shelf: linear-gradient(#6a4f9c, #4b3779);
+  --shelf-trim:
+    radial-gradient(
+        circle at 50% 62%,
+        #ffd36e 0.1875rem,
+        rgb(255 211 110 / 0.25) 0.25rem 0.3125rem,
+        transparent 0.375rem
+      )
+      0 0 / 1.875rem 100% round,
+    linear-gradient(#8f7cc4 0 0) 0 0 / 100% 0.125rem no-repeat;
+
+  --sticker-1: url('../../assets/stickers/moras/blackberry.svg');
+  --sticker-2: url('../../assets/stickers/moras/moon.svg');
+  --sticker-3: url('../../assets/stickers/moras/cookie.svg');
+}

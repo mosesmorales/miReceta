@@ -1,0 +1,47 @@
+/* Matcha: a quiet tea house. */
+[data-theme='matcha'] {
+  color-scheme: light;
+
+  --bg: #eef3dc;
+  --surface: #fbfcf3;
+  --text: #24361f;
+  --text-muted: #55694b;
+  --primary: #3e7040;
+  --on-primary: #ffffff;
+
+  /* Decoration only: never for text or to convey meaning. */
+  --accent: #e58a6b;
+  --decor: #bfd39a;
+
+  --border: #6c8460;
+  --danger: #a12a12;
+  --on-danger: #ffffff;
+  --focus: #24361f;
+  --shadow: rgb(36 54 31 / 0.18);
+
+  /* Lid: folded Japanese paper with a hemp leaf pattern. */
+  --cloth: url('./patterns/asanoha.svg') 0 0 / 28px auto, #dfeac4;
+  --lid: var(--cloth);
+  --lid-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath d='M28 34C26 14 40 5 100 5s74 9 72 29l24 26-13 9-13-8-14 9-14-9-14 9-14-9-14 9-14-9-14 9-14-9-14 9-14-9-13 8-13-9Z'/%3E%3C/svg%3E");
+  --lid-folds: repeating-linear-gradient(90deg, rgb(36 54 31 / 0.16) 0, transparent 7%);
+  --ribbon: #e58a6b;
+
+  /* Jar label. */
+  --label: #fffef6;
+  --label-line: 1.5px solid #bfd39a;
+  --label-radius: 0.25rem;
+
+  --glass: rgb(255 255 255 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.9);
+
+  /* What fills a jar that has no photo yet: matcha cream. */
+  --filling: linear-gradient(#a8c876, #6f9a4a);
+
+  /* Shelf: pale wood over bamboo slats. */
+  --shelf: linear-gradient(#e6cf9f, #cfb27a);
+  --shelf-trim: linear-gradient(90deg, #b3bd77 80%, transparent 0) 0 0 / 0.625rem 100% round;
+
+  --sticker-1: url('../../assets/stickers/matcha/leaf.svg');
+  --sticker-2: url('../../assets/stickers/matcha/teacup.svg');
+  --sticker-3: url('../../assets/stickers/matcha/mochi.svg');
+}

@@ -164,11 +164,11 @@ export class EditorPage {
   }
 
   protected useAccountTheme(use: boolean): void {
-    this.setTheme(use ? null : (this.session.user()?.theme_id ?? 'fresita'));
+    this.setTheme(use ? null : (this.session.user()?.theme_id ?? 'aesthetic'));
   }
 
   protected useAccountFont(use: boolean): void {
-    this.setFont(use ? null : (this.session.user()?.font_id ?? 'redondita'));
+    this.setFont(use ? null : (this.session.user()?.font_id ?? 'elegante'));
   }
 
   protected setTheme(themeId: ThemeId | null): void {

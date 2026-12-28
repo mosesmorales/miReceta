@@ -10,4 +10,5 @@ enum FontId: string
     case Pasteleria = 'pasteleria';
     case Maquina = 'maquina';
     case Clarita = 'clarita';
+    case Elegante = 'elegante';
 }

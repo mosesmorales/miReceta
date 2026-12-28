@@ -4,8 +4,12 @@
     @if (photo(); as src) {
       <img [src]="src" alt="" loading="lazy" decoding="async" class="size-full object-cover" />
     } @else {
-      <div class="filling"></div>
-      <app-sticker class="absolute top-[21%] left-1/2 size-[48%]! -translate-x-1/2" />
+      <div class="filling" [style.background]="'var(--filling-' + kind() + ')'"></div>
+      <app-sticker
+        onJar
+        [kind]="kind()"
+        class="absolute top-[21%] left-1/2 size-[48%]! -translate-x-1/2"
+      />
     }
     <div class="shine"></div>
   </div>

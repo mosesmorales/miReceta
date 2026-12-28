@@ -23,6 +23,8 @@
     "@angular/router": "^22.3.0",
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@fontsource/bitter": "^6.0.1",
+    "@fontsource/figtree": "^6.0.0",
+    "@fontsource/fraunces": "^6.0.2",
     "@fontsource/fredoka": "^6.0.0",
     "@fontsource/grandstander": "^6.0.1",
     "@fontsource/lora": "^6.0.1",

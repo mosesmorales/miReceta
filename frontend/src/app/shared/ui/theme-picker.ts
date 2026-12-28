@@ -64,7 +64,7 @@ let nextId = 0;
     .option:hover::after {
       content: '';
       position: absolute;
-      inset: 0 0 -0.375rem;
+      inset: 100% 0 -0.5rem;
     }
 
     .option:has(:checked) {

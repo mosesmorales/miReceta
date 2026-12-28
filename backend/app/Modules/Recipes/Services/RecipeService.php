@@ -82,9 +82,14 @@ final readonly class RecipeService
         });
     }
 
+    /** Nobody can open the recipe again, so its photos do not stay at their public address. */
     public function delete(Recipe $recipe): void
     {
-        $recipe->delete();
+        DB::transaction(function () use ($recipe): void {
+            // An upload or a copy in progress finishes first, or finds the recipe gone.
+            Recipe::query()->lockForUpdate()->findOrFail($recipe->id)->delete();
+            $this->gallery->deleteAll($recipe->id);
+        });
     }
 
     /** @throws ValidationException when the account is full */

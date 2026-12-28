@@ -60,6 +60,21 @@ class ImageGallery
         });
     }
 
+    /**
+     * Deletes every photo of a recipe for good. The files go once the caller's transaction is
+     * saved, so a rollback keeps them.
+     */
+    public function deleteAll(string $recipeId): void
+    {
+        DB::transaction(function () use ($recipeId): void {
+            $images = Image::query()->where('recipe_id', $recipeId)->get();
+            Image::query()->whereKey($images->modelKeys())->delete();
+
+            $keys = array_values($images->flatMap(fn (Image $image) => [$image->key_large, $image->key_small])->all());
+            DB::afterCommit(fn () => $this->files->delete($keys));
+        });
+    }
+
     public function toData(Image $image): ImageData
     {
         return new ImageData(

@@ -159,7 +159,10 @@ export interface paths {
          */
         put: operations["recipes.update"];
         post?: never;
-        /** Manda la receta a la papelera */
+        /**
+         * Manda la receta a la papelera
+         * @description Sus fotos se borran para siempre.
+         */
         delete: operations["recipes.destroy"];
         options?: never;
         head?: never;

@@ -1,0 +1,17 @@
+<fieldset [disabled]="disabled()" (focusout)="touch.emit()">
+  <legend>{{ legend() }}</legend>
+  <div class="options">
+    @for (font of fonts; track font.id) {
+      <label [attr.data-font]="font.id">
+        <input
+          type="radio"
+          [name]="groupName"
+          [value]="font.id"
+          [checked]="value() === font.id"
+          (change)="value.set(font.id)"
+        />
+        <span>{{ font.name }}</span>
+      </label>
+    }
+  </div>
+</fieldset>

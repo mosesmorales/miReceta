@@ -45,6 +45,11 @@ export class StyleguidePage {
     { name: 'Agua de jamaica', photo: null, favorite: false },
   ]);
 
+  protected choose(theme: (typeof THEMES)[number]) {
+    this.theme.set(theme.id);
+    this.font.set(theme.font);
+  }
+
   protected toggleFavorite(name: string) {
     this.jars.update((jars) =>
       jars.map((jar) => (jar.name === name ? { ...jar, favorite: !jar.favorite } : jar)),

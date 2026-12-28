@@ -24,18 +24,31 @@
   --cloth:
     linear-gradient(90deg, rgb(200 40 60 / 0.6) 50%, transparent 50%) 0 0 / 14px 14px,
     linear-gradient(rgb(200 40 60 / 0.6) 50%, transparent 50%) 0 0 / 14px 14px, #fffaf5;
+  --lid: var(--cloth);
+  --lid-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath d='M28 34C24 14 44 3 100 3s76 11 72 31c8 8 18 16 22 26q-12 10-24 2-13 8-26 1-13 8-26 1-9 7-18 1-9 6-18-1-13 7-26-1-13 7-26-1-12 8-24-2c4-10 14-18 22-26Z'/%3E%3C/svg%3E");
+  --lid-folds: repeating-linear-gradient(
+    90deg,
+    transparent 0 5%,
+    rgb(0 0 0 / 0.13) 9%,
+    transparent 13%
+  );
   --ribbon: #3f7d3a;
 
   /* Jar label. */
   --label: #fffdf8;
-  --label-line: #f7b8be;
+  --label-line: 2px dashed #f7b8be;
+  --label-radius: 0.75rem;
+
+  --glass: rgb(255 255 255 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.9);
 
   /* What fills a jar that has no photo yet. */
   --filling: linear-gradient(#e4566a, #b91f36);
 
   /* Shelf: painted wood with a lace edge. */
   --shelf: linear-gradient(#f3cfae, #dca67c);
-  --shelf-trim: #ffffff;
+  --shelf-trim: radial-gradient(circle at 50% 0, #ffffff 0.625rem, transparent 0.6875rem) 0 0 /
+    1.25rem 100% round;
 
   --sticker-1: url('../../assets/stickers/fresita/strawberry.svg');
   --sticker-2: url('../../assets/stickers/fresita/flower.svg');

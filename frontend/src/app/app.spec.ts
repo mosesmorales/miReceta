@@ -35,6 +35,16 @@ describe('App', () => {
     expect(page.textContent).toContain('Página');
   });
 
+  it('waits for the first page before choosing the font of guests', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    expect(document.documentElement.dataset['font']).toBeUndefined();
+
+    await TestBed.inject(Router).navigateByUrl('/a');
+    await fixture.whenStable();
+    expect(document.documentElement.dataset['font']).toBe('redondita');
+  });
+
   it('moves the focus to the new page, but not to the first one', async () => {
     const fixture = TestBed.createComponent(App);
     document.body.append(fixture.nativeElement as HTMLElement);
@@ -55,11 +65,11 @@ describe('App', () => {
     const loaded = session.load();
     TestBed.inject(HttpTestingController)
       .expectOne('/api/me')
-      .flush({ data: { theme_id: 'matcha', font_id: 'redondita' } as User });
+      .flush({ data: { theme_id: 'matcha', font_id: 'maquina' } as User });
     await loaded;
     await fixture.whenStable();
     expect(document.documentElement.dataset['theme']).toBe('matcha');
-    expect(document.documentElement.dataset['font']).toBe('redondita');
+    expect(document.documentElement.dataset['font']).toBe('maquina');
 
     session.end();
     await fixture.whenStable();

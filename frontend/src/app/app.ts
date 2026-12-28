@@ -4,7 +4,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Session } from './core/session/session';
-import { applyFont } from './shared/fonts/fonts';
+import { FontId, applyFont } from './shared/fonts/fonts';
+
+/** The pairing of Fresita, the theme people see before they have an account. */
+const GUEST_FONT: FontId = 'redondita';
 
 @Component({
   imports: [RouterOutlet],
@@ -28,7 +31,9 @@ export class App {
     const session = inject(Session);
     effect(() => {
       this.applyTheme(session.user()?.theme_id ?? null);
-      applyFont(this.document.documentElement, session.user()?.font_id ?? null);
+      // Until the first page is ready the account may still be loading, and it can use another font.
+      const guestFont = this.starting() ? null : GUEST_FONT;
+      applyFont(this.document.documentElement, session.user()?.font_id ?? guestFont);
     });
 
     inject(Router)

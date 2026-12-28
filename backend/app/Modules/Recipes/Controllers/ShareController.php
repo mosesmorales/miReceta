@@ -2,44 +2,38 @@
 
 namespace App\Modules\Recipes\Controllers;
 
-use App\Modules\Recipes\Examples\RecipeExamples;
+use App\Modules\Accounts\Services\AccountAppearance;
+use App\Modules\Recipes\Models\Recipe;
 use App\Modules\Recipes\Resources\SharedRecipeResource;
 use App\Modules\Recipes\Resources\ShareLinkResource;
-use App\Shared\Enums\FontId;
-use App\Shared\Enums\ThemeId;
+use App\Modules\Recipes\Services\SharingService;
 use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Response;
 
-/** Sample answers until phase 2. */
 #[Group('Sharing')]
 class ShareController
 {
+    public function __construct(private readonly SharingService $sharing) {}
+
     /**
      * Enciende el enlace público.
      *
      * Si ya estaba encendido, devuelve el mismo. No cambia `version`.
-     *
-     * @throws ModelNotFoundException
      */
-    public function store(string $recipe): ShareLinkResource
+    public function store(Recipe $recipe): ShareLinkResource
     {
-        $example = RecipeExamples::findOrFail($recipe);
-        $example->share_token = RecipeExamples::SHARE_TOKEN;
-
-        return ShareLinkResource::make($example);
+        return ShareLinkResource::make($this->sharing->enable($recipe));
     }
 
     /**
      * Apaga el enlace público.
      *
      * El enlace anterior deja de abrir para siempre. No cambia `version`.
-     *
-     * @throws ModelNotFoundException
      */
-    public function destroy(string $recipe): Response
+    public function destroy(Recipe $recipe): Response
     {
-        RecipeExamples::findOrFail($recipe);
+        $this->sharing->disable($recipe);
 
         return response()->noContent();
     }
@@ -51,10 +45,14 @@ class ShareController
      *
      * @throws ModelNotFoundException
      */
-    public function show(string $token): SharedRecipeResource
+    public function show(string $token, AccountAppearance $appearance): SharedRecipeResource
     {
-        abort_if($token !== RecipeExamples::SHARE_TOKEN, 404);
+        $recipe = $this->sharing->find($token);
 
-        return new SharedRecipeResource(RecipeExamples::conchas(), ThemeId::Conchita, FontId::Pasteleria);
+        return new SharedRecipeResource(
+            $recipe,
+            $recipe->theme_id ?? $appearance->themeFor($recipe->user_id),
+            $recipe->font_id ?? $appearance->fontFor($recipe->user_id),
+        );
     }
 }

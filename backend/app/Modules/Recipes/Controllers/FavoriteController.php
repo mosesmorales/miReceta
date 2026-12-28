@@ -2,13 +2,12 @@
 
 namespace App\Modules\Recipes\Controllers;
 
-use App\Modules\Recipes\Examples\RecipeExamples;
+use App\Modules\Recipes\Models\Recipe;
 use App\Modules\Recipes\Requests\FavoriteRecipeRequest;
 use App\Modules\Recipes\Resources\RecipeSummaryResource;
+use App\Modules\Recipes\Services\RecipeService;
 use Dedoc\Scramble\Attributes\Group;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 
-/** Sample answers until phase 2. */
 #[Group('Recipes')]
 class FavoriteController
 {
@@ -16,14 +15,9 @@ class FavoriteController
      * Marca o desmarca la receta como favorita.
      *
      * No cambia `version`.
-     *
-     * @throws ModelNotFoundException
      */
-    public function update(FavoriteRecipeRequest $request, string $recipe): RecipeSummaryResource
+    public function update(FavoriteRecipeRequest $request, Recipe $recipe, RecipeService $recipes): RecipeSummaryResource
     {
-        $example = RecipeExamples::findOrFail($recipe);
-        $example->is_favorite = $request->boolean('is_favorite');
-
-        return RecipeSummaryResource::make($example);
+        return RecipeSummaryResource::make($recipes->setFavorite($recipe, $request->boolean('is_favorite')));
     }
 }

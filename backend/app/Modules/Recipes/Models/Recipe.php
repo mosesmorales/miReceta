@@ -4,9 +4,11 @@ namespace App\Modules\Recipes\Models;
 
 use App\Modules\Recipes\Enums\Category;
 use App\Modules\Recipes\Enums\Difficulty;
+use App\Modules\Recipes\Policies\RecipePolicy;
 use App\Shared\Enums\FontId;
 use App\Shared\Enums\ThemeId;
 use App\Shared\Images\ImageData;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
@@ -14,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * @property string $id
@@ -37,6 +40,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<int, Step> $steps
  * @property-read Collection<int, Tag> $tags
  */
+#[UsePolicy(RecipePolicy::class)]
 class Recipe extends Model
 {
     use HasUlids, SoftDeletes;
@@ -72,12 +76,23 @@ class Recipe extends Model
     /** @return BelongsToMany<Tag, $this> */
     public function tags(): BelongsToMany
     {
-        return $this->belongsToMany(Tag::class)->withTimestamps()->orderBy('name');
+        return $this->belongsToMany(Tag::class)->withTimestamps()->orderBy('slug');
     }
 
     public function image(?string $id): ?ImageData
     {
         return array_find($this->images, fn (ImageData $image) => $image->id === $id);
+    }
+
+    /**
+     * Every route with {recipe} passes the policy here, before validating anything. A recipe of
+     * another account gets the same 404 as one that does not exist.
+     */
+    public function resolveRouteBinding($value, $field = null): ?self
+    {
+        $recipe = parent::resolveRouteBinding($value, $field);
+
+        return $recipe instanceof self && Gate::allows('manage', $recipe) ? $recipe : null;
     }
 
     protected function casts(): array

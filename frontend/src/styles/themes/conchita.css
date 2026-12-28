@@ -19,6 +19,10 @@
   --focus: #3e2417;
   --shadow: rgb(62 36 23 / 0.2);
 
+  --wall:
+    linear-gradient(rgb(252 233 216 / 0.86) 0 0), url('./patterns/shell.svg') 0 0 / 3.5rem 3.5rem,
+    var(--bg);
+
   /* Lid: the sugar crust of a concha. */
   --cloth: url('./patterns/shell.svg') 0 0 / 28px 28px, #ee8fb3;
   --lid: url('./patterns/concha-lid.svg') 0 0 / 100% 100%;

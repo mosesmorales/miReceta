@@ -20,12 +20,17 @@
   --focus: #2b2d26;
   --shadow: rgb(43 45 38 / 0.14);
 
+  /* Handmade tiles in the morning light. */
+  --wall: url('./patterns/tiles.svg') 0 0 / 24rem 16rem, var(--bg);
+  --glow: rgb(255 226 168 / 0.6);
+  --field: #fdfdfb;
+
   /* Finer lines and squarer shapes, without stitches, tape or scallops. */
   --line: 1px;
-  --radius-button: 0.625rem;
-  --radius-field: 0.625rem;
-  --radius-card: 0.75rem;
-  --radius-sheet: 1.25rem;
+  --radius-button: 0.875rem;
+  --radius-field: 0.875rem;
+  --radius-card: 1.125rem;
+  --radius-sheet: 1.75rem;
   --icon-stroke: 1.75;
   --stitches: none;
   --button-weight: 600;

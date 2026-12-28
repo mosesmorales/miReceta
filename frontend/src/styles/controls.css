@@ -1,0 +1,424 @@
+/* Fields and buttons. In a layer, so a utility or the styles of a component can adjust them. */
+@layer components {
+  /* An enameled tray: soft sides, a firm base and light that falls from above. */
+  .control {
+    --control-line: var(--border);
+
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--border) 38%, transparent);
+    border-radius: var(--radius-field);
+    background:
+      linear-gradient(var(--primary) 0 0) 50% 100% / 0% 3px no-repeat border-box,
+      linear-gradient(var(--control-line) 0 0) 0 100% / 100% 1.5px no-repeat border-box,
+      var(--field);
+    box-shadow:
+      inset 0 2px 5px -2px var(--shadow),
+      0 1px 0 rgb(255 255 255 / var(--rim));
+    color: var(--text);
+    font: 400 1rem/1.5 var(--font-body, system-ui, sans-serif);
+    transition:
+      background-size 0.4s var(--ease-soft),
+      border-color 0.25s,
+      box-shadow 0.25s;
+
+    &::placeholder {
+      color: var(--text-muted);
+      opacity: 1;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: var(--border);
+    }
+
+    /* The base line grows from the middle and the tray lights up. */
+    &:focus-visible {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+      background-size:
+        100% 3px,
+        100% 1.5px,
+        auto;
+      box-shadow:
+        0 0 0 5px color-mix(in srgb, var(--primary) 16%, transparent),
+        var(--elevation-1);
+    }
+
+    &[aria-invalid='true'] {
+      --control-line: var(--danger);
+
+      border-color: var(--danger);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    /* Keeps the colors of the theme when the browser fills the field in. */
+    &:autofill {
+      box-shadow: inset 0 0 0 100px var(--field);
+      -webkit-text-fill-color: var(--text);
+      caret-color: var(--text);
+    }
+  }
+
+  textarea.control {
+    min-height: 6rem;
+    resize: vertical;
+  }
+
+  input[type='number'].control {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+
+  input[type='search'].control::-webkit-search-decoration {
+    appearance: none;
+  }
+
+  select.control {
+    appearance: none;
+    padding-right: 3rem;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+
+  /* Where the browser allows it, the list of a select also follows the theme. */
+  @supports (appearance: base-select) {
+    select.control,
+    select.control::picker(select) {
+      appearance: base-select;
+    }
+
+    select.control {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+
+      &::picker-icon {
+        display: none;
+      }
+    }
+
+    select.control::picker(select) {
+      margin-block: 0.5rem;
+      padding: 0.375rem;
+      max-height: min(24rem, 60dvh);
+      border: 1px solid color-mix(in srgb, var(--border) 38%, transparent);
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      box-shadow: var(--elevation-3);
+      opacity: 0;
+      translate: 0 -0.5rem;
+      transition:
+        opacity 0.2s,
+        translate 0.3s var(--ease-soft),
+        overlay 0.3s allow-discrete,
+        display 0.3s allow-discrete;
+    }
+
+    select.control:open::picker(select) {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @starting-style {
+      select.control:open::picker(select) {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
+    }
+
+    select.control option {
+      min-height: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: calc(var(--radius-card) - 0.25rem);
+      color: var(--text);
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        outline: none;
+        background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: -2px;
+      }
+
+      &:checked {
+        font-weight: 700;
+      }
+
+      &::checkmark {
+        order: 1;
+        margin-left: auto;
+        color: var(--primary);
+      }
+    }
+  }
+
+  /* A field with its label inside the tray, always in sight. */
+  .field-box {
+    position: relative;
+
+    > .control {
+      min-height: 3.75rem;
+      padding-top: 1.625rem;
+      padding-bottom: 0.375rem;
+    }
+
+    > textarea.control {
+      min-height: 7rem;
+    }
+
+    > .field-label {
+      position: absolute;
+      z-index: 1;
+      top: 1px;
+      right: 1rem;
+      left: calc(1rem + 1px);
+      overflow: hidden;
+      padding-top: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: color 0.25s;
+    }
+
+    /* The text of a textarea scrolls below the label. */
+    &:has(> textarea) > .field-label {
+      background: var(--field);
+      padding-bottom: 0.125rem;
+    }
+
+    &:focus-within > .field-label {
+      color: var(--primary);
+    }
+
+    &:has(> [aria-invalid='true']) > .field-label {
+      color: var(--danger);
+    }
+
+    > [fieldIcon] {
+      position: absolute;
+      z-index: 1;
+      top: 1.1875rem;
+      left: 1rem;
+      width: 1.375rem;
+      height: 1.375rem;
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: var(--icon-stroke);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      transition:
+        stroke 0.25s,
+        scale 0.4s var(--ease-soft);
+    }
+
+    &:focus-within > [fieldIcon] {
+      stroke: var(--primary);
+      scale: 1.1;
+    }
+
+    &:has(> [fieldIcon]) > .control {
+      padding-left: 3.25rem;
+    }
+
+    &:has(> [fieldIcon]) > .field-label {
+      left: calc(3.25rem + 1px);
+    }
+  }
+
+  input[type='checkbox'] {
+    display: inline-grid;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    place-content: center;
+    appearance: none;
+    border: 1.5px solid var(--border);
+    border-radius: min(var(--radius-field), 0.5rem);
+    background: var(--field);
+    box-shadow: inset 0 2px 4px -2px var(--shadow);
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+
+    &::before {
+      content: '';
+      width: 0.875rem;
+      height: 0.875rem;
+      background: var(--on-primary);
+      clip-path: polygon(14% 47%, 4% 60%, 40% 92%, 97% 20%, 84% 9%, 38% 68%);
+      scale: 0;
+      transition: scale 0.3s var(--ease);
+    }
+
+    &:checked {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    &:checked::before {
+      scale: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .control {
+      border-color: ButtonBorder;
+    }
+
+    input[type='checkbox'] {
+      appearance: auto;
+    }
+  }
+
+  .button {
+    position: relative;
+    display: inline-flex;
+    min-width: 3rem;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius-button);
+    font: var(--button-weight) 1rem/1.5 var(--font-body, system-ui, sans-serif);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      translate 0.3s var(--ease-soft),
+      scale 0.2s var(--ease-soft),
+      box-shadow 0.3s,
+      border-color 0.2s,
+      background-size 0.35s var(--ease-soft),
+      background-position 0.7s var(--ease-soft);
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &:disabled:not([aria-busy]) {
+      opacity: 0.6;
+    }
+
+    &:active:not(:disabled) {
+      scale: 0.97;
+      translate: 0 1px;
+      transition-duration: 0.08s;
+    }
+
+    &[aria-busy]::before {
+      content: '';
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 3px solid;
+      border-top-color: transparent;
+      border-radius: 999px;
+      animation: button-spin 1s linear infinite;
+    }
+  }
+
+  @keyframes button-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  /* Glazed: rounded by the light, with a shine that crosses it on hover. */
+  .button-solid {
+    background:
+      linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.22) 50%, transparent 58%) 100%
+        0 / 300% 100% no-repeat,
+      linear-gradient(rgb(255 255 255 / 0.12), transparent 50%, rgb(0 0 0 / 0.12)),
+      var(--button);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      inset 0 -2px 0 rgb(0 0 0 / 0.18),
+      var(--elevation-2);
+    color: var(--on-button);
+
+    /* The dashed line imitates the stitching of a cloth patch. A theme can leave it out. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0.25rem;
+      border: 2px var(--stitches) currentColor;
+      border-radius: inherit;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    &:hover:not(:disabled) {
+      translate: 0 -2px;
+      background-position:
+        0% 0,
+        0 0;
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.3),
+        inset 0 -2px 0 rgb(0 0 0 / 0.18),
+        var(--elevation-3);
+    }
+
+    &:active:not(:disabled) {
+      translate: 0 1px;
+      box-shadow:
+        inset 0 2px 6px rgb(0 0 0 / 0.3),
+        var(--elevation-1);
+    }
+  }
+
+  .button-primary {
+    --button: var(--primary);
+    --on-button: var(--on-primary);
+  }
+
+  .button-danger {
+    --button: var(--danger);
+    --on-button: var(--on-danger);
+  }
+
+  .button-secondary {
+    border: var(--line) solid var(--border);
+    background: var(--surface-raised);
+    box-shadow: var(--elevation-1);
+    color: var(--text);
+
+    &:hover:not(:disabled) {
+      translate: 0 -2px;
+      border-color: var(--primary);
+      box-shadow: var(--elevation-2);
+    }
+  }
+
+  .button-ghost {
+    background: linear-gradient(currentColor 0 0) 50% calc(50% + 0.8em) / calc(100% - 3rem)
+      var(--line) no-repeat;
+    color: var(--text);
+
+    &:hover:not(:disabled) {
+      background-size: calc(100% - 3rem) calc(var(--line) + 1px);
+    }
+  }
+}

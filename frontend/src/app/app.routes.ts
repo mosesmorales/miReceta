@@ -1,5 +1,14 @@
 import { Routes } from '@angular/router';
+import { PlainLayout } from './core/layout/plain-layout';
+import { Shell } from './core/layout/shell';
+import { ConnectionErrorPage } from './core/pages/connection-error-page';
+import { NotFoundPage } from './core/pages/not-found-page';
+import { guestGuard, signedInGuard } from './core/session/session-guards';
 
+/**
+ * Every address of the site. Each feature defines its pages in its own *.routes.ts.
+ * PlainLayout and Shell already put the page inside `<main>`.
+ */
 export const routes: Routes = [
   {
     path: 'estilos',
@@ -8,7 +17,48 @@ export const routes: Routes = [
       import('./features/styleguide/styleguide-page').then((m) => m.StyleguidePage),
   },
   {
-    path: '',
+    path: 'estado',
+    title: 'Estado',
     loadComponent: () => import('./features/status/status-page').then((m) => m.StatusPage),
   },
+  {
+    path: '',
+    component: PlainLayout,
+    children: [
+      { path: 'r/:token', loadChildren: () => import('./features/recipe/shared-recipe.routes') },
+      {
+        path: 'entrar',
+        canActivate: [guestGuard],
+        loadChildren: () => import('./features/account/sign-in.routes'),
+      },
+      {
+        path: 'registro',
+        canActivate: [guestGuard],
+        loadChildren: () => import('./features/account/sign-up.routes'),
+      },
+      {
+        path: 'recetas/:id/cocinar',
+        canActivate: [signedInGuard],
+        loadChildren: () => import('./features/cook/cook.routes'),
+      },
+    ],
+  },
+  { path: 'sin-conexion', title: 'Sin conexión', component: ConnectionErrorPage },
+  {
+    path: '',
+    component: Shell,
+    canActivate: [signedInGuard],
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadChildren: () => import('./features/pantry/pantry.routes'),
+      },
+      { path: 'ajustes', loadChildren: () => import('./features/account/settings.routes') },
+      // The editor goes first: otherwise "nueva" would be read as the id of a recipe.
+      { path: 'recetas', loadChildren: () => import('./features/editor/editor.routes') },
+      { path: 'recetas/:id', loadChildren: () => import('./features/recipe/recipe.routes') },
+    ],
+  },
+  { path: '**', title: 'No encontrada', component: NotFoundPage },
 ];

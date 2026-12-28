@@ -49,4 +49,11 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  /* Paper stays white, whatever the theme. */
+  @media print {
+    html {
+      background: none;
+    }
+  }
 }

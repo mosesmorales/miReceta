@@ -1,0 +1,157 @@
+<article>
+  <div class="awning" aria-hidden="true"></div>
+
+  <header class="intro" [class.with-photo]="recipe().cover_image">
+    @if (recipe().cover_image; as cover) {
+      <div class="cover">
+        <img
+          [src]="cover.url_large"
+          [srcset]="photoSources(cover)"
+          sizes="(width >= 64rem) 28rem, 100vw"
+          [width]="cover.width"
+          [height]="cover.height"
+          [alt]="'Foto de ' + title()"
+          fetchpriority="high"
+        />
+      </div>
+    }
+    <div class="min-w-0">
+      <div class="flex items-start justify-between gap-3">
+        <h1 class="text-3xl leading-tight font-semibold wrap-anywhere md:text-4xl">
+          {{ title() }}
+        </h1>
+        <ng-content select="[recipeCorner]" />
+      </div>
+      @if (recipe().description) {
+        <p class="mt-3 whitespace-pre-line wrap-anywhere">{{ recipe().description }}</p>
+      }
+      @if (facts().length) {
+        <dl class="facts">
+          @for (fact of facts(); track fact.name) {
+            <div>
+              <dt>{{ fact.name }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+      <ng-content />
+    </div>
+  </header>
+
+  <div class="body">
+    <section aria-labelledby="ingredients" class="ingredients">
+      <h2 id="ingredients" class="text-2xl leading-tight font-semibold">Ingredientes</h2>
+      <div class="servings">
+        <button
+          type="button"
+          class="round"
+          aria-label="Una porción menos"
+          [disabled]="servings() <= minServings"
+          (click)="changeServings(servings() - 1)"
+        >
+          <app-recipe-icon name="minus" />
+        </button>
+        <p role="status">
+          Para <b>{{ servings() }}</b> {{ servings() === 1 ? 'porción' : 'porciones' }}
+        </p>
+        <button
+          type="button"
+          class="round"
+          aria-label="Una porción más"
+          [disabled]="servings() >= maxServings"
+          (click)="changeServings(servings() + 1)"
+        >
+          <app-recipe-icon name="plus" />
+        </button>
+      </div>
+      @if (servings() !== recipe().servings) {
+        <button
+          type="button"
+          appButton
+          variant="ghost"
+          class="reset"
+          (click)="changeServings(recipe().servings)"
+        >
+          Volver a {{ recipe().servings }}
+        </button>
+      }
+
+      @for (group of groups(); track $index) {
+        @if (group.name) {
+          <h3 class="mt-5 text-lg font-semibold wrap-anywhere">{{ group.name }}</h3>
+        }
+        <ul role="list" class="lines">
+          @for (ingredient of group.ingredients; track $index) {
+            <li>
+              <app-ingredient-line
+                [ingredient]="ingredient"
+                [from]="recipe().servings"
+                [to]="servings()"
+              />
+            </li>
+          }
+        </ul>
+      } @empty {
+        <p class="mt-4 text-muted">Todavía no tiene ingredientes.</p>
+      }
+    </section>
+
+    <section aria-labelledby="steps" class="min-w-0">
+      <h2 id="steps" class="text-2xl leading-tight font-semibold">Pasos</h2>
+      <ol role="list" class="steps">
+        @for (step of recipe().steps; track $index) {
+          <li>
+            <span class="number" aria-hidden="true">{{ $index + 1 }}</span>
+            <div class="min-w-0 flex-1">
+              <p class="whitespace-pre-line wrap-anywhere">
+                <span class="sr-only">Paso {{ $index + 1 }}. </span>{{ step.text }}
+              </p>
+              @if (step.timer_seconds; as seconds) {
+                <p class="mt-2 flex items-center gap-2 font-bold">
+                  <app-recipe-icon name="timer" class="text-primary" />
+                  {{ formatSeconds(seconds) }}
+                </p>
+              }
+              @if (step.image; as photo) {
+                <img
+                  class="step-photo"
+                  loading="lazy"
+                  [src]="photo.url_large"
+                  [srcset]="photoSources(photo)"
+                  sizes="(width >= 48rem) 26rem, 80vw"
+                  [width]="photo.width"
+                  [height]="photo.height"
+                  [alt]="'Foto del paso ' + ($index + 1)"
+                />
+              }
+            </div>
+          </li>
+        } @empty {
+          <li class="text-muted">Todavía no tiene pasos.</li>
+        }
+      </ol>
+    </section>
+  </div>
+
+  @if (gallery().length) {
+    <section aria-labelledby="photos" class="gallery">
+      <h2 id="photos" class="text-2xl leading-tight font-semibold">Más fotos</h2>
+      <ul role="list">
+        @for (photo of gallery(); track photo.url_large) {
+          <li>
+            <img
+              loading="lazy"
+              [src]="photo.url_large"
+              [srcset]="photoSources(photo)"
+              sizes="(width >= 48rem) 16rem, 45vw"
+              [width]="photo.width"
+              [height]="photo.height"
+              [alt]="'Foto ' + ($index + 1) + ' de ' + title()"
+            />
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</article>

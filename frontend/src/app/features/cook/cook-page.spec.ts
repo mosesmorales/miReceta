@@ -108,8 +108,10 @@ describe('CookPage', () => {
     await open('?paso=2');
     press('Contar 10\u00A0min');
     await shows('10:00');
+    press('Pausar');
+    await shows('Seguir');
     press('Anterior');
-    await shows('Paso 2:');
+    await shows('en pausa');
 
     void router.navigateByUrl('/recetas/r1');
     await vi.waitFor(() => expect(page().querySelector('dialog[open]')).toBeTruthy());

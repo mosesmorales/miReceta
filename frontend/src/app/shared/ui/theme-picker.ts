@@ -11,7 +11,9 @@ let nextId = 0;
   template: `
     <fieldset>
       <legend class="mb-2 font-bold">{{ legend() }}</legend>
-      <div class="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div
+        class="grid grid-cols-[repeat(auto-fill,minmax(min(100%/2-0.375rem,9.25rem),1fr))] gap-3"
+      >
         @for (theme of themes; track theme.id) {
           <label
             class="option relative cursor-pointer rounded-3xl border-3 bg-bg p-3 pt-4"

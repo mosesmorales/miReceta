@@ -3,17 +3,19 @@
 namespace App\Modules\Images\Controllers;
 
 use App\Modules\Images\Requests\UploadImageRequest;
-use App\Shared\Images\ImageData;
+use App\Modules\Images\Services\ImageService;
 use App\Shared\Images\ImageResource;
 use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-/** Sample answers until phase 2. */
 #[Group('Images')]
 class ImageController
 {
+    public function __construct(private readonly ImageService $images) {}
+
     /**
      * Sube una foto a la receta.
      *
@@ -23,14 +25,7 @@ class ImageController
      */
     public function store(UploadImageRequest $request, string $recipe): JsonResponse
     {
-        $image = new ImageData(
-            id: '01kdjq5v0000000000000000m3',
-            urlLarge: 'https://example.com/recipe-images/3-1600.webp',
-            urlSmall: 'https://example.com/recipe-images/3-480.webp',
-            width: 1600,
-            height: 1200,
-            position: 3,
-        );
+        $image = $this->images->upload($this->userId($request), $recipe, $request->photoPath());
 
         return ImageResource::make($image)->response()->setStatusCode(201);
     }
@@ -42,8 +37,15 @@ class ImageController
      *
      * @throws ModelNotFoundException
      */
-    public function destroy(string $image): Response
+    public function destroy(Request $request, string $image): Response
     {
+        $this->images->delete($this->userId($request), $image);
+
         return response()->noContent();
+    }
+
+    private function userId(Request $request): string
+    {
+        return (string) $request->user()?->getAuthIdentifier();
     }
 }

@@ -2,26 +2,36 @@
 
 namespace App\Modules\Accounts\Controllers;
 
-use App\Modules\Accounts\Examples\UserExample;
 use App\Modules\Accounts\Requests\LoginRequest;
 use App\Modules\Accounts\Requests\RegisterRequest;
 use App\Modules\Accounts\Resources\UserResource;
+use App\Modules\Accounts\Services\AccountService;
+use App\Modules\Accounts\Services\SessionService;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\Response as ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 
-/** Sample answers: no account is created and no session is opened until phase 2. */
 #[Group('Accounts')]
 class AuthController
 {
+    public function __construct(
+        private readonly AccountService $accounts,
+        private readonly SessionService $sessions,
+    ) {}
+
     /**
      * Crea la cuenta e inicia sesión.
      */
     #[ApiResponse(429, 'Demasiados intentos', type: 'array{message: string}')]
     public function register(RegisterRequest $request): JsonResponse
     {
-        return UserResource::make(UserExample::make())->response()->setStatusCode(201);
+        /** @var array{name: string, email: string, password: string} $data */
+        $data = $request->validated();
+        $user = $this->accounts->create($data);
+        $this->sessions->open($user);
+
+        return UserResource::make($user)->response()->setStatusCode(201);
     }
 
     /**
@@ -32,7 +42,10 @@ class AuthController
     #[ApiResponse(429, 'Demasiados intentos', type: 'array{message: string}')]
     public function login(LoginRequest $request): UserResource
     {
-        return UserResource::make(UserExample::make());
+        /** @var array{email: string, password: string} $credentials */
+        $credentials = $request->validated();
+
+        return UserResource::make($this->sessions->openWithPassword($credentials));
     }
 
     /**
@@ -40,6 +53,8 @@ class AuthController
      */
     public function logout(): Response
     {
+        $this->sessions->close();
+
         return response()->noContent();
     }
 }

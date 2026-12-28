@@ -2,21 +2,22 @@
 
 namespace App\Modules\Accounts\Controllers;
 
-use App\Modules\Accounts\Examples\UserExample;
+use App\Modules\Accounts\Models\User;
 use App\Modules\Accounts\Requests\UpdateMeRequest;
 use App\Modules\Accounts\Resources\UserResource;
+use App\Modules\Accounts\Services\AccountService;
 use Dedoc\Scramble\Attributes\Group;
+use Illuminate\Container\Attributes\CurrentUser;
 
-/** Sample answers until phase 2. */
 #[Group('Accounts')]
 class MeController
 {
     /**
      * La cuenta con sesión abierta.
      */
-    public function show(): UserResource
+    public function show(#[CurrentUser] User $user): UserResource
     {
-        return UserResource::make(UserExample::make());
+        return UserResource::make($user);
     }
 
     /**
@@ -24,8 +25,8 @@ class MeController
      *
      * Solo cambia los campos que llegan.
      */
-    public function update(UpdateMeRequest $request): UserResource
+    public function update(UpdateMeRequest $request, #[CurrentUser] User $user, AccountService $accounts): UserResource
     {
-        return UserResource::make(UserExample::make()->fill($request->validated()));
+        return UserResource::make($accounts->update($user, $request->validated()));
     }
 }

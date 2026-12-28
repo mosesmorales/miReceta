@@ -12,7 +12,9 @@ import { Sticker } from '../../shared/ui/sticker';
       <div
         class="relative mx-auto w-fit rounded-(--radius-sheet) bg-(--label) px-10 py-4 text-center"
       >
-        <app-sticker class="absolute -top-5 -left-7 -translate-x-(--sticker-gap) rotate-[calc(var(--tilt)*-12deg)]" />
+        <app-sticker
+          class="absolute -top-5 -left-7 -translate-x-(--sticker-gap) rotate-[calc(var(--tilt)*-12deg)]"
+        />
         <app-sticker
           [kind]="2"
           class="absolute -right-6 -bottom-6 translate-x-(--sticker-gap) rotate-[calc(var(--tilt)*12deg)]"

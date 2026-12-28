@@ -34,6 +34,7 @@ RUN php artisan package:discover --ansi \
     && setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
     && chown -R www-data:www-data /app/storage /app/bootstrap/cache /config/caddy /data/caddy
 USER www-data
-ENV LOG_CHANNEL=stderr PORT=80
+# One JSON line per entry: Vercel splits logs by line.
+ENV LOG_CHANNEL=stderr LOG_STDERR_FORMATTER=Monolog\\Formatter\\JsonFormatter PORT=80
 EXPOSE 80
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]

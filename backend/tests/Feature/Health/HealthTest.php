@@ -43,3 +43,10 @@ it('answers 503 without details when the database fails', function () {
         ->assertJsonPath('checks', ['database' => 'error', 'storage' => 'ok'])
         ->assertDontSee('secret detail');
 });
+
+it('does not depend on the session', function () {
+    Storage::fake('s3');
+    config(['session.driver' => 'database', 'session.table' => 'missing']);
+
+    $this->getJson('/api/health', ['Referer' => 'http://localhost/'])->assertOk();
+});

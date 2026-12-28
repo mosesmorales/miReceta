@@ -67,6 +67,7 @@ Laravel → `contracts/openapi.json` → `frontend/src/app/core/api/schema.d.ts`
 - `env()` solo se usa dentro de `config/`.
 - Las migraciones solo agregan y no se editan después de fusionarse. Corren en GitHub Actions (`migrate.yml`): cada PR contra `preview`, cada fusión contra producción.
 - Al activar `Sanctum::currentRequestHost()` en `config/sanctum.php`, el `sprintf` necesita un tercer `%s`. Sin él, las vistas previas pierden la sesión sin avisar.
+- Las variables del bucket se llaman `S3_*` y no `AWS_*` como en el plan: el contenedor de Vercel no le pasa a la app `AWS_ACCESS_KEY_ID` ni `AWS_SECRET_ACCESS_KEY`.
 - `/api/health` prueba el bucket de verdad, pero cada contenedor guarda el resultado bueno 10 minutos.
 
 ## Variables
@@ -77,12 +78,11 @@ En local salen de `backend/.env.example`. En Vercel, producción y vista previa 
 | --- | --- |
 | `APP_KEY` | Secreta. Una por ambiente; no se cambia después |
 | `APP_ENV`, `APP_DEBUG`, `LOG_CHANNEL` | `production`, `false`, `stderr` |
-| `APP_URL` | Dirección del sitio |
+| `APP_URL` | Dirección del sitio. Solo en producción; las vistas previas usan la de cada petición |
 | `DB_CONNECTION`, `DB_URL` | `pgsql`; la dirección es secreta y va con `-pooler` |
 | `SESSION_DRIVER`, `CACHE_STORE`, `QUEUE_CONNECTION` | `database`, `database`, `sync` |
-| `FILESYSTEM_DISK`, `AWS_BUCKET`, `AWS_DEFAULT_REGION` | `s3`, `recipe-images`, `us-east-1` |
-| `AWS_ENDPOINT` | Una por rama de Neon |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Secretas. Una credencial por rama de Neon |
-| `AWS_USE_PATH_STYLE_ENDPOINT` | `true` |
+| `FILESYSTEM_DISK`, `S3_BUCKET`, `S3_REGION` | `s3`, `recipe-images`, `us-east-1` |
+| `S3_ENDPOINT` | Una por rama de Neon |
+| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Secretas. Una credencial por rama de Neon |
 
 Secretos en GitHub: `PRODUCTION_DB_DIRECT_URL` y `PREVIEW_DB_DIRECT_URL`, con la dirección **sin** `-pooler`.

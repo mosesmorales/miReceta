@@ -19,6 +19,10 @@
   --focus: #24361f;
   --shadow: rgb(36 54 31 / 0.18);
 
+  --wall:
+    linear-gradient(rgb(238 243 220 / 0.82) 0 0), url('./patterns/asanoha.svg') 0 0 / 3.5rem auto,
+    var(--bg);
+
   /* Lid: folded Japanese paper with a hemp leaf pattern. */
   --cloth: url('./patterns/asanoha.svg') 0 0 / 28px auto, #dfeac4;
   --lid: var(--cloth);

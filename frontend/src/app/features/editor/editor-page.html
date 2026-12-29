@@ -1,11 +1,11 @@
 @switch (editor.loadState()) {
   @case ('loading') {
     <h1 class="sr-only">{{ heading() }}</h1>
-    <p role="status" class="grid min-h-[60dvh] place-items-center p-6">Abriendo la receta…</p>
+    <app-loading-pot text="Abriendo la receta…" />
   }
   @case ('failed') {
     <h1 class="sr-only">{{ heading() }}</h1>
-    <div class="mx-auto max-w-md pt-8">
+    <app-wall-card>
       @if (editor.loadError()?.status === 404) {
         <app-empty-state
           heading="No encontramos esta receta"
@@ -21,14 +21,17 @@
           <button appButton type="button" (click)="reload()">Intentar otra vez</button>
         </app-empty-state>
       }
-    </div>
+    </app-wall-card>
   }
   @case ('ready') {
+    <app-window-light class="light" />
     <header class="bar">
-      <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2 md:px-8">
+      <div class="flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <h1 class="text-xl leading-tight font-semibold">{{ heading() }}</h1>
-          <p class="text-muted" data-testid="save-status">{{ status() }}</p>
+          <h1 class="text-xl leading-tight font-semibold md:text-2xl">{{ heading() }}</h1>
+          <p class="status" [class.busy]="editor.saving()" [class.pending]="editor.dirty()">
+            <span data-testid="save-status">{{ status() }}</span>
+          </p>
         </div>
         <a
           appButton
@@ -40,7 +43,7 @@
       </div>
     </header>
 
-    <div class="mx-auto grid max-w-3xl gap-10 px-4 pt-6 pb-12 md:px-8">
+    <div class="page">
       @if (editor.conflict()) {
         <app-notice kind="error" class="alert">
           <p class="font-bold">Esta receta cambió en otro lugar</p>
@@ -75,112 +78,120 @@
       }
 
       @for (time of [editor.opened()]; track 'opened ' + time) {
-        <section class="grid gap-5" aria-label="Datos de la receta">
-          <app-field label="Título">
-            <input
-              appControl
-              type="text"
-              placeholder="Conchas de vainilla"
-              [formField]="editor.fields.title"
-            />
-          </app-field>
-          <app-field label="Descripción" optional>
-            <textarea
-              appControl
-              rows="3"
-              class="field-sizing-content"
-              placeholder="De dónde viene, a qué sabe, con qué se acompaña…"
-              [formField]="editor.fields.description"
-            ></textarea>
-          </app-field>
-          <div class="grid gap-5 sm:grid-cols-2">
-            <app-field label="Categoría" optional>
-              <select appControl [formField]="editor.fields.category">
-                <option value="">Sin categoría</option>
-                @for (category of categories; track category[0]) {
-                  <option [value]="category[0]">{{ category[1] }}</option>
-                }
-              </select>
-            </app-field>
-            <app-field label="Dificultad" optional>
-              <select appControl [formField]="editor.fields.difficulty">
-                <option value="">Sin indicar</option>
-                @for (difficulty of difficulties; track difficulty[0]) {
-                  <option [value]="difficulty[0]">{{ difficulty[1] }}</option>
-                }
-              </select>
-            </app-field>
+        <div class="columns">
+          <div class="column">
+            <section class="panel grid gap-4" aria-label="Datos de la receta">
+              <app-field label="Título">
+                <input
+                  appControl
+                  type="text"
+                  class="title font-title"
+                  placeholder="Conchas de vainilla"
+                  [formField]="editor.fields.title"
+                />
+              </app-field>
+              <app-field label="Descripción" optional>
+                <textarea
+                  appControl
+                  rows="3"
+                  class="field-sizing-content"
+                  placeholder="De dónde viene, a qué sabe, con qué se acompaña…"
+                  [formField]="editor.fields.description"
+                ></textarea>
+              </app-field>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <app-field label="Categoría" optional>
+                  <select appControl [formField]="editor.fields.category">
+                    <option value="">Sin categoría</option>
+                    @for (category of categories; track category[0]) {
+                      <option [value]="category[0]">{{ category[1] }}</option>
+                    }
+                  </select>
+                </app-field>
+                <app-field label="Dificultad" optional>
+                  <select appControl [formField]="editor.fields.difficulty">
+                    <option value="">Sin indicar</option>
+                    @for (difficulty of difficulties; track difficulty[0]) {
+                      <option [value]="difficulty[0]">{{ difficulty[1] }}</option>
+                    }
+                  </select>
+                </app-field>
+              </div>
+              <div class="grid gap-4 sm:grid-cols-3">
+                <app-field label="Porciones" [error]="numberError('servings')">
+                  <input
+                    appControl
+                    type="number"
+                    inputmode="numeric"
+                    [formField]="editor.fields.servings"
+                  />
+                </app-field>
+                <app-field label="Minutos de preparación" [error]="numberError('prepMinutes')">
+                  <input
+                    appControl
+                    type="number"
+                    inputmode="numeric"
+                    [formField]="editor.fields.prepMinutes"
+                  />
+                </app-field>
+                <app-field label="Minutos de cocción" [error]="numberError('cookMinutes')">
+                  <input
+                    appControl
+                    type="number"
+                    inputmode="numeric"
+                    [formField]="editor.fields.cookMinutes"
+                  />
+                </app-field>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="photos">
+              <h2 id="photos" class="panel-title mb-5">Fotos</h2>
+              <app-photos-editor />
+            </section>
+
+            <section class="panel" aria-labelledby="ingredients">
+              <h2 id="ingredients" class="panel-title mb-5">Ingredientes</h2>
+              <app-ingredients-editor />
+            </section>
+
+            <section class="panel" aria-labelledby="steps">
+              <h2 id="steps" class="panel-title mb-5">Pasos</h2>
+              <app-steps-editor />
+            </section>
           </div>
-          <div class="grid gap-5 sm:grid-cols-3">
-            <app-field label="Porciones" [error]="numberError('servings')">
-              <input
-                appControl
-                type="number"
-                inputmode="numeric"
-                [formField]="editor.fields.servings"
-              />
-            </app-field>
-            <app-field label="Minutos de preparación" [error]="numberError('prepMinutes')">
-              <input
-                appControl
-                type="number"
-                inputmode="numeric"
-                [formField]="editor.fields.prepMinutes"
-              />
-            </app-field>
-            <app-field label="Minutos de cocción" [error]="numberError('cookMinutes')">
-              <input
-                appControl
-                type="number"
-                inputmode="numeric"
-                [formField]="editor.fields.cookMinutes"
-              />
-            </app-field>
+          <div class="column side">
+            <section class="panel" aria-label="Etiquetas para encontrarla">
+              <app-tags-editor />
+            </section>
+
+            <section aria-labelledby="look" class="panel grid gap-3">
+              <h2 id="look" class="panel-title">Estilo de la receta</h2>
+              <label class="check">
+                <input
+                  type="checkbox"
+                  [checked]="themeId() === null"
+                  (change)="useAccountTheme($any($event.target).checked)"
+                />
+                Usar el tema de mi cuenta
+              </label>
+              @if (themeId() !== null) {
+                <app-theme-picker [value]="themeId()" (valueChange)="setTheme($event)" />
+              }
+              <label class="check">
+                <input
+                  type="checkbox"
+                  [checked]="fontId() === null"
+                  (change)="useAccountFont($any($event.target).checked)"
+                />
+                Usar la letra de mi cuenta
+              </label>
+              @if (fontId() !== null) {
+                <app-font-picker [value]="fontId()" (valueChange)="setFont($event)" />
+              }
+            </section>
           </div>
-        </section>
-
-        <section aria-labelledby="photos">
-          <h2 id="photos" class="mb-4 text-2xl leading-tight font-semibold">Fotos</h2>
-          <app-photos-editor />
-        </section>
-
-        <section aria-labelledby="ingredients">
-          <h2 id="ingredients" class="mb-4 text-2xl leading-tight font-semibold">Ingredientes</h2>
-          <app-ingredients-editor />
-        </section>
-
-        <section aria-labelledby="steps">
-          <h2 id="steps" class="mb-4 text-2xl leading-tight font-semibold">Pasos</h2>
-          <app-steps-editor />
-        </section>
-
-        <app-tags-editor />
-
-        <section aria-labelledby="look" class="grid gap-4">
-          <h2 id="look" class="text-2xl leading-tight font-semibold">Estilo de la receta</h2>
-          <label class="check">
-            <input
-              type="checkbox"
-              [checked]="themeId() === null"
-              (change)="useAccountTheme($any($event.target).checked)"
-            />
-            Usar el tema de mi cuenta
-          </label>
-          @if (themeId() !== null) {
-            <app-theme-picker [value]="themeId()" (valueChange)="setTheme($event)" />
-          }
-          <label class="check">
-            <input
-              type="checkbox"
-              [checked]="fontId() === null"
-              (change)="useAccountFont($any($event.target).checked)"
-            />
-            Usar la letra de mi cuenta
-          </label>
-          @if (fontId() !== null) {
-            <app-font-picker [value]="fontId()" (valueChange)="setFont($event)" />
-          }
-        </section>
+        </div>
       }
     </div>
   }

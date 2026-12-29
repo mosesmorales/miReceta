@@ -15,8 +15,11 @@ import { PasswordField } from './password-field';
   imports: [AccountFrame, Button, Control, Field, FormField, Notice, PasswordField, RouterLink],
   template: `
     <app-account-frame heading="Entrar" text="Tus recetas te están esperando.">
-      <form novalidate class="grid gap-5" (submit)="submit($event)">
+      <form novalidate class="grid gap-4" (submit)="submit($event)">
         <app-field label="Correo" [error]="form.error('email')">
+          <svg fieldIcon viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18v12H3zM3 7l9 7 9-7" />
+          </svg>
           <input
             appControl
             type="email"
@@ -33,7 +36,7 @@ import { PasswordField } from './password-field';
         @if (form.message(); as message) {
           <app-notice kind="error">{{ message }}</app-notice>
         }
-        <button appButton type="submit" [loading]="form.submitting()">
+        <button appButton type="submit" class="mt-2" [loading]="form.submitting()">
           {{ form.submitting() ? 'Entrando…' : 'Entrar' }}
         </button>
       </form>

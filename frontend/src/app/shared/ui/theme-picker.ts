@@ -16,7 +16,7 @@ let nextId = 0;
       >
         @for (theme of themes; track theme.id) {
           <label
-            class="option relative cursor-pointer rounded-3xl border-3 bg-bg p-3 pt-4"
+            class="option relative cursor-pointer rounded-(--radius-card) px-1.5 pt-4 pb-3 sm:px-3"
             [attr.data-theme]="theme.id"
             [attr.data-font]="theme.font"
           >
@@ -47,11 +47,31 @@ let nextId = 0;
   `,
   styles: `
     .option {
-      border-color: var(--decor);
+      border: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+      background: var(--wall);
+      box-shadow: var(--elevation-1);
+      transition:
+        translate 0.4s var(--ease-soft),
+        box-shadow 0.3s;
+    }
+
+    .option:hover {
+      translate: 0 -0.25rem;
+      box-shadow: var(--elevation-2);
+    }
+
+    /* The card goes up under the pointer. Without this its lower edge would flicker. */
+    .option:hover::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 -0.5rem;
     }
 
     .option:has(:checked) {
       border-color: var(--primary);
+      box-shadow:
+        0 0 0 2px var(--primary),
+        var(--elevation-2);
     }
 
     .option:has(:focus-visible) {
@@ -59,8 +79,15 @@ let nextId = 0;
       outline-offset: 2px;
     }
 
+    .check {
+      transition:
+        scale 0.35s var(--ease),
+        opacity 0.2s;
+    }
+
     .option:not(:has(:checked)) .check {
-      display: none;
+      opacity: 0;
+      scale: 0.3;
     }
   `,
 })

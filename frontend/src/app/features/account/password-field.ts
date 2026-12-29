@@ -9,6 +9,9 @@ import { Control, Field } from '../../shared/ui/field';
   host: { class: 'block' },
   template: `
     <app-field label="Contraseña" [hint]="hint()" [error]="error()">
+      <svg fieldIcon viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2" />
+      </svg>
       <input
         appControl
         class="pr-14"

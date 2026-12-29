@@ -16,6 +16,9 @@ import { apiResource } from '../../core/api/api-client';
 import { ApiError } from '../../core/api/api-error';
 import { Ingredient, IngredientLine } from '../../shared/recipe/ingredient-line';
 import { readServings } from '../../shared/recipe/servings';
+import { LoadingPot } from '../../shared/scene/loading-pot';
+import { WallCard } from '../../shared/scene/wall-card';
+import { WindowLight } from '../../shared/scene/window-light';
 import { Button, ButtonLink } from '../../shared/ui/button';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { Sheet } from '../../shared/ui/sheet';
@@ -29,7 +32,19 @@ import { StepTimer } from './step-timer';
 /** Cooking mode: one step at a time, in large type. At /recetas/:id/cocinar?paso=2&porciones=6. */
 @Component({
   selector: 'app-cook-page',
-  imports: [Button, ButtonLink, EmptyState, IngredientLine, RouterLink, Sheet, StepTimer, Sticker],
+  imports: [
+    Button,
+    ButtonLink,
+    EmptyState,
+    IngredientLine,
+    LoadingPot,
+    RouterLink,
+    Sheet,
+    StepTimer,
+    Sticker,
+    WallCard,
+    WindowLight,
+  ],
   providers: [Alarm, CookTimers, ScreenLock],
   templateUrl: './cook-page.html',
   styleUrl: './cook-page.css',
@@ -67,9 +82,6 @@ export class CookPage {
     const position = Math.trunc(Number(this.paso() ?? 1)) || 1;
     return Math.min(Math.max(position, 1), this.stepCount() + 1);
   });
-  protected readonly progress = computed(() =>
-    Math.min(100, (this.position() / this.stepCount()) * 100),
-  );
   protected readonly step = computed(() => this.recipe()?.steps[this.position() - 1] ?? null);
   protected readonly photo = computed(() => {
     const id = this.step()?.image_id;

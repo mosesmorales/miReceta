@@ -18,11 +18,7 @@ let nextId = 0;
 @Directive({
   selector: 'input[appControl], textarea[appControl], select[appControl]',
   host: {
-    class:
-      'block min-h-12 w-full rounded-(--radius-field) border-(length:--line) bg-surface px-4 py-2.5 font-body text-base text-text transition-colors duration-200 ' +
-      'placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-60',
-    '[class]':
-      '(field?.error() ? "border-danger" : "border-border") + (isSelect ? " appearance-none pr-12" : "")',
+    class: 'control',
     '[attr.id]': 'field?.controlId',
     '[attr.aria-describedby]': 'field?.describedBy()',
     '[attr.aria-invalid]': 'field?.error() ? true : null',
@@ -34,18 +30,19 @@ export class Control {
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName === 'SELECT';
 }
 
-/** Label, hint and error around one `appControl`. */
+/** Label, hint and error around one `appControl`. An `<svg fieldIcon>` goes at its left. */
 @Component({
   selector: 'app-field',
   host: { class: 'block' },
   template: `
-    <label [attr.for]="controlId" class="mb-1.5 block font-bold">
-      {{ label() }}
-      @if (optional()) {
-        <span class="font-normal text-muted">(opcional)</span>
-      }
-    </label>
-    <div class="relative">
+    <div class="field-box">
+      <label [attr.for]="controlId" class="field-label">
+        {{ label() }}
+        @if (optional()) {
+          <span class="font-normal">(opcional)</span>
+        }
+      </label>
+      <ng-content select="[fieldIcon]" />
       <ng-content />
       @if (control()?.isSelect) {
         <svg
@@ -60,11 +57,11 @@ export class Control {
       }
     </div>
     @if (hint()) {
-      <p [id]="hintId" class="mt-1.5 text-muted">{{ hint() }}</p>
+      <p [id]="hintId" class="mt-1.5 px-1 text-sm text-muted">{{ hint() }}</p>
     }
     <div [id]="errorId" aria-live="polite">
       @if (error()) {
-        <p class="mt-1.5 flex gap-2 font-bold text-danger">
+        <p class="mt-1.5 flex gap-2 px-1 font-bold text-danger">
           <svg viewBox="0 0 24 24" class="mt-0.5 size-5 shrink-0" aria-hidden="true">
             <circle cx="12" cy="12" r="11" fill="currentColor" />
             <path

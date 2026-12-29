@@ -1,89 +1,107 @@
-<header class="relative">
-  <div class="awning" aria-hidden="true"></div>
-  <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 pt-3">
-    <h1 class="text-3xl leading-tight font-semibold md:text-4xl">Mi alacena</h1>
-    <app-sticker class="size-12! rotate-[calc(var(--tilt)*6deg)]" />
-  </div>
-</header>
+<app-window-light class="light" />
 
-<div class="mx-auto max-w-6xl px-4 pt-4 pb-10">
-  <search class="grid gap-3 lg:grid-cols-[1fr_auto]">
-    <form class="relative" (submit)="$event.preventDefault(); applySearch()">
-      <svg viewBox="0 0 24 24" class="icon absolute top-1/2 left-4 -translate-y-1/2 text-muted">
-        <circle cx="10.5" cy="10.5" r="6.500" />
-        <path d="m15.500 15.500 5 5" />
-      </svg>
-      <input
-        appControl
-        #search
-        type="search"
-        class="pl-12!"
-        aria-label="Buscar por nombre"
-        placeholder="Buscar por nombre"
-        autocomplete="off"
-        enterkeyhint="search"
-        [maxLength]="searchMaxLength"
-        [value]="searchText()"
-        (input)="typeSearch(search.value)"
-      />
-    </form>
+<div class="page">
+  <header class="welcome" [class.with-today]="today()">
+    <div class="min-w-0">
+      <p class="hello">{{ greeting }}</p>
+      <h1 class="text-4xl leading-none font-semibold md:text-6xl">Mi alacena</h1>
 
-    <div class="flex gap-3">
+      <search class="search">
+        <form class="relative" (submit)="$event.preventDefault(); applySearch()">
+          <svg viewBox="0 0 24 24" class="icon search-icon">
+            <circle cx="10.5" cy="10.5" r="6.500" />
+            <path d="m15.500 15.500 5 5" />
+          </svg>
+          <input
+            appControl
+            #search
+            type="search"
+            class="search-box"
+            aria-label="Buscar por nombre"
+            placeholder="¿Qué se te antoja?"
+            autocomplete="off"
+            enterkeyhint="search"
+            [maxLength]="searchMaxLength"
+            [value]="searchText()"
+            (input)="typeSearch(search.value)"
+          />
+        </form>
+
+        <div class="flex gap-3">
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="filters().favorite"
+            (click)="change({ favorite: !filters().favorite })"
+          >
+            <svg viewBox="0 0 24 24" class="icon" [class.fill-current]="filters().favorite">
+              <path
+                d="M12 20.500C5 15.500 2.500 12 2.500 8.500a4.900 4.900 0 0 1 9.500-1.700 4.900 4.900 0 0 1 9.500 1.700c0 3.500-2.500 7-9.500 12Z"
+              />
+            </svg>
+            Favoritas
+          </button>
+
+          @if (tags().length) {
+            <div class="relative min-w-0 flex-1 sm:max-w-56">
+              <select
+                appControl
+                #tag
+                class="truncate"
+                aria-label="Etiqueta"
+                (change)="change({ tag: tag.value || null })"
+              >
+                <option value="" [selected]="!filters().tag">Etiquetas</option>
+                @for (option of tags(); track option.slug) {
+                  <option [value]="option.slug" [selected]="filters().tag === option.slug">
+                    {{ option.name }}
+                  </option>
+                }
+              </select>
+              <svg
+                viewBox="0 0 24 24"
+                class="icon pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-primary"
+              >
+                <path d="m5 9 7 7 7-7" />
+              </svg>
+            </div>
+          }
+        </div>
+      </search>
+    </div>
+
+    @if (today(); as recipe) {
+      <a class="today" [routerLink]="linkTo(recipe)" (click)="open(recipe, $event)">
+        <img [src]="recipe.cover_image!.url_large" alt="" />
+        <span class="today-text">
+          <span class="today-kicker">Para hoy</span>
+          <span class="today-title font-title">{{ recipe.title }}</span>
+          @if (totalTime(recipe); as time) {
+            <span class="today-time">{{ time }}</span>
+          }
+        </span>
+        <svg viewBox="0 0 24 24" class="icon today-arrow" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    }
+  </header>
+
+  <div role="group" aria-label="Categoría" class="categories">
+    @for (category of categories; track category.id) {
       <button
         type="button"
-        class="chip"
-        [attr.aria-pressed]="filters().favorite"
-        (click)="change({ favorite: !filters().favorite })"
+        class="category"
+        [attr.aria-pressed]="filters().category === category.id"
+        (click)="change({ category: filters().category === category.id ? null : category.id })"
       >
-        <svg viewBox="0 0 24 24" class="icon" [class.fill-current]="filters().favorite">
-          <path
-            d="M12 20.500C5 15.500 2.500 12 2.500 8.500a4.900 4.900 0 0 1 9.500-1.700 4.900 4.900 0 0 1 9.500 1.700c0 3.500-2.500 7-9.500 12Z"
-          />
-        </svg>
-        Favoritas
+        <app-category-icon [category]="category.id" class="size-10!" />
+        {{ category.label }}
       </button>
+    }
+  </div>
 
-      @if (tags().length) {
-        <div class="relative min-w-0 flex-1 lg:w-56">
-          <select
-            appControl
-            #tag
-            class="cursor-pointer truncate"
-            aria-label="Etiqueta"
-            (change)="change({ tag: tag.value || null })"
-          >
-            <option value="" [selected]="!filters().tag">Etiquetas</option>
-            @for (option of tags(); track option.slug) {
-              <option [value]="option.slug" [selected]="filters().tag === option.slug">
-                {{ option.name }}
-              </option>
-            }
-          </select>
-          <svg
-            viewBox="0 0 24 24"
-            class="icon pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-primary"
-          >
-            <path d="m5 9 7 7 7-7" />
-          </svg>
-        </div>
-      }
-    </div>
-
-    <div role="group" aria-label="Categoría" class="categories lg:col-span-2">
-      @for (category of categories; track category.id) {
-        <button
-          type="button"
-          class="chip"
-          [attr.aria-pressed]="filters().category === category.id"
-          (click)="change({ category: filters().category === category.id ? null : category.id })"
-        >
-          {{ category.label }}
-        </button>
-      }
-    </div>
-  </search>
-
-  <div class="flex min-h-14 items-center justify-between gap-3">
+  <div class="flex min-h-16 items-center justify-between gap-3">
     <p role="status" class="text-muted">{{ summary() }}</p>
     @if (isFiltered() && pantry.recipes()?.length && !pantry.error()) {
       <button type="button" appButton variant="ghost" class="-mr-4" (click)="clearFilters()">
@@ -123,6 +141,7 @@
               [photo]="recipe.cover_image?.url_small"
               [theme]="recipe.theme_id"
               [favorite]="recipe.is_favorite"
+              (click)="open(recipe, $event)"
               (favoriteToggle)="toggleFavorite(recipe)"
             />
           }

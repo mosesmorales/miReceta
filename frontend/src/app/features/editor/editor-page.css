@@ -1,9 +1,62 @@
+/* The recipe can wear another theme than the account, so it brings its own wall. */
+:host {
+  background: var(--wall);
+}
+
+.light {
+  height: 44rem;
+}
+
 .bar {
   position: sticky;
   z-index: 6;
   top: 0;
-  border-bottom: 1px solid var(--decor);
-  background: var(--bg);
+  padding: 0.625rem 1rem;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--elevation-2);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+}
+
+.status::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.status.pending::before {
+  background: var(--accent);
+}
+
+.page {
+  position: relative;
+  display: grid;
+  max-width: 78rem;
+  gap: 1rem;
+  margin-inline: auto;
+  padding: 1rem 0.75rem 2rem;
+}
+
+.columns,
+.column {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
 /* It stays in sight below the bar, because the change that failed can be far down the page. */
@@ -18,12 +71,87 @@
   align-items: center;
   gap: 0.75rem;
   min-height: 2.75rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.check input {
-  width: 1.5rem;
-  height: 1.5rem;
-  accent-color: var(--primary);
+@media (width >= 48rem) {
+  .bar {
+    top: 1rem;
+    max-width: 74rem;
+    margin: 1rem 2rem 0;
+    padding: 0.875rem 1rem 0.875rem 2rem;
+    border-radius: var(--radius-sheet);
+  }
+
+  .page {
+    gap: 1.5rem;
+    padding: 1.5rem 2rem 3rem;
+  }
+
+  .columns,
+  .column {
+    gap: 1.5rem;
+  }
+
+  .alert {
+    top: 7.5rem;
+  }
+}
+
+/* What is written goes in the wide column; how it looks and how to find it, at its side. */
+@media (width >= 80rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 19.5rem;
+    align-items: start;
+  }
+
+  .side {
+    position: sticky;
+    top: 5.25rem;
+    max-height: calc(100dvh - 5.25rem);
+    margin: -1.5rem;
+    padding: 1.5rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .side .panel {
+    padding: 1.5rem;
+  }
+
+  .side .panel-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status.busy::before {
+    animation: beat 0.6s ease-in-out infinite alternate;
+  }
+
+  .column > * {
+    animation: rise 0.7s var(--ease-soft) backwards;
+  }
+
+  .column > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .side > * {
+    animation-delay: 0.16s;
+  }
+}
+
+@keyframes beat {
+  to {
+    scale: 1.7;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
 }

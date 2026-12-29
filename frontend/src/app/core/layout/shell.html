@@ -7,17 +7,26 @@
       <li>
         <a
           class="item"
+          [class.featured]="item.featured"
           [routerLink]="item.path"
           routerLinkActive="active"
           [routerLinkActiveOptions]="activeOptions"
           ariaCurrentWhenActive="page"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
+          <span class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
+          </span>
           {{ item.label }}
         </a>
       </li>
     }
   </ul>
+  @if (session.user(); as user) {
+    <p class="person">
+      <span class="initial" aria-hidden="true">{{ user.name.charAt(0) }}</span>
+      <span class="truncate">{{ user.name }}</span>
+    </p>
+  }
 </nav>
 
 <main #content id="content" tabindex="-1">

@@ -5,7 +5,8 @@
 }
 
 :host(.on-shelf) {
-  padding: 0 0.5rem 1.75rem;
+  /* The jars stand on the board, not behind its edge. */
+  padding: 0 0.5rem calc(var(--shelf-height) * 0.8 + var(--trim-height));
 }
 
 /* The jars of a shelf arrive one after another. */
@@ -53,14 +54,14 @@
 }
 
 :host(.on-shelf)::before {
-  bottom: 0.75rem;
-  height: 1rem;
+  bottom: var(--trim-height);
+  height: var(--shelf-height);
   background: var(--shelf);
 }
 
 :host(.on-shelf)::after {
   bottom: 0;
-  height: 0.75rem;
+  height: var(--trim-height);
   background: var(--shelf-trim);
   filter: drop-shadow(0 1px 1px var(--shadow));
 }
@@ -76,55 +77,29 @@
   max-width: 14rem;
   margin-inline: auto;
   aspect-ratio: 5 / 7;
+  transition: translate var(--duration) var(--ease-soft);
 }
 
-.glass {
+.jar:has(.link:hover, .link:focus-visible) {
+  translate: 0 -0.25rem;
+}
+
+/* Where the jar touches the board. */
+.jar::before {
+  content: '';
   position: absolute;
-  inset: 15% 3% 0;
-  overflow: hidden;
-  border: var(--glass-line) solid var(--glass-edge);
-  border-radius: var(--jar-radius);
-  background: var(--glass);
-  box-shadow:
-    0 0 0 1.5px var(--border),
-    0 6px 10px -2px var(--shadow);
-}
-
-.glass img {
-  transition: transform calc(var(--duration) * 1.5) var(--ease);
-}
-
-.jar:has(.link:hover, .link:focus-visible) img {
-  transform: scale(var(--photo-zoom));
-}
-
-.filling {
-  position: absolute;
-  inset: var(--filling-top) 0 0;
-}
-
-.shine {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: var(--glass-shine);
-  background: linear-gradient(
-      100deg,
-      transparent 6%,
-      rgb(255 255 255 / 0.5) 7% 12%,
-      transparent 13% 15%,
-      rgb(255 255 255 / 0.3) 16% 18%,
-      transparent 19%
-    )
-    no-repeat;
-  box-shadow: inset 0 0 14px rgb(255 255 255 / 0.55);
+  inset: auto 2% -0.375rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--shadow);
+  filter: blur(5px);
 }
 
 .lid {
   position: absolute;
   inset: 0 0 auto;
   aspect-ratio: 200 / 72;
-  filter: drop-shadow(0 2px 2px var(--shadow));
+  filter: drop-shadow(0 3px 3px var(--shadow));
   transform-origin: 90% 80%;
   transition: transform var(--duration) var(--ease);
 }
@@ -164,8 +139,10 @@
   border-radius: var(--label-radius);
   outline: var(--label-line);
   outline-offset: var(--label-inset);
-  background: var(--label);
-  box-shadow: 0 1px 3px var(--shadow);
+  background:
+    linear-gradient(90deg, rgb(60 45 20 / 0.08), transparent 18% 80%, rgb(60 45 20 / 0.1)),
+    var(--label);
+  box-shadow: var(--elevation-1);
   font-size: var(--label-size);
   font-weight: 600;
   line-height: 1.35;
@@ -184,6 +161,11 @@
   content: '';
   position: absolute;
   inset: 0;
+}
+
+/* The jar goes up under the pointer. Without this its lower edge would flicker. */
+.link:hover::after {
+  bottom: -0.375rem;
 }
 
 .link:focus-visible {
@@ -219,13 +201,13 @@
   padding: 0.3125rem;
   border-radius: 999px;
   background: var(--surface);
-  box-shadow: 0 1px 3px var(--shadow);
+  box-shadow: var(--elevation-2);
   fill: none;
   stroke: var(--primary);
   stroke-width: var(--icon-stroke);
   stroke-linejoin: round;
   transition:
-    transform 0.15s,
+    transform 0.35s var(--ease),
     fill 0.2s;
 }
 

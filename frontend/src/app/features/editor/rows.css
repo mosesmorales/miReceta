@@ -7,9 +7,10 @@
     '. extra extra extra';
   align-items: center;
   gap: 0.5rem 0.25rem;
-  border-radius: 1.25rem;
-  background: var(--surface);
-  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  padding: 0.625rem 0.375rem;
+  transition: box-shadow 0.3s;
 }
 
 /* Rows without content do not add their gap. */
@@ -27,7 +28,7 @@
 }
 
 .row.dragging {
-  box-shadow: 0 6px 20px var(--shadow);
+  box-shadow: var(--elevation-3);
   outline: 2px solid var(--primary);
   background: var(--surface);
 }
@@ -44,7 +45,7 @@
 }
 
 .tool:hover {
-  background: var(--bg);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
   color: var(--text);
 }
 
@@ -88,13 +89,15 @@
 }
 
 .wrong {
+  --control-line: var(--danger);
+
   border-color: var(--danger);
 }
 
 @media (width >= 64rem) {
   .row,
   .row:not(:has(.extra)) {
-    grid-template-columns: 2.75rem 6rem 10rem minmax(0, 1fr) 2.75rem;
+    grid-template-columns: 2.5rem 5.25rem 9rem minmax(0, 1fr) 2.75rem;
     grid-template-areas: 'grip quantity unit name more';
   }
 

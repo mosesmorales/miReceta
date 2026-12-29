@@ -17,36 +17,65 @@ legend {
 
 .options {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
 }
 
 label {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 3.25rem;
-  padding: 0.5rem 1rem;
-  border: var(--line) solid;
-  border-color: var(--decor);
+  gap: 0.875rem;
+  min-height: 4.5rem;
+  padding: 0.5rem 3.25rem 0.5rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
   border-radius: var(--radius-card);
-  background-color: var(--surface);
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-1);
   color: var(--text);
   font-family: var(--font-title);
   font-size: 1.25rem;
-  line-height: 1.5;
+  line-height: 1.4;
   cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+
+/* A sample of the letters, which screen readers skip. */
+label::before {
+  content: 'Aa' / '';
+  display: grid;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: calc(var(--radius-card) - 0.375rem);
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+  font-size: 1.75rem;
+  line-height: 1;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+fieldset:enabled label:hover {
+  box-shadow: var(--elevation-2);
 }
 
 label:has(:checked) {
   border-color: var(--primary);
+  box-shadow:
+    0 0 0 2px var(--primary),
+    var(--elevation-2);
+}
+
+label:has(:checked)::before {
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 label:has(:focus-visible) {
-  outline-width: 3px;
-  outline-style: solid;
-  outline-color: var(--text);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
 }
 
 fieldset:disabled label {
@@ -54,11 +83,46 @@ fieldset:disabled label {
   cursor: not-allowed;
 }
 
+/* The native radio, drawn as the check of the theme picker. */
 input {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
+  position: absolute;
+  right: 0.875rem;
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
   margin: 0;
-  accent-color: var(--primary);
+  place-content: center;
+  appearance: none;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
   outline: none;
+  cursor: inherit;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+input::before {
+  content: '';
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--on-primary);
+  clip-path: polygon(14% 47%, 4% 60%, 40% 92%, 97% 20%, 84% 9%, 38% 68%);
+  scale: 0;
+  transition: scale 0.35s var(--ease);
+}
+
+input:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+input:checked::before {
+  scale: 1;
+}
+
+@media (forced-colors: active) {
+  input {
+    appearance: auto;
+  }
 }

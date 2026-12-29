@@ -19,6 +19,11 @@
   --focus: #4a1f24;
   --shadow: rgb(74 31 36 / 0.18);
 
+  /* The tablecloth, faded by the sun. */
+  --wall:
+    linear-gradient(90deg, rgb(200 40 60 / 0.045) 50%, transparent 0) 0 0 / 3rem 3rem,
+    linear-gradient(rgb(200 40 60 / 0.045) 50%, transparent 0) 0 0 / 3rem 3rem, var(--bg);
+
   /* Lid cloth: red gingham. */
   --cloth:
     linear-gradient(90deg, rgb(200 40 60 / 0.6) 50%, transparent 50%) 0 0 / 14px 14px,

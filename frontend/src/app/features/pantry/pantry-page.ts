@@ -12,23 +12,40 @@ import {
 import { RouterLink } from '@angular/router';
 import { apiResource } from '../../core/api/api-client';
 import { ApiError } from '../../core/api/api-error';
+import { Session } from '../../core/session/session';
+import { CategoryIcon } from '../../shared/recipe/category-icon';
+import { formatMinutes } from '../../shared/recipe/duration';
+import { OpeningRecipe } from '../../shared/recipe/recipe-preview';
+import { WindowLight } from '../../shared/scene/window-light';
 import { Button, ButtonLink } from '../../shared/ui/button';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { Control } from '../../shared/ui/field';
 import { Jar } from '../../shared/ui/jar';
 import { Notice } from '../../shared/ui/notice';
 import { Shelf } from '../../shared/ui/shelf';
-import { Sticker } from '../../shared/ui/sticker';
 import { CATEGORIES } from './categories';
+import { greet } from './greeting';
 import { Filters, PantryFilters, SEARCH_MAX_LENGTH } from './pantry-filters';
 import { PantryRecipes, RecipeSummary } from './pantry-recipes';
+import { pickForToday } from './today';
 
 const SEARCH_DELAY = 300;
 
 /** The recipes of the account as jars on shelves, with search, filters and favorites. */
 @Component({
   selector: 'app-pantry-page',
-  imports: [Button, ButtonLink, Control, EmptyState, Jar, Notice, RouterLink, Shelf, Sticker],
+  imports: [
+    Button,
+    ButtonLink,
+    CategoryIcon,
+    Control,
+    EmptyState,
+    Jar,
+    Notice,
+    RouterLink,
+    Shelf,
+    WindowLight,
+  ],
   providers: [PantryFilters, PantryRecipes],
   templateUrl: './pantry-page.html',
   styleUrl: './pantry-page.css',
@@ -39,6 +56,9 @@ export class PantryPage {
   private readonly pantryFilters = inject(PantryFilters);
   protected readonly pantry = inject(PantryRecipes);
 
+  private readonly opening = inject(OpeningRecipe);
+
+  protected readonly greeting = greet(inject(Session).user()?.name);
   protected readonly categories = CATEGORIES;
   protected readonly searchMaxLength = SEARCH_MAX_LENGTH;
   protected readonly placeholders = [1, 2, 3, 4];
@@ -80,6 +100,13 @@ export class PantryPage {
       return `Las primeras ${count} recetas`;
     }
     return count === 1 ? '1 receta' : `${count} recetas`;
+  });
+
+  /** Stays in place while the filters change what is on the shelves. */
+  protected readonly today = linkedSignal<RecipeSummary[] | undefined, RecipeSummary | null>({
+    source: () => (this.isFiltered() ? undefined : this.pantry.recipes()),
+    computation: (recipes, previous) =>
+      previous?.value ?? (recipes ? pickForToday(recipes, new Date()) : null),
   });
 
   protected readonly favoriteError = signal('');
@@ -126,6 +153,22 @@ export class PantryPage {
   /** A draft without a title has nothing to read yet, so it opens in the editor. */
   protected linkTo(recipe: RecipeSummary): string[] {
     return recipe.title ? ['/recetas', recipe.id] : ['/recetas', recipe.id, 'editar'];
+  }
+
+  protected totalTime({ prep_minutes, cook_minutes }: RecipeSummary): string {
+    const minutes = (prep_minutes ?? 0) + (cook_minutes ?? 0);
+    return minutes ? formatMinutes(minutes) : '';
+  }
+
+  /** Lets the photo that was chosen grow into the cover of the recipe. */
+  protected open(recipe: RecipeSummary, event: Event): void {
+    if (!(event.target as Element).closest('a')) {
+      return;
+    }
+    this.opening.open(recipe);
+    (event.currentTarget as Element)
+      .querySelector('img')
+      ?.style.setProperty('view-transition-name', 'recipe-cover');
   }
 
   protected async toggleFavorite(recipe: RecipeSummary): Promise<void> {

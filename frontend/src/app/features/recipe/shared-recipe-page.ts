@@ -5,6 +5,8 @@ import { RouterLink } from '@angular/router';
 import { apiResource } from '../../core/api/api-client';
 import { ApiError } from '../../core/api/api-error';
 import { APP_NAME } from '../../core/app-name';
+import { LoadingPot } from '../../shared/scene/loading-pot';
+import { WallCard } from '../../shared/scene/wall-card';
 import { Button, ButtonLink } from '../../shared/ui/button';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { RecipeIcon } from './recipe-icon';
@@ -13,7 +15,16 @@ import { RecipeView } from './recipe-view';
 /** A recipe that someone shared, at /r/:token. It opens without a session. */
 @Component({
   selector: 'app-shared-recipe-page',
-  imports: [Button, ButtonLink, EmptyState, RecipeIcon, RecipeView, RouterLink],
+  imports: [
+    Button,
+    ButtonLink,
+    EmptyState,
+    LoadingPot,
+    RecipeIcon,
+    RecipeView,
+    RouterLink,
+    WallCard,
+  ],
   template: `
     @if (recipe(); as recipe) {
       <app-recipe-view [recipe]="recipe">
@@ -27,13 +38,13 @@ import { RecipeView } from './recipe-view';
           <app-recipe-icon name="print" /> Imprimir
         </button>
       </app-recipe-view>
-      <footer class="screen-only border-t-2 border-dotted border-decor px-4 py-8 text-center">
+      <footer class="screen-only px-4 pt-2 pb-10 text-center">
         <p>Esta receta se guardó en {{ appName }}.</p>
         <a appButton variant="ghost" routerLink="/">Hacer mi propio recetario</a>
       </footer>
     } @else if (loadError(); as error) {
       <h1 class="sr-only">Receta compartida</h1>
-      <div class="mx-auto max-w-md pt-8">
+      <app-wall-card>
         @if (error.status === 404) {
           <app-empty-state
             heading="Este enlace ya no abre"
@@ -44,15 +55,15 @@ import { RecipeView } from './recipe-view';
             <button appButton type="button" (click)="resource.reload()">Intentar otra vez</button>
           </app-empty-state>
         }
-      </div>
+      </app-wall-card>
     } @else {
       <h1 class="sr-only">Receta compartida</h1>
-      <p role="status" class="grid min-h-[60dvh] place-items-center p-6">Abriendo la receta…</p>
+      <app-loading-pot text="Abriendo la receta…" />
     }
   `,
   styleUrl: './recipe-frame.css',
   host: {
-    class: 'recipe-page block min-h-dvh bg-bg text-text',
+    class: 'recipe-page block min-h-dvh text-text',
     '[attr.data-theme]': 'recipe()?.theme_id',
     '[attr.data-font]': 'recipe()?.font_id',
   },

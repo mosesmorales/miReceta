@@ -1,14 +1,10 @@
 @if (images().length) {
-  <ul class="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+  <ul class="mb-4 photos">
     @for (image of images(); track image.id) {
       <li>
-        <button
-          type="button"
-          class="relative block w-full cursor-pointer overflow-hidden rounded-2xl"
-          (click)="select(image.id)"
-        >
+        <button type="button" class="photo" (click)="select(image.id)">
           <img
-            class="aspect-4/3 w-full object-cover"
+            class="size-full object-cover"
             [src]="image.url_small"
             [alt]="'Opciones de la foto ' + ($index + 1)"
           />
@@ -25,7 +21,13 @@
   </ul>
 }
 <app-upload-list class="mb-4 block" />
-<app-photo-button />
+<div [class.tray]="!images().length">
+  @if (!images().length) {
+    <app-editor-icon name="photo" class="size-10! text-primary" />
+    <p>La primera foto será la portada.</p>
+  }
+  <app-photo-button />
+</div>
 
 <app-sheet heading="Foto" [(open)]="open">
   @if (selected(); as image) {

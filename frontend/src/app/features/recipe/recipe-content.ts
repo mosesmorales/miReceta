@@ -1,4 +1,5 @@
 import type { Operation, SuccessBody } from '../../core/api/api-types';
+import type { RecipePreview } from '../../shared/recipe/recipe-preview';
 
 export type Recipe = SuccessBody<Operation<'/recipes/{recipe}', 'get'>>['data'];
 export type SharedRecipe = SuccessBody<Operation<'/shared/{token}', 'get'>>['data'];
@@ -20,6 +21,11 @@ export function toContent(recipe: Recipe): RecipeContent {
       image: photo(image_id),
     })),
   };
+}
+
+/** What can be shown before the API answers. */
+export function previewContent(preview: RecipePreview): RecipeContent {
+  return { ...preview, description: '', difficulty: null, ingredients: [], steps: [], images: [] };
 }
 
 /** The photos that are not already the cover or part of a step. */

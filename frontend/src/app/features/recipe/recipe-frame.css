@@ -1,3 +1,28 @@
+:host(.recipe-page) {
+  background: var(--wall);
+}
+
+.heart {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-2);
+  color: var(--primary);
+  cursor: pointer;
+  transition: scale 0.35s var(--ease-soft);
+}
+
+.heart:hover {
+  scale: 1.08;
+}
+
+.heart:active {
+  scale: 0.88;
+}
+
 /* On paper the recipe leaves its theme behind, or the letters of the dark one would be white. */
 @media print {
   :host(.recipe-page) {
@@ -7,6 +32,8 @@
     --text-muted: #444;
     --primary: #000;
     --decor: #bbb;
+    --wall: none;
+    --surface-raised: none;
     min-height: 0;
   }
 

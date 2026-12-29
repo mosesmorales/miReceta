@@ -50,9 +50,34 @@
     --jar-art-1: var(--sticker-1);
     --jar-art-2: var(--sticker-1);
     --jar-art-3: var(--sticker-1);
+    --shelf-height: 1rem;
+    --trim-height: 0.75rem;
     --label-size: 1rem;
     --label-inset: -5px;
 
+    /* Depth: resting on the table, above it and in the air. */
+    --elevation-1:
+      0 1px 1px color-mix(in srgb, var(--shadow) 70%, transparent),
+      0 2px 6px -1px color-mix(in srgb, var(--shadow) 80%, transparent);
+    --elevation-2:
+      0 1px 2px color-mix(in srgb, var(--shadow) 80%, transparent), 0 6px 14px -4px var(--shadow),
+      0 14px 28px -12px var(--shadow);
+    --elevation-3:
+      0 2px 4px color-mix(in srgb, var(--shadow) 80%, transparent), 0 12px 24px -6px var(--shadow),
+      0 32px 56px -16px var(--shadow);
+    --surface-raised: linear-gradient(
+      color-mix(in srgb, var(--surface) 50%, #fff),
+      var(--surface) 70%
+    );
+    --field: var(--surface);
+    /* Light on the lower edge of what is sunk in the page. */
+    --rim: 0.7;
+    /* Light of the window, for the page to paint wherever it needs it. */
+    --glow: rgb(255 240 214 / 0.7);
+    /* Wall behind everything: a whole `background`, with its color. */
+    --wall: var(--bg);
+
+    --ease-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
     --ease: cubic-bezier(0.3, 1.6, 0.6, 1);
     --duration: 0.25s;
     --lid-open: translateY(-5%) rotate(5deg);

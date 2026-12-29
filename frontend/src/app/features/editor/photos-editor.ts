@@ -12,6 +12,7 @@ import { UploadList } from './upload-list';
   selector: 'app-photos-editor',
   imports: [Button, EditorIcon, Notice, PhotoButton, Sheet, UploadList],
   templateUrl: './photos-editor.html',
+  styleUrl: './photos-editor.css',
 })
 export class PhotosEditor {
   private readonly editor = inject(RecipeEditor);

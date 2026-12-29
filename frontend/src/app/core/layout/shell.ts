@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { IsActiveMatchOptions, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { APP_NAME } from '../app-name';
 import { NAV_ITEMS } from '../navigation/nav-items';
+import { Session } from '../session/session';
 
 /** Frame of the signed-in pages: the navigation and the page's `<main>`. */
 @Component({
@@ -11,6 +12,7 @@ import { NAV_ITEMS } from '../navigation/nav-items';
   styleUrl: './shell.css',
 })
 export class Shell {
+  protected readonly session = inject(Session);
   protected readonly appName = APP_NAME;
   protected readonly items = NAV_ITEMS;
   /** Filters live in the query, and the pantry stays marked while they change. */

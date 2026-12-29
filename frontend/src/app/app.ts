@@ -5,16 +5,17 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Session } from './core/session/session';
 import { FontId, applyFont } from './shared/fonts/fonts';
+import { LoadingPot } from './shared/scene/loading-pot';
 
 /** The pairing of Aesthetic, the theme people see before they have an account. */
 const GUEST_FONT: FontId = 'elegante';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [LoadingPot, RouterOutlet],
   selector: 'app-root',
   template: `
     @if (starting()) {
-      <p role="status" class="grid min-h-dvh place-items-center p-6">Abriendo la cocina…</p>
+      <app-loading-pot text="Abriendo la cocina…" />
     }
     <router-outlet />
   `,

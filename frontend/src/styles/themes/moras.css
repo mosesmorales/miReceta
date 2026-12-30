@@ -47,7 +47,7 @@
   --glass-inset: 21% 1% 0;
   --jar-radius: 48% 48% 42% 42% / 50% 50% 46% 46%;
   --jar-piece: radial-gradient(closest-side, rgb(255 211 110 / 0.5), transparent);
-  --jar-piece-inset: 8% -14% -8%;
+  --jar-piece-inset: 10% -5% -4%;
   --jar-piece-z: -1;
   --jar-enter: jar-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 
@@ -55,7 +55,8 @@
   --label: #2c2150;
   --label-line: 1.5px solid #ffd36e;
   --label-radius: 1.75rem;
-  --label-margin: 0 13% 13%;
+  --label-margin: 0 5% 14%;
+  --label-size: 0.9375rem;
 
   --glass: rgb(195 179 227 / 0.22);
   --glass-edge: rgb(225 214 250 / 0.55);

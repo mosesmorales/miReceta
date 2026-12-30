@@ -66,9 +66,9 @@
   /* Shelf: a ledge of talavera with cut paper hanging from it. */
   --shelf:
     linear-gradient(#fffdf6 0 28%, rgb(62 36 23 / 0.28) 28% 32%, transparent 45%),
-    url('./patterns/talavera.svg') 0 100% / 1.375rem 1.375rem;
+    url('./patterns/talavera.svg') 0 100% / 1.375rem 1.375rem round;
   --shelf-height: 1.75rem;
-  --shelf-trim: url('./patterns/papel-picado.svg') 0 0 / auto 100%;
+  --shelf-trim: url('./patterns/papel-picado.svg') 0 0 / 10.5rem 100% round;
   --trim-height: 1.75rem;
 
   --sticker-1: url('../../assets/stickers/conchita/concha.svg');

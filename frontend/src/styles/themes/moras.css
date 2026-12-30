@@ -72,7 +72,7 @@
   /* Shelf: dark wood with a string of colored lights. */
   --shelf: linear-gradient(#8f76c9 0 22%, #5b4391 26%, #38276a);
   --shelf-height: 1.25rem;
-  --shelf-trim: url('./patterns/string-lights.svg') 0 0 / auto 100%;
+  --shelf-trim: url('./patterns/string-lights.svg') 0 0 / 6rem 100% round;
   --trim-height: 2.25rem;
 
   --sticker-1: url('../../assets/stickers/moras/blackberry.svg');

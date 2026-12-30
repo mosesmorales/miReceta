@@ -23,7 +23,7 @@ test('keeps the theme and the font in another session', async ({ page, browser, 
   await expect(root).toHaveAttribute('data-theme', 'moras');
   await expect(root).toHaveAttribute('data-font', 'maquina');
   // The attributes alone do not prove that the styles arrived.
-  await expect(root).toHaveCSS('background-color', 'rgb(31, 23, 56)');
+  await expect(root).toHaveCSS('background-color', 'rgb(26, 20, 64)');
   await expect(other.getByRole('heading', { name: 'Mi alacena' })).toHaveCSS(
     'font-family',
     /Special Elite/,

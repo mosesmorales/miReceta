@@ -1,4 +1,4 @@
-# miReceta
+# Pedacito de Casa
 
 Recetario web con estilo cute, pensado primero para el celular.
 

@@ -1,4 +1,4 @@
-# miReceta
+# Pedacito de Casa
 
 Recetario web: Angular 22 en `frontend/`, Laravel 13 en `backend/`, Postgres y fotos en Neon, todo publicado en un proyecto de Vercel. El plan, los dueños de cada carpeta y las reglas de trabajo están en `docs/PLAN.md`.
 

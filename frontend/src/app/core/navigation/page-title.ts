@@ -3,7 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { APP_NAME } from '../app-name';
 
-/** Turns a route's `title: 'Ajustes'` into "Ajustes · miReceta". */
+/** Turns a route's `title: 'Ajustes'` into "Ajustes · Pedacito de Casa". */
 @Service()
 export class PageTitle extends TitleStrategy {
   private readonly title = inject(Title);

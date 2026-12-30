@@ -1,10 +1,10 @@
-# miReceta: plan de desarrollo por hilos
+# Pedacito de Casa: plan de desarrollo por hilos
 
 Recetario web con estilo cute, pensado primero para el celular y completo en escritorio. Frontend en Angular, backend en Laravel, base de datos y fotos en Neon, todo publicado en Vercel.
 
 - **Repositorio:** `mosesmorales/miReceta` (público, para el portafolio)
-- **Nombre visible:** miReceta. Vive en un solo archivo por si después cambia.
-- **En Vercel y Neon:** `mireceta`, porque Vercel solo acepta minúsculas
+- **Nombre visible:** Pedacito de Casa (antes miReceta). Vive en un solo archivo por si después cambia.
+- **En Vercel y Neon:** `mireceta`, el nombre original del proyecto. El sitio vive en `pedacitodecasa.vercel.app`
 - **Hilos:** Opus 5.6, esfuerzo medio
 - **Versiones revisadas:** 28 de diciembre de 2026
 

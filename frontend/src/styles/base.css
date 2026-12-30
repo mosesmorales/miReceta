@@ -41,6 +41,13 @@
         0.6875rem repeat-x;
 
     --jar-radius: 1.75rem 1.75rem 1.25rem 1.25rem;
+    /* Where the glass and the label go inside the jar, for a theme with another container. */
+    --glass-inset: 15% 3% 0;
+    --label-margin: 0 9% 6%;
+    /* One more piece: what the jar stands on, a seal or a glow. Its z-index can send it behind. */
+    --jar-piece: none;
+    --jar-piece-inset: 0;
+    --jar-piece-z: 0;
     --glass-line: 3px;
     --glass-shine: 1;
     --filling-top: 30%;
@@ -85,6 +92,21 @@
     --jar-enter: none;
     --sheet-ease: ease-out;
     --sheet-duration: 0.25s;
+  }
+
+  /* Here and not in jar.css, where Angular renames them and --jar-enter would not find them. */
+  @keyframes jar-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @keyframes jar-pop {
+    from {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.9);
+    }
   }
 
   html {

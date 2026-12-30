@@ -1,17 +1,17 @@
-/* Conchita: a Mexican bakery in the morning. */
+/* Conchita: a Mexican bakery with talavera tiles, a glass dome full of bread and cut paper. */
 [data-theme='conchita'] {
   color-scheme: light;
 
-  --bg: #fce9d8;
-  --surface: #fff9f1;
+  --bg: #fff1d3;
+  --surface: #fffbf2;
   --text: #3e2417;
   --text-muted: #7a5240;
-  --primary: #b8336a;
+  --primary: #1f4f9e;
   --on-primary: #ffffff;
 
   /* Decoration only: never for text or to convey meaning. */
   --accent: #f2c14e;
-  --decor: #f2a7c3;
+  --decor: #f4b3cb;
 
   --border: #a06a4c;
   --danger: #9a1b12;
@@ -20,31 +20,56 @@
   --shadow: rgb(62 36 23 / 0.2);
 
   --wall:
-    linear-gradient(rgb(252 233 216 / 0.86) 0 0), url('./patterns/shell.svg') 0 0 / 3.5rem 3.5rem,
+    linear-gradient(rgb(255 241 211 / 0.92) 0 0), url('./patterns/talavera.svg') 0 0 / 5rem 5rem,
     var(--bg);
+  --glow: rgb(255 221 140 / 0.6);
 
-  /* Lid: the sugar crust of a concha. */
-  --cloth: url('./patterns/shell.svg') 0 0 / 28px 28px, #ee8fb3;
-  --lid: url('./patterns/concha-lid.svg') 0 0 / 100% 100%;
-  --lid-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath d='M6 52C6 20 44 3 100 3s94 17 94 49c0 14-14 18-24 11-9 9-22 9-30 1-9 8-22 8-31 0q-9 7-18 0c-9 8-22 8-31 0-8 8-21 8-30-1C20 70 6 66 6 52Z'/%3E%3C/svg%3E");
-  --lid-folds: linear-gradient(transparent 40%, rgb(122 40 70 / 0.22));
+  /* Painted tiles: glazed edges, without stitches. */
+  --stitches: none;
+  --radius-button: 1.125rem;
+  --cloth: url('./patterns/talavera.svg') 0 0 / 1.75rem 1.75rem, #fffaf0;
+  /* Points of cut paper. */
+  --cloth-edge:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 0.5rem) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 100% / 1rem 0.5rem repeat-x;
+
+  /* The jar is a glass dome with a golden knob, on a cake stand. */
+  --lid: url('../../assets/stickers/conchita/dome-knob.svg') 0 0 / 100% 100%;
+  --lid-shape: linear-gradient(#000 0 0);
+  --lid-folds: none;
   --ribbon: transparent;
+  --lid-open: translateY(-7%);
+  --glass-inset: 8% 5% 10%;
+  --jar-radius: 50% 50% 9% 9% / 42% 42% 6% 6%;
+  --jar-piece: url('../../assets/stickers/conchita/cake-stand.svg') 0 0 / 100% 100%;
+  --jar-piece-inset: 87% -1% 0;
+  --jar-enter: jar-pop 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) backwards;
 
   /* Jar label. */
   --label: #fffdf6;
   --label-line: 2px solid #f2c14e;
   --label-radius: 1.75rem;
+  --label-margin: 0 11% 21%;
 
   --glass: rgb(255 255 255 / 0.55);
   --glass-edge: rgb(255 255 255 / 0.9);
 
-  /* What fills a jar that has no photo yet: cajeta. */
-  --filling: linear-gradient(#d98b45, #a9581f);
+  /* What fills a dome that has no photo yet: conchas, orejas and cuernitos, or donuts. */
+  --filling-1: url('../../assets/stickers/conchita/fill-conchas.svg') 50% 100% / cover;
+  --filling-2: url('../../assets/stickers/conchita/fill-orejas.svg') 50% 100% / cover;
+  --filling-3: url('../../assets/stickers/conchita/fill-donas.svg') 50% 100% / cover;
+  --filling-top: 0%;
+  --jar-art-1: none;
+  --jar-art-2: none;
+  --jar-art-3: none;
 
-  /* Shelf: oven-dark wood with cut paper bunting. */
-  --shelf: linear-gradient(#b9764a, #8f5330);
-  --shelf-trim: conic-gradient(from -45deg at 50% 100%, #f2a7c3 90deg, transparent 0) 0 0 / 1.5rem
-    100% round;
+  /* Shelf: a ledge of talavera with cut paper hanging from it. */
+  --shelf:
+    linear-gradient(#fffdf6 0 28%, rgb(62 36 23 / 0.28) 28% 32%, transparent 45%),
+    url('./patterns/talavera.svg') 0 100% / 1.375rem 1.375rem;
+  --shelf-height: 1.75rem;
+  --shelf-trim: url('./patterns/papel-picado.svg') 0 0 / auto 100%;
+  --trim-height: 1.75rem;
 
   --sticker-1: url('../../assets/stickers/conchita/concha.svg');
   --sticker-2: url('../../assets/stickers/conchita/oreja.svg');

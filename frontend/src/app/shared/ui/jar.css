@@ -36,13 +36,6 @@
   }
 }
 
-@keyframes jar-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-}
-
 /* Every jar paints its own piece of shelf; the last one fills the rest of the row. */
 :host(.on-shelf)::before,
 :host(.on-shelf)::after {
@@ -95,6 +88,15 @@
   filter: blur(5px);
 }
 
+.jar::after {
+  content: '';
+  position: absolute;
+  z-index: var(--jar-piece-z);
+  inset: var(--jar-piece-inset);
+  background: var(--jar-piece);
+  pointer-events: none;
+}
+
 .lid {
   position: absolute;
   inset: 0 0 auto;
@@ -132,7 +134,7 @@
   z-index: 1;
   display: grid;
   align-self: end;
-  margin: 0 9% 6%;
+  margin: var(--label-margin);
   min-height: 3.5rem;
   place-items: center;
   padding: 0.25rem 0.5rem;

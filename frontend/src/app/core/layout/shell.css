@@ -161,6 +161,8 @@ main {
     font-family: var(--font-title, inherit);
     font-size: 1.75rem;
     font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
     color: var(--primary, #111);
   }
 

@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "mosesmorales/mireceta-backend",
     "type": "project",
-    "description": "API de miReceta",
+    "description": "API de Pedacito de Casa",
     "keywords": [],
     "license": "proprietary",
     "require": {

@@ -3,6 +3,7 @@
 @import './styles/transitions.css';
 @import './styles/panel.css';
 @import './styles/controls.css';
+@import './styles/splash.css';
 @import './app/shared/fonts/fonts.css';
 @import './styles/themes/fresita.css';
 @import './styles/themes/conchita.css';

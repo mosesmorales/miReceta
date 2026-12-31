@@ -3,26 +3,32 @@ import { Component, Injector, afterNextRender, effect, inject, signal } from '@a
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { APP_NAME } from './core/app-name';
 import { InstallApp } from './core/install/install-app';
 import { Session } from './core/session/session';
 import { AppUpdate } from './core/update/app-update';
 import { FontId, applyFont } from './shared/fonts/fonts';
-import { LoadingPot } from './shared/scene/loading-pot';
 
 /** The pairing of Aesthetic, the theme people see before they have an account. */
 const GUEST_FONT: FontId = 'elegante';
 
 @Component({
-  imports: [LoadingPot, RouterOutlet],
+  imports: [RouterOutlet],
   selector: 'app-root',
   template: `
     @if (starting()) {
-      <app-loading-pot text="Abriendo la cocina…" />
+      <!-- The same as in index.html, so nothing moves when the code takes over. -->
+      <div class="splash">
+        <img src="/icons/splash.webp" alt="" width="128" height="128" />
+        <p class="splash-name">{{ appName }}</p>
+        <p class="splash-status" role="status">Abriendo la cocina…</p>
+      </div>
     }
     <router-outlet />
   `,
 })
 export class App {
+  protected readonly appName = APP_NAME;
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private currentPath: string | null = null;

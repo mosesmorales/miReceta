@@ -26,7 +26,7 @@
       }
 
       svg {
-        width: 6rem;
+        width: 7rem;
       }
 
       h1 {
@@ -57,13 +57,232 @@
   </head>
   <body>
     <main>
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#4b5536" />
-        <rect x="8" y="22" width="48" height="38" rx="10" fill="#fdfaf1" />
-        <rect x="12" y="24" width="40" height="32" rx="6" fill="#e8892b" />
-        <rect x="16" y="36" width="32" height="12" rx="2" fill="#fdfaf1" />
-        <rect x="8" y="12" width="48" height="8" rx="3" fill="#dcab6e" />
-        <rect x="28" y="4" width="8" height="10" rx="4" fill="#dcab6e" />
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="61 55 390 390">
+        <defs>
+          <radialGradient id="olive" cx=".36" cy=".2" r=".95">
+            <stop stop-color="#8b9864" />
+            <stop offset=".45" stop-color="#57633c" />
+            <stop offset="1" stop-color="#2b331c" />
+          </radialGradient>
+          <radialGradient id="terra" cx=".36" cy=".2" r=".95">
+            <stop stop-color="#e79a63" />
+            <stop offset=".5" stop-color="#bf6236" />
+            <stop offset="1" stop-color="#7c3418" />
+          </radialGradient>
+          <linearGradient id="cream" x2="1" y2="1">
+            <stop stop-color="#fffdf6" />
+            <stop offset="1" stop-color="#dfdccd" />
+          </linearGradient>
+          <linearGradient id="cyl">
+            <stop stop-color="#14120a" stop-opacity=".5" />
+            <stop offset=".1" stop-color="#14120a" stop-opacity=".1" />
+            <stop offset=".25" stop-color="#14120a" stop-opacity="0" />
+            <stop offset=".72" stop-color="#14120a" stop-opacity="0" />
+            <stop offset=".9" stop-color="#14120a" stop-opacity=".14" />
+            <stop offset="1" stop-color="#14120a" stop-opacity=".55" />
+          </linearGradient>
+          <linearGradient id="topsh" x2="0" y2="1">
+            <stop stop-color="#1a1206" stop-opacity=".55" />
+            <stop offset=".16" stop-color="#1a1206" stop-opacity="0" />
+            <stop offset=".86" stop-color="#1a1206" stop-opacity="0" />
+            <stop offset="1" stop-color="#1a1206" stop-opacity=".4" />
+          </linearGradient>
+          <linearGradient id="refl" x2="0" y2="1">
+            <stop stop-color="#fff" stop-opacity=".95" />
+            <stop offset=".6" stop-color="#fff" stop-opacity=".4" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="paper">
+            <stop stop-color="#e9dfc6" />
+            <stop offset=".25" stop-color="#fffbf0" />
+            <stop offset=".75" stop-color="#fffbf0" />
+            <stop offset="1" stop-color="#e2d6ba" />
+          </linearGradient>
+          <radialGradient id="warm" cx=".5" cy=".62" r=".7">
+            <stop stop-color="#fff0b8" />
+            <stop offset=".35" stop-color="#fcc766" />
+            <stop offset=".75" stop-color="#d77e2a" />
+            <stop offset="1" stop-color="#8e4516" />
+          </radialGradient>
+          <filter id="b6" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+          <filter id="b14" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+          <filter id="b24" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="22" />
+          </filter>
+          <clipPath id="jar">
+            <path d="M135 224q0-52 50-52h142q50 0 50 52v138q0 46-46 46H181q-46 0-46-46Z" />
+          </clipPath>
+        </defs>
+        <clipPath id="r"><rect x="61" y="55" width="390" height="390" rx="86" /></clipPath>
+        <g clip-path="url(#r)">
+          <rect width="512" height="512" fill="url(#olive)" />
+          <circle cx="256" cy="300" r="170" fill="#ffcf73" opacity=".5" filter="url(#b24)" />
+          <ellipse
+            cx="272"
+            cy="412"
+            rx="140"
+            ry="20"
+            fill="#120f06"
+            opacity="0.6"
+            filter="url(#b14)"
+          />
+          <path
+            d="M135 224q0-52 50-52h142q50 0 50 52v138q0 46-46 46H181q-46 0-46-46Z"
+            transform="translate(26 26)"
+            fill="#120f06"
+            opacity="0.33"
+            filter="url(#b24)"
+          />
+          <g clip-path="url(#jar)">
+            <path fill="url(#warm)" d="M100 150h320v280H100z" />
+            <circle cx="256" cy="290" r="86" fill="#fff3c4" opacity=".55" filter="url(#b14)" />
+            <path d="M120 372q60-34 136-28t140 26v60H120Z" fill="#5f6d3b" />
+            <path d="M120 388q80-26 150-16t130 12v50H120Z" fill="#48552b" />
+            <path d="M298 244h18v54h-18z" fill="#8c3f22" />
+            <path d="M202 292h108v80H202z" fill="#fff8e6" />
+            <path d="M286 277 310 299v73h-24z" fill="#e6d3ab" />
+            <path d="M186 298 256 232l70 66q-7 8-14 2l-56-50-56 50q-7 6-14-2Z" fill="#b5502c" />
+            <path d="M200 300 256 250l56 50Z" fill="#fff8e6" />
+            <path d="M186 298 256 232l70 66q-7 8-14 2l-56-52-56 52q-7 6-14-2Z" fill="#c25a34" />
+            <path
+              d="M256 312C246 304 241 299 241 292a7.500 7.500 0 0 1 15-3 7.500 7.500 0 0 1 15 3c0 7-5 12-15 20Z"
+              fill="#c8553a"
+            />
+            <path d="M241 372v-32a15 15 0 0 1 30 0v32Z" fill="#8a5a2c" />
+            <circle cx="264" cy="350" r="2.500" fill="#f7dc9d" />
+            <rect
+              x="211"
+              y="318"
+              width="20"
+              height="24"
+              rx="3"
+              fill="#ffc04d"
+              stroke="#a8743c"
+              stroke-width="3"
+            />
+            <rect
+              x="281"
+              y="318"
+              width="20"
+              height="24"
+              rx="3"
+              fill="#ffc04d"
+              stroke="#a8743c"
+              stroke-width="3"
+            />
+            <g fill="#7c8f4b">
+              <circle cx="190" cy="360" r="18" />
+              <circle cx="172" cy="368" r="15" />
+              <circle cx="328" cy="360" r="20" />
+              <circle cx="348" cy="370" r="15" />
+            </g>
+            <g fill="#a5b56d">
+              <circle cx="186" cy="354" r="8" />
+              <circle cx="324" cy="353" r="9" />
+            </g>
+          </g>
+          <g clip-path="url(#jar)">
+            <path
+              d="M135 224q0-52 50-52h142q50 0 50 52v138q0 46-46 46H181q-46 0-46-46Z"
+              fill="url(#cyl)"
+            />
+            <path
+              d="M135 224q0-52 50-52h142q50 0 50 52v138q0 46-46 46H181q-46 0-46-46Z"
+              fill="url(#topsh)"
+            />
+          </g>
+          <path
+            d="M135 224q0-52 50-52h142q50 0 50 52v138q0 46-46 46H181q-46 0-46-46Z"
+            fill="none"
+            stroke="#fff"
+            stroke-opacity=".85"
+            stroke-width="7"
+          />
+          <path
+            d="M160 386q10 14 28 14h136q18 0 28-14"
+            fill="none"
+            stroke="#fff"
+            stroke-opacity=".55"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <rect x="155" y="206" width="20" height="150" rx="10" fill="url(#refl)" />
+          <rect x="182" y="212" width="7" height="96" rx="3.5" fill="url(#refl)" opacity=".6" />
+          <path
+            d="M356 222v86"
+            stroke="#fff"
+            stroke-opacity=".5"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+          <path d="M146 176h220v22H146z" fill="#120f06" opacity=".45" filter="url(#b6)" />
+          <svg
+            x="121"
+            y="92"
+            width="270"
+            height="98"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 200 72"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="e0w">
+                <stop stop-color="#8a5c2c" />
+                <stop offset=".14" stop-color="#c99a60" />
+                <stop offset=".32" stop-color="#ecc88f" />
+                <stop offset=".6" stop-color="#d5a669" />
+                <stop offset=".88" stop-color="#a87641" />
+                <stop offset="1" stop-color="#79501f" />
+              </linearGradient>
+              <linearGradient id="e0t" x2="0" y2="1">
+                <stop stop-color="#f4d9a8" />
+                <stop offset="1" stop-color="#d9ae72" />
+              </linearGradient>
+              <radialGradient id="e0k" cx=".35" cy=".28" r=".85">
+                <stop stop-color="#fbe5bb" />
+                <stop offset=".5" stop-color="#d6a666" />
+                <stop offset="1" stop-color="#85571f" />
+              </radialGradient>
+              <linearGradient id="e0m">
+                <stop stop-color="#777a72" />
+                <stop offset=".22" stop-color="#f4f5f0" />
+                <stop offset=".5" stop-color="#b4b7ad" />
+                <stop offset=".8" stop-color="#dcded6" />
+                <stop offset="1" stop-color="#6c6f66" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#e0w)" d="M12 23h176v18q0 6-8 6H20q-8 0-8-6Z" />
+            <g fill="none" stroke="#7a4e1e" stroke-width=".9" opacity=".32">
+              <path d="M12 25q23 -1.2 88 0t88 0" />
+              <path d="M12 28.1q43 1 88 0t88 0" />
+              <path d="M12 31.2q39 -0.7 88 0t88 0" />
+              <path d="M12 34.3q33 0.3 88 0t88 0" />
+              <path d="M12 37.4q57 0.5 88 0t88 0" />
+              <path d="M12 40.5q47 0.4 88 0t88 0" />
+            </g>
+            <ellipse cx="100" cy="23" rx="88" ry="6" fill="url(#e0t)" />
+            <ellipse
+              cx="100"
+              cy="23"
+              rx="60"
+              ry="3.600"
+              fill="none"
+              stroke="#b98a4e"
+              stroke-width=".8"
+              opacity=".6"
+            />
+            <ellipse cx="103" cy="22" rx="17" ry="3.500" fill="#6b431a" opacity=".45" />
+            <path d="M93 14h14l3 8q-10 3-20 0Z" fill="#b98548" />
+            <circle cx="100" cy="10.500" r="9.500" fill="url(#e0k)" />
+            <path fill="#e9e6da" d="M18 46h164v5H18z" />
+            <path fill="url(#e0m)" d="M14 50h172v11q0 3-4 3H18q-4 0-4-3Z" />
+            <path d="M14 53.500h172M14 60.500h172" stroke="#fff" stroke-width=".9" opacity=".6" />
+          </svg>
+        </g>
       </svg>
       <h1>No hay conexión</h1>
       <p>Tus recetas siguen guardadas. Revisa tu internet e inténtalo otra vez.</p>

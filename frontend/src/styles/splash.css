@@ -1,0 +1,41 @@
+/* What the app shows while it starts. index.html has it too, to be there before the code arrives. */
+.splash {
+  display: grid;
+  min-height: 100dvh;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.splash img {
+  width: 8rem;
+  height: 8rem;
+}
+
+.splash-name {
+  /* The one of the name before anybody signs in: the font of the account is not known yet. */
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.splash-status {
+  min-height: 1.5rem;
+  color: var(--text-muted);
+}
+
+/* Only when the API takes a while to wake up. */
+@media (prefers-reduced-motion: no-preference) {
+  .splash-status {
+    animation: splash-status 0.4s 0.8s backwards;
+  }
+}
+
+@keyframes splash-status {
+  from {
+    opacity: 0;
+  }
+}

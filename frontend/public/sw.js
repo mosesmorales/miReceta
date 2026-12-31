@@ -5,7 +5,7 @@
  *
  * Change the name of the cache whenever offline.html changes.
  */
-const CACHE = 'offline-1';
+const CACHE = 'offline-2';
 const OFFLINE_PAGE = '/offline.html';
 
 self.addEventListener('install', (event) => {

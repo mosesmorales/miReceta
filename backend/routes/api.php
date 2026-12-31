@@ -1,7 +1,9 @@
 <?php
 
+use App\Modules\Accounts\Controllers\AdminUserController;
 use App\Modules\Accounts\Controllers\AuthController;
 use App\Modules\Accounts\Controllers\MeController;
+use App\Modules\Accounts\Models\User;
 use App\Modules\Images\Controllers\ImageController;
 use App\Modules\Recipes\Controllers\FavoriteController;
 use App\Modules\Recipes\Controllers\RecipeController;
@@ -22,10 +24,11 @@ Route::post('/auth/login', [AuthController::class, 'login'])->middleware('thrott
 
 Route::get('/shared/{token}', [ShareController::class, 'show'])->name('shared.show');
 
-Route::middleware('auth:sanctum')->whereUlid(['recipe', 'image'])->group(function (): void {
+Route::middleware('auth:sanctum')->whereUlid(['recipe', 'image', 'user'])->group(function (): void {
     Route::post('/auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
     Route::get('/me', [MeController::class, 'show'])->name('me.show');
     Route::patch('/me', [MeController::class, 'update'])->name('me.update');
+    Route::put('/me/password', [MeController::class, 'changePassword'])->middleware('throttle:password')->name('me.password');
 
     Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
     Route::post('/recipes', [RecipeController::class, 'store'])->name('recipes.store');
@@ -40,4 +43,8 @@ Route::middleware('auth:sanctum')->whereUlid(['recipe', 'image'])->group(functio
 
     Route::delete('/images/{image}', [ImageController::class, 'destroy'])->name('images.destroy');
     Route::get('/tags', [TagController::class, 'index'])->name('tags.index');
+
+    Route::get('/admin/users', [AdminUserController::class, 'index'])->can('viewAny', User::class)->name('admin.users.index');
+    Route::post('/admin/users/{user}/password', [AdminUserController::class, 'resetPassword'])->can('manage', 'user')->name('admin.users.password');
+    Route::delete('/admin/users/{user}', [AdminUserController::class, 'destroy'])->can('manage', 'user')->name('admin.users.destroy');
 });

@@ -1,22 +1,35 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ApiError } from '../../core/api/api-error';
 import { Session } from '../../core/session/session';
 import { FontPicker } from '../../shared/fonts/font-picker';
 import type { FontId } from '../../shared/fonts/fonts';
 import { WindowLight } from '../../shared/scene/window-light';
-import { Button } from '../../shared/ui/button';
+import { Button, ButtonLink } from '../../shared/ui/button';
 import { Control, Field } from '../../shared/ui/field';
 import { Notice } from '../../shared/ui/notice';
 import { ThemePicker } from '../../shared/ui/theme-picker';
 import type { ThemeId } from '../../shared/ui/themes';
 import { AccountForm, nameRules } from './account-form';
 import { Look, changeTheme } from './look';
+import { PasswordForm } from './password-form';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [Button, Control, Field, FontPicker, FormField, Notice, ThemePicker, WindowLight],
+  imports: [
+    Button,
+    ButtonLink,
+    Control,
+    Field,
+    FontPicker,
+    FormField,
+    Notice,
+    PasswordForm,
+    RouterLink,
+    ThemePicker,
+    WindowLight,
+  ],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.css',
 })

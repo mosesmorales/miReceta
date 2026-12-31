@@ -1,0 +1,168 @@
+<app-window-light class="light" />
+<div class="page">
+  <header class="px-2 md:px-0">
+    <a
+      routerLink="/ajustes"
+      class="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4"
+      >Volver a Ajustes</a
+    >
+    <h1 class="heading">Usuarios</h1>
+  </header>
+
+  @if (deletedName(); as name) {
+    <app-notice kind="success" dismissible (dismissed)="deletedName.set('')">
+      <span class="wrap-anywhere">Borramos la cuenta de {{ name }}.</span>
+    </app-notice>
+  }
+
+  <section class="panel" aria-label="Cuentas">
+    <search>
+      <form class="flex gap-2" (submit)="find($event, box.value)">
+        <input
+          appControl
+          #box
+          type="search"
+          class="min-w-0 flex-1"
+          aria-label="Buscar por nombre o correo"
+          placeholder="Nombre o correo"
+          autocomplete="off"
+          autocapitalize="none"
+          enterkeyhint="search"
+          maxlength="100"
+        />
+        <button appButton type="submit" variant="secondary">Buscar</button>
+      </form>
+    </search>
+    <p role="status" class="my-4 min-h-6 text-muted">{{ summary() }}</p>
+
+    <ul>
+      @for (account of accounts(); track account.id) {
+        <li class="account">
+          <div class="min-w-0">
+            <p class="font-bold wrap-anywhere">
+              {{ account.name }}
+              @if (account.is_admin) {
+                <span class="font-normal text-muted">(administrador)</span>
+              }
+            </p>
+            <p class="wrap-anywhere">{{ account.email }}</p>
+            <p class="text-sm text-muted">
+              {{ account.recipe_count === 1 ? '1 receta' : account.recipe_count + ' recetas' }},
+              desde el {{ account.created_at | date: 'dd/MM/yyyy' }}
+            </p>
+          </div>
+          @if (!account.is_admin) {
+            <div class="flex flex-wrap gap-2">
+              <button
+                appButton
+                type="button"
+                variant="secondary"
+                [attr.aria-label]="'Restaurar la contraseña de ' + account.name"
+                (click)="askToReset(account)"
+              >
+                Restaurar contraseña
+              </button>
+              <button
+                appButton
+                type="button"
+                variant="ghost"
+                class="px-4!"
+                [attr.aria-label]="'Borrar la cuenta de ' + account.name"
+                (click)="askToDelete(account)"
+              >
+                Borrar
+              </button>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+
+    @if (loadError(); as message) {
+      <app-notice kind="error">
+        <p>{{ message }}</p>
+        <button appButton type="button" variant="secondary" class="mt-3" (click)="load()">
+          Intentar otra vez
+        </button>
+      </app-notice>
+    } @else if (hasMore()) {
+      <div class="mt-4 text-center">
+        <button
+          appButton
+          type="button"
+          variant="secondary"
+          [loading]="loading()"
+          (click)="load(true)"
+        >
+          Ver más cuentas
+        </button>
+      </div>
+    }
+  </section>
+</div>
+
+<app-sheet
+  [heading]="newPassword() ? 'Contraseña nueva' : '¿Restaurar la contraseña?'"
+  [(open)]="resetting"
+>
+  @if (chosen(); as account) {
+    @if (newPassword(); as password) {
+      <p class="wrap-anywhere">
+        Pásasela a {{ account.name }} ahora: al cerrar esta hoja ya no podrás verla. Puede cambiarla
+        por una suya en Ajustes.
+      </p>
+      <p class="password mt-4" aria-label="Contraseña nueva">{{ password }}</p>
+    } @else {
+      <p class="wrap-anywhere">
+        {{ account.name }} ({{ account.email }}) tendrá una contraseña nueva. La anterior dejará de
+        servir y se cerrarán sus sesiones.
+      </p>
+    }
+    @if (actionError(); as message) {
+      <app-notice kind="error" class="mt-4">{{ message }}</app-notice>
+    }
+    <div class="mt-5 grid gap-3">
+      @if (newPassword()) {
+        <button appButton type="button" (click)="copyPassword()">
+          {{ copied() ? 'Copiada' : 'Copiar contraseña' }}
+        </button>
+        <button appButton type="button" variant="secondary" (click)="resetting.set(false)">
+          Listo
+        </button>
+      } @else {
+        <button appButton type="button" variant="secondary" (click)="resetting.set(false)">
+          Cancelar
+        </button>
+        <button appButton type="button" [loading]="working()" (click)="resetPassword(account)">
+          Restaurar contraseña
+        </button>
+      }
+    </div>
+  }
+</app-sheet>
+
+<app-sheet heading="¿Borrar esta cuenta?" [(open)]="deleting">
+  @if (chosen(); as account) {
+    <p class="wrap-anywhere">
+      La cuenta de {{ account.name }} ({{ account.email }}) se borrará para siempre, con sus
+      recetas, sus fotos y sus enlaces compartidos. No podrás recuperarla.
+    </p>
+    @if (actionError(); as message) {
+      <app-notice kind="error" class="mt-4">{{ message }}</app-notice>
+    }
+    <div class="mt-5 grid gap-3">
+      <button appButton type="button" variant="secondary" (click)="deleting.set(false)">
+        Conservarla
+      </button>
+      <button
+        appButton
+        type="button"
+        variant="danger"
+        [loading]="working()"
+        (click)="delete(account)"
+      >
+        Borrar cuenta
+      </button>
+    </div>
+  }
+</app-sheet>

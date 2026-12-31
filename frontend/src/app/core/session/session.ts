@@ -6,6 +6,7 @@ import type { Operation, RequestOptions, SuccessBody } from '../api/api-types';
 export type User = SuccessBody<Operation<'/me', 'get'>>['data'];
 export type Credentials = RequestOptions<Operation<'/auth/login', 'post'>>['body'];
 export type Registration = RequestOptions<Operation<'/auth/register', 'post'>>['body'];
+export type PasswordChange = RequestOptions<Operation<'/me/password', 'put'>>['body'];
 export type AccountChanges = NonNullable<RequestOptions<Operation<'/me', 'patch'>>['body']>;
 
 /**
@@ -45,6 +46,11 @@ export class Session {
   /** Changes the name, theme or font of the account. */
   async update(changes: AccountChanges): Promise<void> {
     this.account.set((await this.api.patch('/me', { body: changes })).data);
+  }
+
+  /** Closes the other sessions of the account, but not this one. */
+  async changePassword(passwords: PasswordChange): Promise<void> {
+    await this.api.put('/me/password', { body: passwords });
   }
 
   /**

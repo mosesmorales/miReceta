@@ -29,4 +29,21 @@ final class RecipeAccess
     {
         Recipe::query()->where('user_id', $userId)->lockForUpdate()->findOrFail($recipeId, ['id']);
     }
+
+    /**
+     * Accounts without recipes are left out.
+     *
+     * @param  list<string>  $userIds
+     * @return array<string, int>
+     */
+    public function countByAccount(array $userIds): array
+    {
+        return Recipe::query()->toBase()
+            ->whereIn('user_id', $userIds)
+            ->groupBy('user_id')
+            ->selectRaw('user_id, count(*) as total')
+            ->pluck('total', 'user_id')
+            ->map(fn (mixed $total) => (int) $total)
+            ->all();
+    }
 }

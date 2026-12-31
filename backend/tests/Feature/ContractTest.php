@@ -21,4 +21,8 @@ it('answers 401 in JSON without a session', function (string $method, string $ur
     ['POST', '/recipes/'.RECIPE_ID.'/images'],
     ['DELETE', '/images/01kdjq5v0000000000000000m1'],
     ['GET', '/tags'],
+    ['PUT', '/me/password'],
+    ['GET', '/admin/users'],
+    ['POST', '/admin/users/01kdjq5v0000000000000000a1/password'],
+    ['DELETE', '/admin/users/01kdjq5v0000000000000000a1'],
 ]);

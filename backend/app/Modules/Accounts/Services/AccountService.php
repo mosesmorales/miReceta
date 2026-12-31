@@ -33,4 +33,10 @@ class AccountService
 
         return $user;
     }
+
+    /** The other sessions end on their next request: Sanctum compares the password they started with. */
+    public function changePassword(User $user, string $password): void
+    {
+        $user->update(['password' => $password]);
+    }
 }

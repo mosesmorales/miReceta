@@ -2,7 +2,7 @@
 
 Recetario web con estilo cute, pensado primero para el celular y completo en escritorio. Frontend en Angular, backend en Laravel, base de datos y fotos en Neon, todo publicado en Vercel.
 
-- **Repositorio:** `mosesmorales/miReceta` (público, para el portafolio)
+- **Repositorio:** `mosesmorales/pedacitodecasa` (público, para el portafolio)
 - **Nombre visible:** Pedacito de Casa (antes miReceta). Vive en un solo archivo por si después cambia.
 - **En Vercel y Neon:** `mireceta`, el nombre original del proyecto. El sitio vive en `pedacitodecasa.vercel.app`
 - **Hilos:** Opus 5.6, esfuerzo medio
@@ -12,8 +12,8 @@ Recetario web con estilo cute, pensado primero para el celular y completo en esc
 
 ## 1. Antes de abrir hilos (lo haces tú)
 
-1. **Crea el repositorio** `miReceta` en GitHub: público y **con README**, para que ya exista la rama `main`.
-2. **Dale acceso a Claude.** En [github.com/settings/installations](https://github.com/settings/installations) abre la app de Claude y confirma que `miReceta` esté en la lista.
+1. **Crea el repositorio** `pedacitodecasa` en GitHub: público y **con README**, para que ya exista la rama `main`.
+2. **Dale acceso a Claude.** En [github.com/settings/installations](https://github.com/settings/installations) abre la app de Claude y confirma que `pedacitodecasa` esté en la lista.
 3. **Sube este archivo** al repositorio como `docs/PLAN.md`.
 4. **Crea el proyecto** en Claude con "Project coordinator" encendido y agrega el repositorio en Context.
 5. En **Project settings > General > Threads** elige **Opus 5.6** y esfuerzo **medio**.
@@ -27,7 +27,7 @@ Recetario web con estilo cute, pensado primero para el celular y completo en esc
 
 ```text
 Este proyecto construye un recetario web: Angular 22, Laravel 13, Neon y Vercel, en el
-repositorio mosesmorales/miReceta. El plan completo está en docs/PLAN.md. Léelo antes de
+repositorio mosesmorales/pedacitodecasa. El plan completo está en docs/PLAN.md. Léelo antes de
 empezar y respeta el dueño de cada carpeta (sección 5).
 
 NOMBRES DE HILOS
@@ -149,7 +149,7 @@ Pide apoyo solo si la tarea **toca carpetas distintas** a las que ya está usand
 ## 5. Estructura y dueños
 
 ```text
-miReceta/
+pedacitodecasa/
   CLAUDE.md                     INFRAESTRUCTURA
   vercel.json                   INFRAESTRUCTURA
   docker-compose.yml            INFRAESTRUCTURA   Postgres y almacén S3 locales

@@ -236,9 +236,8 @@
   position: sticky;
   bottom: 0;
   padding-bottom: env(safe-area-inset-bottom);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  background: var(--surface);
   box-shadow: 0 -8px 24px -10px var(--shadow);
-  backdrop-filter: blur(14px) saturate(1.4);
 }
 
 .chip {

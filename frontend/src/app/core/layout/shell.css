@@ -7,7 +7,10 @@
   background: var(--wall, #fff);
 }
 
-/* On a phone the navigation floats over the page. */
+/*
+ * On a phone the navigation floats over the page. Without a backdrop-filter: the phone would blur
+ * what is behind again in every frame while the page scrolls.
+ */
 nav {
   position: fixed;
   z-index: 10;
@@ -16,9 +19,8 @@ nav {
   margin-inline: auto;
   border: 1px solid color-mix(in srgb, var(--border, #ddd) 30%, transparent);
   border-radius: 1.5rem;
-  background: color-mix(in srgb, var(--surface, #fff) 90%, transparent);
+  background: var(--surface, #fff);
   box-shadow: var(--elevation-3);
-  backdrop-filter: blur(14px) saturate(1.4);
   view-transition-name: app-nav;
 }
 
@@ -148,7 +150,6 @@ main {
     border-radius: var(--radius-sheet);
     background: var(--surface-raised, #fff);
     box-shadow: var(--elevation-2);
-    backdrop-filter: none;
     overflow-y: auto;
   }
 

@@ -12,9 +12,8 @@
   z-index: 6;
   top: 0;
   padding: 0.625rem 1rem;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  background: var(--surface);
   box-shadow: var(--elevation-2);
-  backdrop-filter: blur(14px) saturate(1.4);
 }
 
 .status {

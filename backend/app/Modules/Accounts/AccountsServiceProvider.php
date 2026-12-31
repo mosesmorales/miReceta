@@ -14,6 +14,9 @@ class AccountsServiceProvider extends ServiceProvider
     {
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 
+        // Someone who found the session open and guesses the current password.
+        RateLimiter::for('password', fn (Request $request) => Limit::perMinute(5)->by((string) $request->user()?->getAuthIdentifier()));
+
         RateLimiter::for('login', function (Request $request) {
             $email = $request->input('email');
             $email = is_string($email) ? Str::lower($email) : '';

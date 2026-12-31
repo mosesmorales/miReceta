@@ -170,6 +170,7 @@ return [
         'name' => 'nombre',
         'email' => 'correo',
         'password' => 'contraseña',
+        'current_password' => 'contraseña actual',
         'theme_id' => 'tema',
         'font_id' => 'letra',
         'theme_chosen' => 'tema elegido',

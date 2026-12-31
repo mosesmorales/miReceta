@@ -27,6 +27,8 @@ class UserResource extends JsonResource
             'font_id' => $this->font_id,
             // Si la persona ya respondió qué tema quiere, aunque haya saltado la pregunta.
             'theme_chosen' => $this->theme_chosen_at !== null,
+            // Si puede administrar las cuentas de otros.
+            'is_admin' => $this->is_admin,
         ];
     }
 }

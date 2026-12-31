@@ -5,6 +5,8 @@ use App\Modules\Accounts\Services\AccountAppearance;
 use App\Shared\Enums\FontId;
 use App\Shared\Enums\ThemeId;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 
 beforeEach(function () {
@@ -16,7 +18,7 @@ beforeEach(function () {
 it('shows only the account with the session', function () {
     $this->getJson('/api/me')->assertOk()->assertExactJson(['data' => [
         'id' => $this->user->id, 'name' => 'Ana', 'email' => 'ana@example.com',
-        'theme_id' => 'aesthetic', 'font_id' => 'elegante', 'theme_chosen' => false,
+        'theme_id' => 'aesthetic', 'font_id' => 'elegante', 'theme_chosen' => false, 'is_admin' => false,
     ]]);
 });
 
@@ -58,10 +60,10 @@ it('does not accept going back to unanswered', function (mixed $value) {
 })->with([false, null, 'yes']);
 
 it('still works while the column does not exist', function () {
-    Schema::table('users', fn (Blueprint $table) => $table->dropColumn('theme_chosen_at'));
+    Schema::table('users', fn (Blueprint $table) => $table->dropColumn(['theme_chosen_at', 'is_admin']));
     $this->actingAs(User::findOrFail($this->user->id));
 
-    $this->getJson('/api/me')->assertOk()->assertJsonPath('data.theme_chosen', false);
+    $this->getJson('/api/me')->assertOk()->assertJsonPath('data.theme_chosen', false)->assertJsonPath('data.is_admin', false);
     $this->patchJson('/api/me', ['theme_id' => 'moras'])->assertOk()->assertJsonPath('data.theme_id', 'moras');
 });
 
@@ -76,4 +78,31 @@ it('tells other modules the theme and font of an account', function () {
 
     expect($appearance->themeFor($this->other->id))->toBe(ThemeId::Matcha)
         ->and($appearance->fontFor($this->other->id))->toBe(FontId::Cuaderno);
+});
+
+it('changes the password only with the current one, and stays signed in', function () {
+    $this->withHeader('Origin', 'http://localhost');
+    Auth::forgetGuards();
+    $this->postJson('/api/auth/login', ['email' => 'ana@example.com', 'password' => 'secret-123'])->assertOk();
+
+    $this->putJson('/api/me/password', ['current_password' => 'wrong-123', 'password' => 'another-123'])
+        ->assertJsonValidationErrors(['current_password' => 'La contraseña no es correcta.']);
+    $this->putJson('/api/me/password', ['current_password' => 'secret-123', 'password' => 'corta'])
+        ->assertJsonValidationErrors('password');
+    expect(Hash::check('secret-123', $this->user->refresh()->password))->toBeTrue();
+
+    $this->putJson('/api/me/password', ['current_password' => 'secret-123', 'password' => 'another-123'])->assertNoContent();
+    Auth::forgetGuards();
+    $this->getJson('/api/me')->assertOk();
+
+    expect(Hash::check('another-123', $this->user->refresh()->password))->toBeTrue()
+        ->and(Hash::check('secret-123', $this->other->refresh()->password))->toBeTrue();
+});
+
+it('limits the guesses of the current password', function () {
+    foreach (range(1, 5) as $ignored) {
+        $this->putJson('/api/me/password', ['current_password' => 'wrong-123', 'password' => 'another-123'])->assertUnprocessable();
+    }
+
+    $this->putJson('/api/me/password', ['current_password' => 'secret-123', 'password' => 'another-123'])->assertTooManyRequests();
 });

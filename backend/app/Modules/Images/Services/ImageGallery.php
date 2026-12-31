@@ -66,13 +66,13 @@ class ImageGallery
      */
     public function deleteAll(string $recipeId): void
     {
-        DB::transaction(function () use ($recipeId): void {
-            $images = Image::query()->where('recipe_id', $recipeId)->get();
-            Image::query()->whereKey($images->modelKeys())->delete();
+        $this->deleteWhere('recipe_id', $recipeId);
+    }
 
-            $keys = array_values($images->flatMap(fn (Image $image) => [$image->key_large, $image->key_small])->all());
-            DB::afterCommit(fn () => $this->files->delete($keys));
-        });
+    /** The same for every photo of an account, whatever its recipe. */
+    public function deleteAllOfAccount(string $userId): void
+    {
+        $this->deleteWhere('user_id', $userId);
     }
 
     public function toData(Image $image): ImageData
@@ -85,5 +85,16 @@ class ImageGallery
             height: $image->height,
             position: $image->position,
         );
+    }
+
+    private function deleteWhere(string $column, string $id): void
+    {
+        DB::transaction(function () use ($column, $id): void {
+            $images = Image::query()->where($column, $id)->get();
+            Image::query()->whereKey($images->modelKeys())->delete();
+
+            $keys = array_values($images->flatMap(fn (Image $image) => [$image->key_large, $image->key_small])->all());
+            DB::afterCommit(fn () => $this->files->delete($keys));
+        });
     }
 }

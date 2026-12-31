@@ -32,7 +32,8 @@ return [
     |
     */
 
-    'lifetime' => (int) env('SESSION_LIFETIME', 120),
+    // 30 days: people open a recipe book now and then, mostly on their own phone.
+    'lifetime' => (int) env('SESSION_LIFETIME', 60 * 24 * 30),
 
     'expire_on_close' => env('SESSION_EXPIRE_ON_CLOSE', false),
 

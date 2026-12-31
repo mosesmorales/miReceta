@@ -104,6 +104,15 @@ it('gives the same answer for a wrong password and an unknown email', function (
     $this->getJson('/api/me')->assertUnauthorized();
 });
 
+it('keeps the session for 30 days after the last use', function () {
+    $this->freezeSecond();
+
+    $response = $this->postJson('/api/auth/register', registration())->assertCreated();
+
+    expect($response->getCookie(config('session.cookie'), decrypt: false)?->getExpiresTime())
+        ->toBe(now()->addDays(30)->getTimestamp());
+});
+
 it('signs out', function () {
     $this->postJson('/api/auth/register', registration())->assertCreated();
     nextRequest();

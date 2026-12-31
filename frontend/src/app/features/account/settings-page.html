@@ -57,6 +57,18 @@
       </form>
     </section>
 
+    <section aria-labelledby="password" class="panel">
+      <h2 id="password" class="panel-title mb-5">Contraseña</h2>
+      <app-password-form />
+    </section>
+
+    @if (session.user()?.is_admin) {
+      <section aria-labelledby="admin" class="panel">
+        <h2 id="admin" class="panel-title mb-5">Administración</h2>
+        <a appButton variant="secondary" routerLink="/usuarios">Ver usuarios</a>
+      </section>
+    }
+
     <section aria-labelledby="session" class="panel">
       <h2 id="session" class="panel-title mb-5">Sesión</h2>
       @if (signOutError(); as message) {

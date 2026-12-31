@@ -9,7 +9,7 @@ import { User } from './core/session/session';
 
 describe('routes', () => {
   /** Opens an address of the real site and returns the page's frame and heading. */
-  async function open(url: string, account: 'guest' | 'signed in' | 'unasked') {
+  async function open(url: string, account: 'guest' | 'signed in' | 'unasked' | 'admin') {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(withInterceptors([apiErrorInterceptor])),
@@ -26,7 +26,12 @@ describe('routes', () => {
       request.flush(null, { status: 401, statusText: 'Unauthorized' });
     } else {
       request.flush({
-        data: { id: '01', name: 'Ana', theme_chosen: account === 'signed in' } as User,
+        data: {
+          id: '01',
+          name: 'Ana',
+          theme_chosen: account !== 'unasked',
+          is_admin: account === 'admin',
+        } as User,
       });
     }
     await visit;
@@ -53,6 +58,12 @@ describe('routes', () => {
     ['/recetas/01/cocinar', 'Modo cocina', false],
   ])('opens %s with a session', async (url, heading, hasNavigation) => {
     expect(await open(url, 'signed in')).toMatchObject({ url, heading, hasNavigation });
+  });
+
+  it('opens the accounts only for admins', async () => {
+    expect(await open('/usuarios', 'admin')).toMatchObject({ heading: 'Usuarios' });
+    TestBed.resetTestingModule();
+    expect(await open('/usuarios', 'signed in')).toMatchObject({ url: '/' });
   });
 
   it.each([

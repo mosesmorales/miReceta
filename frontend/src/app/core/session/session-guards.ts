@@ -40,6 +40,15 @@ export const guestGuard: CanActivateFn = async (route, state) => {
   return !session.isSignedIn() || router.parseUrl(safeReturnUrl(route.queryParams[RETURN_PARAM]));
 };
 
+/** Only for admins; everyone else goes to their pantry. The API checks it again. */
+export const adminGuard: CanActivateFn = async () => {
+  const session = inject(Session);
+  const router = inject(Router);
+  await session.load();
+
+  return session.user()?.is_admin === true || router.parseUrl('/');
+};
+
 /** Only a clear "no" counts: an account without the field was never prepared to be asked. */
 const mustChooseTheme = (session: Session) => session.user()?.theme_chosen === false;
 

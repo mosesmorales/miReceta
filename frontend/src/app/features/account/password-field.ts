@@ -8,7 +8,7 @@ import { Control, Field } from '../../shared/ui/field';
   imports: [Control, Field, FormField],
   host: { class: 'block' },
   template: `
-    <app-field label="Contraseña" [hint]="hint()" [error]="error()">
+    <app-field [label]="label()" [hint]="hint()" [error]="error()">
       <svg fieldIcon viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2" />
       </svg>
@@ -24,7 +24,7 @@ import { Control, Field } from '../../shared/ui/field';
       <button
         type="button"
         class="absolute inset-y-0 right-1 my-auto grid size-11 cursor-pointer place-items-center rounded-full text-primary"
-        aria-label="Mostrar contraseña"
+        [attr.aria-label]="'Mostrar ' + label().toLowerCase()"
         [attr.aria-pressed]="visible()"
         (click)="visible.set(!visible())"
       >
@@ -50,6 +50,7 @@ import { Control, Field } from '../../shared/ui/field';
 export class PasswordField {
   readonly field = input.required<FieldTree<string>>();
   readonly autocomplete = input.required<'current-password' | 'new-password'>();
+  readonly label = input('Contraseña');
   readonly hint = input('');
   readonly error = input('');
 

@@ -22,6 +22,7 @@ const USER: User = {
   theme_id: 'fresita',
   font_id: 'redondita',
   theme_chosen: true,
+  is_admin: false,
 };
 
 let server: HttpTestingController;
@@ -219,6 +220,49 @@ describe('SettingsPage', () => {
     expect(request.request.body).toEqual({ name: 'Lupe' });
     request.flush({ data: { ...USER, name: 'Lupe' } });
     await vi.waitFor(() => expect(text()).toContain('Guardamos tu nombre.'));
+  });
+
+  it('changes the password and empties the form', async () => {
+    await open(USER);
+    const fill = async () => {
+      await type('input[autocomplete=current-password]', 'secreta123');
+      await type('input[autocomplete=new-password]', 'otra-secreta');
+      input('input[autocomplete=new-password]')
+        .closest('form')!
+        .querySelector<HTMLButtonElement>('[type=submit]')!
+        .click();
+      await harness.fixture.whenStable();
+    };
+
+    await fill();
+    server.expectOne({ method: 'PUT', url: '/api/me/password' }).flush(
+      {
+        message: 'x',
+        errors: { current_password: ['La contraseña no es correcta.'] },
+      },
+      { status: 422, statusText: 'Unprocessable' },
+    );
+    await vi.waitFor(() => expect(text()).toContain('La contraseña no es correcta.'));
+
+    await fill();
+    const request = server.expectOne('/api/me/password');
+    expect(request.request.body).toEqual({
+      current_password: 'secreta123',
+      password: 'otra-secreta',
+    });
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    await vi.waitFor(() => expect(text()).toContain('Cambiamos tu contraseña.'));
+    expect(input('input[autocomplete=current-password]').value).toBe('');
+    expect(text()).not.toContain('Escribe tu contraseña actual.');
+  });
+
+  it('shows the way to the accounts only to admins', async () => {
+    await open(USER);
+    expect(page().querySelector('[href="/usuarios"]')).toBeNull();
+
+    await router.navigateByUrl('/');
+    await open({ ...USER, is_admin: true });
+    expect(page().querySelector('[href="/usuarios"]')).not.toBeNull();
   });
 
   it('signs out', async () => {

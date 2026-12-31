@@ -4,6 +4,7 @@ import { Shell } from './core/layout/shell';
 import { ConnectionErrorPage } from './core/pages/connection-error-page';
 import { NotFoundPage } from './core/pages/not-found-page';
 import {
+  adminGuard,
   guestGuard,
   signedInGuard,
   themeChosenGuard,
@@ -38,6 +39,11 @@ export const routes: Routes = [
         loadChildren: () => import('./features/pantry/pantry.routes'),
       },
       { path: 'ajustes', loadChildren: () => import('./features/account/settings.routes') },
+      {
+        path: 'usuarios',
+        canActivate: [adminGuard],
+        loadChildren: () => import('./features/admin/admin.routes'),
+      },
       // The editor goes first: otherwise "nueva" would be read as the id of a recipe.
       { path: 'recetas', loadChildren: () => import('./features/editor/editor.routes') },
       { path: 'recetas/:id', loadChildren: () => import('./features/recipe/recipe.routes') },

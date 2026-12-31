@@ -15,6 +15,7 @@ import { CookTimers } from './cook-timers';
           <circle class="ring" cx="60" cy="60" r="54" />
           <circle
             class="ring left"
+            [class.smooth]="seconds() < smoothBelow"
             cx="60"
             cy="60"
             r="54"
@@ -113,6 +114,9 @@ import { CookTimers } from './cook-timers';
       stroke: var(--primary);
       stroke-dasharray: 100;
       stroke-linecap: round;
+    }
+
+    .smooth {
       transition: stroke-dashoffset 1s linear;
     }
 
@@ -157,6 +161,11 @@ import { CookTimers } from './cook-timers';
 export class StepTimer {
   readonly step = input.required<number>();
   readonly seconds = input.required<number>();
+  /**
+   * Gliding from one second to the next draws the ring again in every frame. In a longer timer each
+   * second is a sliver of the ring, so it can jump and the phone rests in between.
+   */
+  protected readonly smoothBelow = 120;
 
   protected readonly timers = inject(CookTimers);
   protected readonly timer = computed(() =>

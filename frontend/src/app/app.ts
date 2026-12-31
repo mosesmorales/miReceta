@@ -3,7 +3,9 @@ import { Component, Injector, afterNextRender, effect, inject, signal } from '@a
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { InstallApp } from './core/install/install-app';
 import { Session } from './core/session/session';
+import { AppUpdate } from './core/update/app-update';
 import { FontId, applyFont } from './shared/fonts/fonts';
 import { LoadingPot } from './shared/scene/loading-pot';
 
@@ -30,6 +32,9 @@ export class App {
 
   constructor() {
     const session = inject(Session);
+    inject(AppUpdate);
+    // The browser offers to install only once, soon after loading: it has to be heard from the start.
+    inject(InstallApp);
     effect(() => {
       this.applyTheme(session.user()?.theme_id ?? null);
       // Until the first page is ready the account may still be loading, and it can use another font.
@@ -59,6 +64,14 @@ export class App {
       root.dataset['theme'] = theme;
     } else {
       delete root.dataset['theme'];
+    }
+    this.paintStatusBar(getComputedStyle(root).getPropertyValue('--bg').trim());
+  }
+
+  /** In the installed app, the bar of the phone continues the color of the page. */
+  private paintStatusBar(color: string): void {
+    if (color) {
+      this.document.querySelector('meta[name=theme-color]')?.setAttribute('content', color);
     }
   }
 

@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 import { APP_NAME } from '../../core/app-name';
+import { InstallButton } from '../../core/install/install-button';
 import { KitchenScene } from './kitchen-scene';
 
 /**
@@ -8,7 +9,7 @@ import { KitchenScene } from './kitchen-scene';
  */
 @Component({
   selector: 'app-account-frame',
-  imports: [KitchenScene],
+  imports: [InstallButton, KitchenScene],
   template: `
     <app-kitchen-scene class="scene" />
     <div class="panel">
@@ -17,6 +18,7 @@ import { KitchenScene } from './kitchen-scene';
         <h1 class="text-4xl leading-tight font-semibold lg:text-5xl">{{ heading() }}</h1>
         <p class="mt-2 mb-7 text-muted lg:text-lg">{{ text() }}</p>
         <ng-content />
+        <app-install-button class="mt-4 block text-center" />
       </div>
     </div>
   `,

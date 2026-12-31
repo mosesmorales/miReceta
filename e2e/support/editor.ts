@@ -39,6 +39,9 @@ export class EditorPage {
   }
 
   async expectSaved(): Promise<void> {
+    // Angular paints a change in the next task. Until then the status is still the previous
+    // "Guardado", which would pass before anything was saved.
+    await this.page.evaluate(() => new Promise((resolve) => setTimeout(resolve)));
     await expect(this.page.getByTestId('save-status')).toHaveText('Guardado');
   }
 }

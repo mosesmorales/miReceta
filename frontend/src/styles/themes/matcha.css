@@ -19,31 +19,68 @@
   --focus: #24361f;
   --shadow: rgb(36 54 31 / 0.18);
 
+  /* A screen of paper and thin wood. */
   --wall:
-    linear-gradient(rgb(238 243 220 / 0.82) 0 0), url('./patterns/asanoha.svg') 0 0 / 3.5rem auto,
-    var(--bg);
+    linear-gradient(90deg, #e2d8bb 3px, transparent 3px) 0 0 / 9rem 100%,
+    linear-gradient(#e2d8bb 3px, transparent 3px) 0 0 / 100% 12rem,
+    linear-gradient(100deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.1) 60%, transparent) 0 0 /
+      9rem 12rem,
+    #f3f4e4;
 
-  /* Lid: folded Japanese paper with a hemp leaf pattern. */
+  /* Straight and thin, without stitches or tape. */
+  --line: 1.5px;
+  --radius-button: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-card: 0.5rem;
+  --radius-sheet: 0.75rem;
+  --icon-stroke: 2;
+  --stitches: none;
+  --tape: none;
+  --tilt: 0;
   --cloth: url('./patterns/asanoha.svg') 0 0 / 28px auto, #dfeac4;
-  --lid: var(--cloth);
-  --lid-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath d='M28 34C26 14 40 5 100 5s74 9 72 29l24 26-13 9-13-8-14 9-14-9-14 9-14-9-14 9-14-9-14 9-14-9-14 9-14-9-13 8-13-9Z'/%3E%3C/svg%3E");
-  --lid-folds: repeating-linear-gradient(90deg, rgb(36 54 31 / 0.16) 0, transparent 7%);
-  --ribbon: #e58a6b;
+  /* The slits of a door curtain. */
+  --cloth-edge:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 0.75rem) no-repeat,
+    linear-gradient(90deg, #000 calc(100% - 3px), transparent 0) 0 100% / 7rem 0.75rem;
+
+  /* The jar is a tea canister with a lacquered lid and a red seal. */
+  --lid: url('../../assets/stickers/matcha/tea-lid.svg') 0 0 / 100% 100%;
+  --lid-shape: linear-gradient(#000 0 0);
+  --lid-folds: none;
+  --ribbon: transparent;
+  --lid-open: translateY(-14%);
+  --glass-inset: 14% 9% 0;
+  --jar-radius: 0.5rem;
+  --jar-piece: url('../../assets/stickers/matcha/seal.svg') 0 0 / 100% auto no-repeat;
+  --jar-piece-inset: 24% 62% 60% 24%;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 0.4s;
+  --jar-enter: jar-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 
   /* Jar label. */
   --label: #fffef6;
-  --label-line: 1.5px solid #bfd39a;
-  --label-radius: 0.25rem;
+  --label-line: 1px solid #c9b98c;
+  /* A paper band all around the canister. */
+  --label-radius: 0;
+  --label-margin: 0 9% 12%;
 
   --glass: rgb(255 255 255 / 0.55);
   --glass-edge: rgb(255 255 255 / 0.9);
 
-  /* What fills a jar that has no photo yet: matcha cream. */
-  --filling: linear-gradient(#a8c876, #6f9a4a);
+  /* What fills a canister that has no photo yet: matcha powder, tea leaves or mochi. */
+  --filling-1: url('../../assets/stickers/matcha/fill-powder.svg') 50% 100% / cover;
+  --filling-2: url('../../assets/stickers/matcha/fill-leaves.svg') 50% 100% / cover;
+  --filling-3: url('../../assets/stickers/matcha/fill-mochi.svg') 50% 100% / cover;
+  --filling-top: 0%;
+  --jar-art-1: none;
+  --jar-art-2: none;
+  --jar-art-3: none;
 
-  /* Shelf: pale wood over bamboo slats. */
-  --shelf: linear-gradient(#e6cf9f, #cfb27a);
-  --shelf-trim: linear-gradient(90deg, #b3bd77 80%, transparent 0) 0 0 / 0.625rem 100% round;
+  /* Shelf: a bamboo pole and its shadow on the paper. */
+  --shelf: url('./patterns/bamboo.svg') 0 0 / 7rem 100% round;
+  --shelf-height: 1.375rem;
+  --shelf-trim: linear-gradient(rgb(36 54 31 / 0.24), transparent);
+  --trim-height: 1rem;
 
   --sticker-1: url('../../assets/stickers/matcha/leaf.svg');
   --sticker-2: url('../../assets/stickers/matcha/teacup.svg');

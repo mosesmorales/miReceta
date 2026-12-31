@@ -1,7 +1,7 @@
 /* The body of the jar: what it holds and the light on the glass. */
 .glass {
   position: absolute;
-  inset: 15% 3% 0;
+  inset: var(--glass-inset);
   overflow: hidden;
   border: var(--glass-line) solid var(--glass-edge);
   border-radius: var(--jar-radius);

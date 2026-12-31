@@ -25,6 +25,17 @@
   line-height: 1.1;
 }
 
+.install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.install-text {
+  flex: 1 1 12rem;
+}
+
 .side {
   display: grid;
   min-width: 0;
@@ -53,7 +64,8 @@
     grid-template-columns: minmax(0, 1fr) 20rem;
   }
 
-  .heading {
+  .heading,
+  .install {
     grid-column: 1 / -1;
   }
 

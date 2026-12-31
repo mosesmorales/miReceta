@@ -2,6 +2,8 @@ import { Component, computed, inject, linkedSignal, signal } from '@angular/core
 import { FormField } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { ApiError } from '../../core/api/api-error';
+import { InstallApp } from '../../core/install/install-app';
+import { InstallButton } from '../../core/install/install-button';
 import { Session } from '../../core/session/session';
 import { FontPicker } from '../../shared/fonts/font-picker';
 import type { FontId } from '../../shared/fonts/fonts';
@@ -24,6 +26,7 @@ import { PasswordForm } from './password-form';
     Field,
     FontPicker,
     FormField,
+    InstallButton,
     Notice,
     PasswordForm,
     RouterLink,
@@ -35,6 +38,7 @@ import { PasswordForm } from './password-form';
 })
 export class SettingsPage {
   protected readonly session = inject(Session);
+  protected readonly canInstall = inject(InstallApp).available;
   private readonly router = inject(Router);
 
   /** What the person chose and the API has not confirmed yet. */
